@@ -5,6 +5,9 @@ due) job of each sub-queue on every idle machine of the deciding station.
 ATCS compares log scores (same ranking as HW2, no underflow). EDD and FIFO
 choose among the same (idle machine, sub-queue head) pairs, the actions the
 learned policy has; ties go to the first pair in machine order.
+
+ATCS and weighted-sum come in two tunings (TUNED): "policy", picked on the validation
+scenarios like the learned policy, and "omniscient", picked on the test scenarios themselves.
 """
 import numpy as np
 
@@ -12,7 +15,22 @@ from tinyshop.shop import N_MACHINE, init_config
 
 W_DEFAULT = init_config()["w"]
 W_BEST = W_DEFAULT.copy()
-W_BEST[1] = -0.16
+W_BEST[1] = -0.16      # HW2's value (atcs_best / ws_best: HW2 reproduction and the stored E2 results)
+
+# Tuned ATCS (k1, k2) and weighted-sum w[1] (the other weights as W_DEFAULT): grid points of
+# scripts/e7_baselines.py, which checks that these are its picks. The decision rule is the same
+# in both; only the scenarios the parameters were picked on differ.
+TUNED = {
+    "policy": {"atcs": (30.0, 1.5), "ws": -0.18},      # picked on validation scenarios 8001-8005,
+                                                       # as the learned policy's checkpoint was
+    "omniscient": {"atcs": (20.0, 1.6), "ws": -0.18},  # picked on test scenarios 9001-9020 (hindsight)
+}
+
+
+def _weights(w1):
+    w = W_DEFAULT.copy()
+    w[1] = w1
+    return w
 
 
 def _candidates(env):
@@ -98,16 +116,19 @@ class Noisy:
 
 
 def make_policy(name, seed=0):
-    """Named rule policies: the HW2 rules, EDD and FIFO, and random and noisy ones that give
+    """Named rule policies: the tuned rules ("atcs_policy", "atcs_omniscient", "ws_policy",
+    "ws_omniscient", see TUNED), the HW2 rules, EDD and FIFO, and random and noisy ones that give
     the model checks and figures other trajectories than the rules' own. "atcs:K1,K2" and
     "ws:W1" (weight 1 of the HW2 default weights replaced) name the tuning grid's points."""
     if name.startswith("atcs:"):
         k1, k2 = (float(v) for v in name[5:].split(","))
         return ATCS(k1, k2)
     if name.startswith("ws:"):
-        w = W_DEFAULT.copy()
-        w[1] = float(name[3:])
-        return WeightedSum(w)
+        return WeightedSum(_weights(float(name[3:])))
+    family, _, how = name.partition("_")
+    if family in ("atcs", "ws") and how in TUNED:
+        p = TUNED[how][family]
+        return ATCS(*p) if family == "atcs" else WeightedSum(_weights(p))
     table = {
         "edd": lambda: EDD(),
         "fifo": lambda: FIFO(),

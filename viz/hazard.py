@@ -236,9 +236,10 @@ POSTER_DATA = os.path.join(ROOT, "results", "r7_cont", "figs", "hazard.json")
 
 def poster(w, h):
     """F5 on the poster (viz/poster.py, slide 14), drawn at w x h in: Station 1's breakdown and
-    repair-end probability per decision against machine age and repair time elapsed, simulator
-    against world model, from hazard.json. Station 3 and the ROC panels are left out (the slide
-    gives the AUC of both stations). Margins are in inches, so the panels follow h."""
+    repair-end probability before the next decision against the processing hours since the last
+    repair and the hours in repair, simulator against world model, from hazard.json. Station 3 and
+    the ROC panels are left out; the slide's card says what the probability is. Margins are in
+    inches, so the panels follow h; the labels fit a panel about 2 in wide (half of a 5.25 in figure)."""
     from matplotlib.ticker import MaxNLocator
     from matplotlib.transforms import blended_transform_factory
     from viz import style
@@ -248,8 +249,8 @@ def poster(w, h):
     fig = plt.figure(figsize=(w, h))
     left, right, gap, top, bottom = 0.5, 0.06, 0.62, 0.3, 0.47           # inches; gap: (b) has its y label
     aw, ah = (w - left - right - gap) / 2, h - top - bottom
-    kinds = (("breakdown", "breakdown", "Machine age (h)", "Shortest\nuptime"),
-             ("repair_end", "repair end", "Repair time elapsed (h)", "Shortest\nrepair time"))
+    kinds = (("breakdown", "breakdown", "Processing hours since repair", "Shortest\nuptime"),
+             ("repair_end", "repair end", "Hours in repair", "Shortest\nrepair"))
     axes = []
     for i, (kind, name, xlabel, law_label) in enumerate(kinds):
         ax = fig.add_axes([(left + i * (aw + gap)) / w, bottom / h, aw / w, ah / h])

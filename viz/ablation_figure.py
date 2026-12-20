@@ -119,19 +119,22 @@ def breakdown_cost(key, n):
 
 
 def poster(w, h):
-    """Poster version (viz/poster.py, slide 14), for a band about 6 x 3 in, lettered (c) and (d)
-    after F5's (a) and (b) on the same slide. (c) breakdowns per 1,000 windows as three bars, as
-    draw()'s panel (a); (d) the cost of a breakdown, as draw()'s panel (c) without the ATCS row."""
+    """Poster version (viz/poster.py, slide 14), lettered (c) and (d) after F5's (a) and (b), for a
+    figure about 5 x 4 in under the slide's second card (user, 2026-12-21, "13장 14장" drafts).
+    (c) breakdowns per 1,000 windows as three bars, as draw()'s panel (a); (d) average tardiness
+    on each of the 20 test scenarios, Ours joined to DreamerV3 by a line, as draw()'s panel (b);
+    diamond: the mean. draw()'s panel (c), the cost of a breakdown, is left to the report."""
     plt = style.poster()
     imag = load("results", "imag_breakdowns", "imag_breakdowns.json")
-    n_seeds = len(load("results", "e2", "per_seed.json")["r7"])
-    left, gap, right, top, bottom = 1.1, 1.2, 0.12, 0.34, 0.52         # inches; gap holds (d)'s labels
-    pw = (w - left - gap - right) / 2
-    y0, ah = bottom / h, (h - top - bottom) / h
+    e2 = load("results", "e2", "per_seed.json")
+    seeds = sorted(e2["r7"], key=int)
+    left, gap, right, top, bottom = 1.0, 0.85, 0.12, 0.3, 0.47         # inches; left: (c)'s bar labels
+    wd = 1.6                                                             # width of (d)
+    wc = w - left - gap - wd - right
+    ah = (h - top - bottom) / h
     fig = plt.figure(figsize=(w, h))
-    ax = fig.add_axes([left / w, y0, pw / w, ah])
-    bx = fig.add_axes([(left + pw + gap) / w, y0, pw / w, ah])
-    y = np.arange(len(MODELS))[::-1]
+    ax = fig.add_axes((left / w, bottom / h, wc / w, ah))
+    dx = fig.add_axes(((left + wc + gap) / w, bottom / h, wd / w, ah))
 
     # (c) three bars: the simulator, imagined by Ours, imagined by DreamerV3
     rows = three_bars(imag)
@@ -148,22 +151,21 @@ def poster(w, h):
     ax.set_xlabel("Per 1,000 windows")
     ax.set_title("(c) Breakdowns")
 
-    # (d) extra overdue hours after a breakdown, one dot per test scenario; mean and 95% interval
-    rng = np.random.default_rng(0)
-    for yi, (_, _, key, label, color) in zip(y, MODELS):
-        extra = breakdown_cost(key, n_seeds)
-        m, lo, hi = tint(extra)
-        bx.scatter(extra, yi - 0.08 + rng.uniform(-0.16, 0.16, len(extra)), s=14, color=color, alpha=0.55, lw=0,
-                   zorder=2)
-        bx.plot([lo, hi], [yi + 0.3] * 2, color=color, lw=2.4, solid_capstyle="round", zorder=3)
-        bx.plot([m], [yi + 0.3], marker="D", ms=6, color=style.INK, mec="white", mew=0.8, zorder=4)
-    bx.set_yticks(y, [m[3] for m in MODELS])
-    bx.set_ylim(-0.6, len(MODELS) - 0.4)
-    bx.tick_params(axis="y", length=0)
-    bx.grid(axis="y", visible=False)
-    bx.set_xlim(left=0)
-    bx.set_xlabel("Extra overdue hours")
-    bx.set_title("(d) Cost of a breakdown")
+    # (d) average tardiness per test scenario: Ours, then DreamerV3, a grey line per scenario
+    vals = {label: np.array([e2[key][s]["tardy"] for s in seeds]) for _, key, _, label, _ in MODELS}
+    labels = [m[3] for m in MODELS]
+    for pair in zip(*(vals[l] for l in labels)):
+        dx.plot(range(len(labels)), pair, color="#d0d0d0", lw=1.0, zorder=1)
+    for i, (*_, label, color) in enumerate(MODELS):
+        dx.plot(np.full(len(seeds), i), vals[label], ls="", marker="o", ms=4.5, color=color, alpha=0.8, zorder=2)
+        dx.plot([i], [vals[label].mean()], ls="", marker="D", ms=7, color=style.INK, mec="white", mew=0.8,
+                zorder=3)
+    dx.set_xticks(range(len(labels)), labels)
+    dx.set_xlim(-0.35, len(labels) - 0.65)
+    dx.set_ylim(0, np.ceil(max(v.max() for v in vals.values()) / 20) * 20)
+    dx.grid(axis="x", visible=False)
+    dx.set_ylabel("Min/job")
+    dx.set_title("(d) Average tardiness")
     return fig
 
 

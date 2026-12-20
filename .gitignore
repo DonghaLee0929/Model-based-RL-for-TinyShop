@@ -33,6 +33,7 @@ results/*/watchdog.out
 
 # Test runs, not results
 results/check_gantt/
+results/e6_why/batch200/
 
 # ---------------------------------------------------------------- video build
 # Per-scene renders; video/make_video.py rebuilds them. The final video stays.

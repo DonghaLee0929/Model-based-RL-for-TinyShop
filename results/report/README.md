@@ -19,8 +19,9 @@
 | EQ1 | `main/EQ1_world_model.pdf`, `main/EQ1_world_model.png` | 월드 모델 식 (2)–(5): RSSM과 손실 (예측 + 1.0 dynamics KL + 0.1 representation KL) | `results/diagrams/eq_world_model` | `.venv/bin/python -m viz.equations` |
 | EQ2 | `main/EQ2_actor_critic.pdf`, `main/EQ2_actor_critic.png` | 행위자·비평가 식 (6)–(8): 예측 보상의 λ-return, critic 손실, actor 손실 | `results/diagrams/eq_actor_critic` | `.venv/bin/python -m viz.equations` |
 | F12 | `main/F12_ablation.pdf`, `main/F12_ablation.png` | 같은 학습량 (25만 회) 절제 실험: 시뮬레이터와 두 모델의 상상 속 고장 빈도, 시험 시나리오 평균 지연, 실제 고장 하나의 비용 | `results/diagrams/f12_ablation` | `.venv/bin/python -m viz.ablation_figure   # 원자료: viz.imag_breakdowns (GPU), viz.breakdown_response --model results/r7_main:best.pt --out results/breakdown_250k (GPU)` |
-| E2 | `main/E2_tardiness.pdf`, `main/E2_tardiness.png` | 시험 시나리오 20개의 평균 지연: Model-based reinforcement learning, ATCS, Weighted sum (HW2 최적 매개변수), 시나리오별 ATCS 대 Model-based reinforcement learning | `results/e2_extra/final/e2_multiseed` | `.venv/bin/python -m scripts.e2_extra --model r7_cont=results/r7_cont:best.pt --report-only --final r7_cont` |
+| E2 | `main/E2_tardiness.pdf`, `main/E2_tardiness.png` | 시험 시나리오 20개의 평균 지연: Model-based reinforcement learning, ATCS, Weighted sum (검증 시나리오로 고른 w₁ = −0.18), 시나리오별 ATCS 대 Model-based reinforcement learning | `results/e2_extra/final/e2_multiseed` | `.venv/bin/python -m scripts.e2_extra --model r7_cont=results/r7_cont:best.pt --report-only --final r7_cont` |
 | E4 | `main/E4_late_jobs.pdf`, `main/E4_late_jobs.png` | Tardy jobs (%)와 tardy job의 평균 지연, 작업 유형별, Model-based reinforcement learning 대 ATCS | `results/e2_extra/final/e4_behaviour` | `.venv/bin/python -m viz.e4_figure --data results/e2_extra/final/e4_per_seed.json --out results/e2_extra/final/e4_behaviour` |
+| E6 | `main/E6_why.pdf`, `main/E6_why.png` | ATCS보다 나은 이유: 작업 유형별 지연 작업 비율, ATCS와 다르게 고른 결정에서 시작한 공정의 가공시간, 한 스테이션에만 정책을 쓴 실행의 평균 지연 | `results/e6_why/e6_why` | `.venv/bin/python -m scripts.e6_why --logdir results/r7_cont --ckpt best.pt   # GPU, 그다음 .venv/bin/python -m viz.why_figure` |
 
 ## 보조 (본문 그림과 일부 겹침: 부록이나 말로만)
 

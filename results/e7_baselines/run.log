@@ -1,0 +1,55 @@
+200/4158 runs, 1.4 min, about 28.0 min left
+400/4158 runs, 2.3 min, about 21.2 min left
+600/4158 runs, 3.2 min, about 18.8 min left
+800/4158 runs, 4.0 min, about 16.8 min left
+1000/4158 runs, 4.8 min, about 15.3 min left
+1200/4158 runs, 5.7 min, about 14.1 min left
+1400/4158 runs, 6.6 min, about 12.9 min left
+1600/4158 runs, 7.4 min, about 11.8 min left
+1800/4158 runs, 8.3 min, about 10.8 min left
+2000/4158 runs, 9.1 min, about 9.8 min left
+2200/4158 runs, 10.0 min, about 8.9 min left
+2400/4158 runs, 10.8 min, about 7.9 min left
+2600/4158 runs, 11.7 min, about 7.0 min left
+2800/4158 runs, 12.6 min, about 6.1 min left
+3000/4158 runs, 13.4 min, about 5.2 min left
+3200/4158 runs, 14.3 min, about 4.3 min left
+3400/4158 runs, 15.1 min, about 3.4 min left
+3600/4158 runs, 16.0 min, about 2.5 min left
+3800/4158 runs, 17.0 min, about 1.6 min left
+4000/4158 runs, 18.0 min, about 0.7 min left
+4158/4158 runs, 18.8 min, about 0.0 min left
+# E7 baselines: every policy on test scenarios 9001-9020 (n=20), 101 days, mean over scenarios
+
+Check: ATCS 30/1.5 here vs results/e2 atcs_best, max |HW2 tardiness difference| over seeds = 0.00e+00 min.
+Tuning grid: HW2's search values crossed (k1 10-90 by 10; k2 0.1 and 0.7-2.0 by 0.1; w[1] -0.40 to -0.10 by 0.02).
+Selection metric: HW2 average tardiness, except validation (tardy_all_hw2, as the learned model was chosen).
+'(bound)' rows were tuned on the test scenarios themselves and are not fair baselines.
+Ours − policy: paired over the 20 scenarios, t interval; negative means model-based RL is lower.
+
+| Policy | Tuned on | Parameters | Average tardiness (min/job) | Late share (%) | Mean lateness of late jobs (h) | 90th pct lateness (h) | Throughput (jobs/day) | Setups per day | Mean flow time (h) | Mean queue length (jobs) | Ours − policy, 95% CI (min) | Ours lower on |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Model-based RL (370k) | validation 8001-8005 |  | 20.2 | 18.8 | 1.62 | 4.00 | 28.65 | 44.9 | 19.41 | 3.90 |  |  |
+| ATCS | HW2 (seed 43) | 30,1.5 | 39.1 | 17.2 | 3.63 | 8.76 | 28.63 | 39.9 | 17.09 | 3.22 | -19.0 [-24.5, -13.4] | 20/20 |
+| ATCS | seed 42 | 30,1.6 | 40.3 | 17.3 | 3.67 | 9.06 | 28.63 | 40.6 | 17.17 | 3.25 | -20.1 [-26.1, -14.2] | 20/20 |
+| ATCS | validation 8001-8005 | 30,1.5 | 39.1 | 17.2 | 3.63 | 8.76 | 28.63 | 39.9 | 17.09 | 3.22 | -19.0 [-24.5, -13.4] | 20/20 |
+| ATCS | test 9001-9020 (bound) | 20,1.6 | 37.7 | 18.6 | 3.18 | 8.00 | 28.62 | 41.0 | 17.55 | 3.36 | -17.6 [-23.3, -11.8] | 19/20 |
+| ATCS | each test seed (bound) | per seed | 30.0 | 16.3 | 2.86 | 6.85 | 28.63 | 40.8 | 17.24 | 3.27 | -9.9 [-13.8, -5.9] | 19/20 |
+| Weighted sum | HW2 (seed 43) | -0.16 | 117.2 | 43.6 | 4.34 | 9.42 | 28.59 | 37.4 | 20.56 | 4.27 | -97.0 [-112.1, -81.9] | 20/20 |
+| Weighted sum | seed 42 | -0.18 | 115.6 | 42.7 | 4.35 | 9.59 | 28.59 | 37.0 | 20.47 | 4.24 | -95.4 [-110.5, -80.3] | 20/20 |
+| Weighted sum | validation 8001-8005 | -0.18 | 115.6 | 42.7 | 4.35 | 9.59 | 28.59 | 37.0 | 20.47 | 4.24 | -95.4 [-110.5, -80.3] | 20/20 |
+| Weighted sum | test 9001-9020 (bound) | -0.18 | 115.6 | 42.7 | 4.35 | 9.59 | 28.59 | 37.0 | 20.47 | 4.24 | -95.4 [-110.5, -80.3] | 20/20 |
+| Weighted sum | each test seed (bound) | per seed | 108.0 | 41.1 | 4.21 | 9.27 | 28.59 | 37.0 | 20.31 | 4.19 | -87.8 [-102.5, -73.2] | 20/20 |
+| EDD |  |  | 5900.3 | 96.2 | 101.67 | 183.23 | 26.16 | 59.2 | 118.82 | 33.69 | -5880.1 [-6077.0, -5683.3] | 20/20 |
+| FIFO |  |  | 17731.6 | 98.0 | 300.00 | 537.87 | 21.45 | 65.1 | 316.08 | 92.74 | -17711.5 [-17894.7, -17528.2] | 20/20 |
+| Random |  |  | 13598.0 | 97.3 | 232.74 | 427.94 | 23.19 | 63.1 | 247.16 | 72.46 | -13577.8 [-13852.2, -13303.5] | 20/20 |
+
+Per-seed picks (each test seed's best grid point):
+
+- ATCS: 9001: 20,1.6, 9002: 40,1.4, 9003: 40,1.6, 9004: 10,0.7, 9005: 20,1.7, 9006: 20,1.6, 9007: 20,1.7, 9008: 30,1.8, 9009: 20,1.3, 9010: 20,1.6, 9011: 20,1.9, 9012: 30,1.8, 9013: 20,1.7, 9014: 20,1.5, 9015: 30,1.6, 9016: 10,1.6, 9017: 30,1.7, 9018: 30,1.6, 9019: 40,1.6, 9020: 30,1.7
+- Weighted sum: 9001: -0.16, 9002: -0.2, 9003: -0.2, 9004: -0.18, 9005: -0.2, 9006: -0.16, 9007: -0.2, 9008: -0.2, 9009: -0.16, 9010: -0.2, 9011: -0.2, 9012: -0.18, 9013: -0.18, 9014: -0.18, 9015: -0.18, 9016: -0.18, 9017: -0.18, 9018: -0.18, 9019: -0.16, 9020: -0.16
+
+Validation means of the HW2 picks vs the validation picks (tardy_all_hw2, min):
+
+- ATCS: HW2 30,1.5 = 40.17; validation pick 30,1.5 = 40.17
+- Weighted sum: HW2 -0.16 = 136.25; validation pick -0.18 = 127.34

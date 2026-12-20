@@ -43,7 +43,7 @@ LABEL = {"r7": "Model-based reinforcement learning", "r7_sampled": "Model-based 
          "r6": "DreamerV3", "r6_sampled": "DreamerV3, sampled actions",
          "atcs_best": "ATCS", "atcs_default": "ATCS, k₁ = 1, k₂ = 0.1",
          "ws_best": "Weighted sum", "ws_default": "Weighted sum, w₁ = −0.3"}
-FIGURE = ["r7", "atcs_best", "ws_best"]   # most probable action, rules with their HW2-best parameters
+FIGURE = ["r7", "atcs_best", "ws_best"]   # most probable action; rules at their validation picks (validation_ws)
 FIGURE_PAIR = ("r7", "atcs_best")         # panel (b): the two per test scenario
 
 
@@ -193,6 +193,17 @@ def report(data, seeds, out):
     return summary
 
 
+def validation_ws(data):
+    """`data` with "ws_best" replaced by the weighted sum at its validation pick, the setting with the
+    lowest average tardiness on validation scenarios 8001-8005 (results/e7_baselines; the rule that
+    chose our checkpoint). ATCS's validation pick is its HW2 best, so only the weighted sum changes.
+    The figures draw this; per_seed.json and the tables keep the HW2-best run."""
+    e7 = os.path.join(ROOT, "results", "e7_baselines")
+    with open(os.path.join(e7, "summary.json"), encoding="utf-8") as f:
+        ws = next(r for r in json.load(f)["rows"] if r["policy"] == "Weighted sum" and r["in_table"])
+    return {**data, "ws_best": _load(os.path.join(e7, "runs.json"))["ws:" + ws["parameters"]]}
+
+
 def figure(data, summary, seeds, out):
     """Left: each policy's average tardiness over the test scenarios (box + one dot per
     scenario). Right: model-based reinforcement learning and ATCS on each test scenario, sorted by ATCS."""
@@ -200,6 +211,7 @@ def figure(data, summary, seeds, out):
     sys.path.insert(0, ROOT)
     from viz import style
     plt = style.setup()
+    data = validation_ws(data)
     keys = [k for k in FIGURE if k in summary["policies"]]
     color = {k: style.DREAM if k.startswith("r7") else style.SECOND if k.startswith("r6") else style.REAL
              for k in keys}
@@ -243,7 +255,7 @@ def figure(data, summary, seeds, out):
 def poster(w, h):
     """Poster version of figure() (viz/poster.py, slide 10): the same two panels for the final
     model (results/e2_extra/final, written by scripts/e2_extra.py --final), drawn at w x h inches
-    with the poster's text sizes."""
+    with the poster's text sizes; the weighted sum at its validation pick (validation_ws)."""
     import sys
     sys.path.insert(0, ROOT)
     from viz import style
@@ -252,6 +264,7 @@ def poster(w, h):
     data = _load(os.path.join(final, "per_seed.json"))
     with open(os.path.join(final, "summary.json"), encoding="utf-8") as f:
         summary = json.load(f)
+    data = validation_ws(data)
     seeds = SEEDS
     keys = [k for k in FIGURE if k in summary["policies"]]
     color = {k: style.DREAM if k.startswith("r7") else style.REAL for k in keys}

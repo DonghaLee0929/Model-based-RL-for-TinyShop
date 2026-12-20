@@ -17,18 +17,26 @@ IE532 term project, KAIST. Dongha Lee.
 
 20 test scenarios (seeds 9001–9020), each 101 simulated days, scored as in HW2 (first daily batch dropped).
 
-| Policy | Mean tardiness (min/job) | Tardy jobs | Mean tardiness of a tardy job (h) |
-|---|---|---|---|
-| Model-based reinforcement learning | 20.17 | 18.8% | 1.62 |
-| ATCS, HW2-best parameters | 39.12 | 17.2% | 3.63 |
-| Weighted sum, HW2-best parameters | 117.18 | 43.6% | 4.34 |
+ATCS and weighted sum decide like the learned policy: at the same decision points, among the same actions (the
+head job of a sub-queue on an idle machine), from observed values only. Their parameters come in two tunings
+(`TUNED` in [tinyshop/rules.py](tinyshop/rules.py)): picked on the validation scenarios 8001–8005, as the learned
+policy's checkpoint was, and picked on the test scenarios themselves (hindsight).
 
-- Lower mean tardiness than ATCS in 20 of 20 scenarios: −18.95 min/job, 95% CI [−24.53, −13.38], paired t-test.
+| Policy | Tuned on | Mean tardiness (min/job) | Tardy jobs | Mean tardiness of a tardy job (h) |
+|---|---|---|---|---|
+| Model-based reinforcement learning | validation | 20.2 | 18.8% | 1.62 |
+| ATCS (k₁ = 30, k₂ = 1.5) | validation | 39.1 | 17.2% | 3.63 |
+| ATCS (k₁ = 20, k₂ = 1.6) | test, hindsight | 37.7 | 18.6% | 3.18 |
+| Weighted sum (w₁ = −0.18) | validation; the hindsight pick is the same | 115.6 | 42.7% | 4.35 |
+
+- Lower mean tardiness than ATCS tuned on validation in 20 of 20 scenarios: −19.0 min/job, 95% CI [−24.5, −13.4]
+  (paired over scenarios). ATCS tuned on the test scenarios in hindsight: −17.6 [−23.3, −11.8], lower in 19 of 20.
 - The share of tardy jobs does not differ significantly from ATCS (p = 0.14). Tardy jobs finish much closer to their due dates.
 - World model, 15 decisions ahead: R² over the observation is 0.52, compared with −0.47 for predicting no change.
 - 1,024 imagined shops run in parallel on one RTX 4090. Training generated 6B imagined decisions from 13M real ones.
 
-Tables: [results/e2_extra/final/summary.md](results/e2_extra/final/summary.md). Figures and the factory video:
+Tables: [results/e7_baselines/kpi_table.md](results/e7_baselines/kpi_table.md) (more columns, EDD, FIFO and Random) and
+[results/e2_extra/final/summary.md](results/e2_extra/final/summary.md). Figures and the factory video:
 [results/report/](results/report/).
 
 ## Installation
@@ -91,6 +99,10 @@ open at the end included.
 python -m scripts.e2_multiseed                  # test scenarios 9001-9020: rules (CPU) and models (GPU)
 python -m scripts.e2_extra --model r7_cont=results/r7_cont:best.pt   # another checkpoint, paired with the above
 python -m scripts.e4_behaviour                  # tardy jobs and lateness by job type, against ATCS
+python -m scripts.e7_baselines --part rules --workers 8   # rule baselines on the tuning grid (CPU)
+python -m scripts.e7_baselines --part ours      # the learned policy with the same KPIs (GPU)
+python -m scripts.e7_baselines --report-only    # KPI table; checks rules.TUNED against the grid picks
+python -m scripts.e6_why --logdir results/r7_cont --ckpt best.pt   # where the gain over ATCS comes from (GPU)
 python -m viz.components --logdir results/r7_cont --replot     # world-model accuracy by prediction (F6)
 python -m viz.factory_movie --logdir results/r7_cont --ckpt best.pt --window-cache results/r7_cont/video/factory_window.pkl
 python -m scripts.collect_report                # copy the final figures and the factory video to results/report/
