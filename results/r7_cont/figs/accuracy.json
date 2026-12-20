@@ -178,7 +178,7 @@
      "mask_exact_naive": 0.0176
     }
    },
-   "f3": {
+   "cumulative": {
     "elapsed_min": {
      "real_mean": 95.33672332763672,
      "dream_mean": 94.49845123291016,
@@ -368,7 +368,7 @@
      "mask_exact_naive": 0.0098
     }
    },
-   "f3": {
+   "cumulative": {
     "elapsed_min": {
      "real_mean": 94.09771728515625,
      "dream_mean": 93.24502563476562,

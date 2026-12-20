@@ -1,0 +1,42 @@
+{
+ "checkpoint": "results/r7_cont/best.pt",
+ "window": "gantt_breakdown.json",
+ "posterior_seed": 0,
+ "pictures": [
+  {
+   "picture": 1,
+   "window_decision": 13,
+   "run_decision": 15162,
+   "machine_states_same": 8,
+   "machines": 8,
+   "queue_slots_same": 31,
+   "queue_slots": 32
+  },
+  {
+   "picture": 2,
+   "window_decision": 14,
+   "run_decision": 15163,
+   "machine_states_same": 8,
+   "machines": 8,
+   "queue_slots_same": 31,
+   "queue_slots": 32
+  },
+  {
+   "picture": 3,
+   "window_decision": 15,
+   "run_decision": 15164,
+   "machine_states_same": 8,
+   "machines": 8,
+   "queue_slots_same": 32,
+   "queue_slots": 32
+  }
+ ],
+ "drawing": {
+  "id": "a9ea7bc1a2920a1e",
+  "files": [
+   "viz/factory_movie.py",
+   "viz/decode.py",
+   "viz/style.py"
+  ]
+ }
+}

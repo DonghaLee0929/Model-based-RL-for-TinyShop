@@ -1,26 +1,24 @@
 """World-model error against how far ahead it predicts, and over the whole stretch
-imagination training uses (F3), project_plan.md 5.2. The per-step curves (once F2) are
-drawn by viz/components.py (F6), on the same trajectories and cuts; this file keeps their
-numbers in accuracy.json and .npz.
+imagination training uses (the cumulative figure). The per-step curves are drawn by
+viz/components.py, on the same trajectories and cuts; this file keeps their numbers in
+accuracy.json and .npz.
 
 For each PyDES trajectory the model filters its posterior from the first decision
 (viz/rollout.py, as the agent's latent while acting) and at `windows` random cuts
 predicts the next imag_horizon decisions from the real actions alone (open loop).
 One trajectory, eval.days long, eval seed: the run's policy in PyDES
-(agent/evaluate.evaluate_policy). Runs before 2026-12-20 also measured ATCS with random
-actions (atcs_noisy); the report leaves it out, and --replot draws TRAJS only.
+(agent/evaluate.evaluate_policy); --replot draws the trajectories of TRAJS.
 
-Per decision ahead h = 1..H (accuracy.json curves, F6 draws them):
-  elapsed time to the decision        MAE, minutes       naive: the trajectory's mean
-  tardiness increment (reward)        MAE, hours         naive: the trajectory's mean
-  machine states (8 machines)         share right        naive: no machine changes after the cut
-  valid-action set (mask, 17 entries) share exactly right naive: the mask at the cut
-F3: per window, the imag_horizon totals of elapsed time and of the tardiness increment, real
-against dreamed, with the y = x line.
+Per decision ahead h = 1..H (accuracy.json curves, viz/components.py draws them):
+  elapsed time to the decision     MAE, minutes                naive: the trajectory's mean
+  tardiness increment (reward)     MAE, hours                  naive: the trajectory's mean
+  machine states (8 machines)      share right                 naive: no machine changes after the cut
+  mask (17 entries)                share with every entry right  naive: the mask at the cut
+Cumulative figure: per window, the imag_horizon totals of elapsed time and of the tardiness
+increment, real against dreamed, with the y = x line.
 
   python -m viz.accuracy --logdir results/r6_main --ckpt best.pt
-Writes <logdir>/figs/f3_cumulative.{pdf,png},
-accuracy.json (numbers for the slide text) and accuracy.npz (per window and step).
+Writes <logdir>/figs/cumulative.{pdf,png}, accuracy.json and accuracy.npz (per window and step).
 """
 import argparse
 import json
@@ -33,13 +31,13 @@ from viz import style
 from viz.decode import machine_states
 
 TRAJS = (("model", "Learned policy", style.DREAM),)   # key, label, colour
+FIGURE = "cumulative"
 
 
-def trajectory(agent, cfg, traj, days, seed):
-    """One PyDES run of the learned policy ('model') or of a rule; the episode arrays."""
-    from agent.evaluate import evaluate_policy, evaluate_rule
-    run = evaluate_policy(agent, days, seed) if traj == "model" else evaluate_rule(traj, days, seed)
-    return run[1]
+def trajectory(agent, days, seed):
+    """The episode arrays of one PyDES run of the learned policy."""
+    from agent.evaluate import evaluate_policy
+    return evaluate_policy(agent, days, seed)[1]
 
 
 @torch.no_grad()
@@ -59,7 +57,7 @@ def predict(agent, episode, cuts, horizon):
 
 def errors(true, dream, at_cut, episode):
     """Per-step curves (length horizon) for the model and the naive predictors, and the
-    per-window totals for F3."""
+    per-window totals for the cumulative figure."""
     dt_mean, r_mean = float(np.mean(episode["dt"][1:])), float(np.mean(episode["reward_accrual"][1:]))
     ms_t, ms_d = machine_states(true["state"]), machine_states(dream["state"])
     ms_cut = machine_states(at_cut["state"])[:, None]
@@ -81,7 +79,7 @@ def errors(true, dream, at_cut, episode):
 
 
 # ------------------------------------------------------------------ figures
-def plot_f3(res, horizon, base):
+def plot_cumulative(res, horizon, base):
     plt = style.setup()
     fig, axes = plt.subplots(1, 2, figsize=(9.0, 4.3))
     fig.subplots_adjust(left=0.08, right=0.97, top=0.84, bottom=0.14, wspace=0.3)
@@ -90,14 +88,13 @@ def plot_f3(res, horizon, base):
     for ax, (key, title) in zip(axes, specs):
         lo, hi = np.inf, -np.inf
         notes = []
-        for traj, label, color in TRAJS:
+        for traj, _, color in TRAJS:
             t = res[traj]["totals"]
             a, b = t[key + "_real"], t[key + "_dream"]
-            ax.scatter(a, b, s=14, color=color, alpha=0.5, lw=0.4, edgecolors="white", label=label)
+            ax.scatter(a, b, s=14, color=color, alpha=0.5, lw=0.4, edgecolors="white")
             lo, hi = min(lo, a.min(), b.min()), max(hi, a.max(), b.max())
             if a.std() > 0 and b.std() > 0:
-                r = f"r = {np.corrcoef(a, b)[0, 1]:.2f}"
-                notes.append(f"{label}: {r}" if len(TRAJS) > 1 else r)
+                notes.append(f"r = {np.corrcoef(a, b)[0, 1]:.2f}")
         pad = (hi - lo) * 0.03
         ax.plot([lo - pad, hi + pad], [lo - pad, hi + pad], color=style.BASELINE, lw=1.0, zorder=0)
         ax.set_xlim(lo - pad, hi + pad)
@@ -108,8 +105,6 @@ def plot_f3(res, horizon, base):
         ax.set_ylabel("World model")
         ax.text(0.98, 0.03, "\n".join(notes), transform=ax.transAxes, ha="right", va="bottom",
                 color=style.INK2, fontsize=style.LABEL_PT)
-    if len(TRAJS) > 1:
-        axes[0].legend(loc="upper left", markerscale=1.6, handletextpad=0.3)
     return style.save(fig, base)
 
 
@@ -120,7 +115,7 @@ def measure(agent, cfg, days, seed, n_windows, window_seed=0):
     torch.manual_seed(window_seed)
     res, per_decision = {}, []
     for traj, label, _ in TRAJS:
-        ep = trajectory(agent, cfg, traj, days, seed)
+        ep = trajectory(agent, days, seed)
         rng = np.random.default_rng(window_seed)
         cuts = np.sort(rng.integers(1, len(ep["action"]) - horizon, size=n_windows))
         true, dream, at_cut = predict(agent, ep, cuts, horizon)
@@ -135,17 +130,17 @@ def summary(res, horizon, minutes_per_decision, days, seed, ckpt):
            "minutes_per_decision": minutes_per_decision, "trajectories": {}}
     for traj, r in res.items():
         c, t = r["curves"], r["totals"]
-        f3 = {}
+        cumulative = {}
         for key in ("elapsed_min", "tardy_h"):
             a, b = t[key + "_real"], t[key + "_dream"]
-            f3[key] = {"real_mean": float(a.mean()), "dream_mean": float(b.mean()),
+            cumulative[key] = {"real_mean": float(a.mean()), "dream_mean": float(b.mean()),
                        "mae": float(np.abs(b - a).mean()), "bias": float((b - a).mean()),
                        "corr": float(np.corrcoef(a, b)[0, 1]) if a.std() > 0 and b.std() > 0 else float("nan")}
         out["trajectories"][traj] = {
             "label": r["label"], "windows": int(len(r["cuts"])),
             "curves": {k: [round(float(x), 4) for x in v] for k, v in c.items()},
             "at_h": {f"h{h}": {k: round(float(v[h - 1]), 4) for k, v in c.items()} for h in (1, 5, horizon)},
-            "f3": f3}
+            "cumulative": cumulative}
     return out
 
 
@@ -178,7 +173,7 @@ def main():
     if args.replot:
         out = args.out or os.path.join(args.logdir, "figs")
         res, horizon, mpd = load_saved(out)
-        plot_f3(res, horizon, os.path.join(out, "f3_cumulative"))
+        plot_cumulative(res, horizon, os.path.join(out, FIGURE))
         print("redrawn", out)
         return
     cfg, agent, _ = load_agent(args.logdir, args.ckpt, args.device)
@@ -187,7 +182,7 @@ def main():
     res, horizon, mpd = measure(agent, cfg, days, seed, args.windows)
     out = args.out or os.path.join(args.logdir, "figs")
     os.makedirs(out, exist_ok=True)
-    plot_f3(res, horizon, os.path.join(out, "f3_cumulative"))
+    plot_cumulative(res, horizon, os.path.join(out, FIGURE))
     s = summary(res, horizon, mpd, days, seed, os.path.join(args.logdir, args.ckpt))
     with open(os.path.join(out, "accuracy.json"), "w", encoding="utf-8") as f:
         json.dump(s, f, indent=1)
@@ -195,7 +190,7 @@ def main():
                         **{f"{t}_{k}": v for t, r in res.items() for k, v in {**r["curves"], **r["totals"],
                                                                               "cuts": r["cuts"]}.items()})
     for traj, r in s["trajectories"].items():
-        print(traj, json.dumps(r["at_h"]), json.dumps(r["f3"]))
+        print(traj, json.dumps(r["at_h"]), json.dumps(r["cumulative"]))
     print("written", out)
 
 

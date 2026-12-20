@@ -6,7 +6,7 @@ leading shape; the last axis is the observation.
 
 Layout: 4 stations x 8 queue slots x 4 values (128), then 8 machines x 22 values
 (176), then elapsed time since the last arrival, WIP, overdue WIP (3), then the
-asking station one-hot (4).
+deciding station one-hot (4).
 """
 import numpy as np
 
@@ -54,7 +54,7 @@ def shop_counts(states):
     return s[..., _M_END + 1], s[..., _M_END + 2]
 
 
-def asking_station(states):
+def deciding_station(states):
     """(...) index of the station asked for a decision, -1 when none."""
     s = _check(states)
     one = s[..., _M_END + 3:_M_END + 3 + N_STATION]

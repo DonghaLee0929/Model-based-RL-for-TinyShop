@@ -4,9 +4,10 @@ Run from the project root, after scripts/compare_policies.py:
   python -m scripts.behaviour_vs_atcs                 (run what is missing, then tables)
   python -m scripts.behaviour_vs_atcs --report-only
 
-Same seeds as E2 (common random numbers), 101 days. r7 best.pt takes the most probable action
-in one policy batch with the same loop and seeding as agent.evaluate.evaluate_policies, so its
-runs are E2's runs (checked: the HW2 tardiness per seed must equal results/e2/per_seed.json).
+Same seeds as scripts/compare_policies.py (common random numbers), 101 days. r7 best.pt takes the
+most probable action in one policy batch with the same loop and seeding as
+agent.evaluate.evaluate_policies, so its runs are those of scripts/compare_policies.py (checked: the
+HW2 tardiness per seed must equal results/compare_policies/per_seed.json).
 At every r7 decision the ATCS best action is computed from the same state and not executed
 (the ATCS rule reads the shop and changes nothing).
 
@@ -27,9 +28,9 @@ import time
 
 import numpy as np
 
-from scripts.compare_policies import ROOT, SEEDS, _load, _save
+from scripts.compare_policies import OUT, ROOT, SEEDS, _load, _save
 
-OUT = os.path.join(ROOT, "results", "e2")
+PER_SEED = "behaviour_per_seed.json"   # in OUT, and in scripts/compare_checkpoints.FINAL for the final model
 STATES = ["IDLE", "WORK", "SETUP", "CM"]
 POLICIES = ["r7", "atcs_best"]
 
@@ -190,15 +191,15 @@ def run_model(data, path, seeds, days, logdir, ckpt):
 
 
 def report(data, seeds, out):
-    e2 = _load(os.path.join(out, "per_seed.json"))
+    per_seed = _load(os.path.join(out, "per_seed.json"))
     check = {}
     for k in POLICIES:
-        if k in e2:
-            diff = max(abs(data[k][str(s)]["tardy"] - e2[k][str(s)]["tardy"]) for s in seeds)
+        if k in per_seed:
+            diff = max(abs(data[k][str(s)]["tardy"] - per_seed[k][str(s)]["tardy"]) for s in seeds)
             check[k] = diff
     mean = lambda k, key: np.mean([np.asarray(data[k][str(s)][key], dtype=float) for s in seeds], axis=0)
     sd = lambda k, key: np.std([np.asarray(data[k][str(s)][key], dtype=float) for s in seeds], axis=0, ddof=1)
-    res = {"seeds": seeds, "same_runs_as_e2_max_abs_tardy_diff": check, "policies": {}}
+    res = {"seeds": seeds, "same_runs_as_compare_policies_max_abs_tardy_diff": check, "policies": {}}
     for k in POLICIES:
         res["policies"][k] = {key: np.asarray(mean(k, key)).tolist() for key in
                               ["tardy", "late_share", "late_mean_h", "agree", "agree_slot", "agree_all",
@@ -208,11 +209,10 @@ def report(data, seeds, out):
         res["policies"][k]["late_h_pct"] = {p: float(np.mean([data[k][str(s)]["late_h_pct"][p] for s in seeds]))
                                             for p in ("p50", "p90", "p99")}
         res["policies"][k]["sd"] = {key: np.asarray(sd(k, key)).tolist() for key in ["setups_per_day_all", "flow_h"]}
-    _save(os.path.join(out, "e4_summary.json"), res)
 
     r, a = res["policies"]["r7"], res["policies"]["atcs_best"]
-    L = [f"E4, seeds {seeds[0]}-{seeds[-1]} (n={len(seeds)}), 101 days; mean over seeds. "
-         f"Same runs as E2 (max |tardy difference| per seed: {check}).", "",
+    L = [f"Behaviour against ATCS, seeds {seeds[0]}-{seeds[-1]} (n={len(seeds)}), 101 days; mean over seeds. "
+         f"Same runs as scripts/compare_policies.py (max |tardy difference| per seed: {check}).", "",
          "| | r7 best.pt | ATCS best |", "|---|---|---|",
          f"| HW2 tardy (min/job) | {r['tardy']:.2f} | {a['tardy']:.2f} |",
          f"| late share | {100 * r['late_share']:.1f}% | {100 * a['late_share']:.1f}% |",
@@ -241,7 +241,7 @@ def report(data, seeds, out):
     rowt("late share", lambda k: f"{100 * r['late_by_type'][k]:.1f}% / {100 * a['late_by_type'][k]:.1f}%")
     rowt("mean lateness of late jobs (h)", lambda k: f"{r['late_mean_h_by_type'][k]:.2f} / {a['late_mean_h_by_type'][k]:.2f}")
     # (each job passes every station once, so the dispatch share by job type is the same 25% for
-    # every policy over a run; it stays in e4_per_seed.json as type_share and is not tabled)
+    # every policy over a run; it stays in behaviour_per_seed.json as type_share and is not tabled)
     from scripts.compare_policies import paired
     col = lambda k, f: np.array([f(data[k][str(x)]) for x in seeds], dtype=float)
     tests = [("setups per day", lambda d: d["setups_per_day_all"]),
@@ -259,9 +259,9 @@ def report(data, seeds, out):
         sc, u = (100.0, " pp") if name.startswith("late share") else (1.0, "")
         L.append(f"| {name} | {sc * t['mean']:+.2f}{u} | [{sc * t['ci95'][0]:+.2f}, {sc * t['ci95'][1]:+.2f}] | "
                  f"{t['lower_on']}/{t['n']} |")
-    _save(os.path.join(out, "e4_summary.json"), res)
+    _save(os.path.join(out, "behaviour_summary.json"), res)
     text = "\n".join(L) + "\n"
-    with open(os.path.join(out, "e4_summary.md"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(out, "behaviour_summary.md"), "w", encoding="utf-8") as fh:
         fh.write(text)
     print(text)
 
@@ -275,7 +275,7 @@ def main():
     ap.add_argument("--ckpt", default="best.pt")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
-    path = os.path.join(args.out, "e4_per_seed.json")
+    path = os.path.join(args.out, PER_SEED)
     data = _load(path)
     if not args.report_only:
         from agent.model import load_config

@@ -1,9 +1,9 @@
 """The shop in the simulator (PyDES) and in the world model, side by side, as a video.
 
-The window is the Gantt chart's F1 (viz/gantt.py --window breakdown, read from its json): a
+The window is the Gantt chart's (viz/gantt.py --window breakdown, read from its json): a
 PyDES run of the learned policy; the model watches the first `context` decisions (its latent
 filtered from the first decision of the run, as while acting) and then predicts `horizon`
-decisions from the same actions, open loop. The same posterior and dream seed as F1 give the
+decisions from the same actions, open loop. The same posterior and dream seed as the Gantt chart give the
 same dream. Both shops are drawn from decision-time observations through viz/decode.py.
 
 The floor: four stations. Each station has a rack of waiting jobs (rows: the two steps done
@@ -20,7 +20,7 @@ ends earlier or later (at least feasibility.TOL); more or fewer jobs waiting. Th
 gives the clock difference; the counts below it, WIP and late jobs. Hatching and crosses mark what the real shop could not
 carry out. The decision bar marks the context and the open-loop prediction, as in DreamerV3's
 Fig. 3, and at its right "Prediction R²" at the decision shown, with its change from the decision
-before: the R² of F6 and the video's S20 (viz/components.all_values), here for this one window.
+before: the R² of viz/components.all_values, here for this one window.
 
   python -m viz.factory_movie --logdir results/r7_main --ckpt best.pt
 Writes <logdir>/video/factory_breakdown.mp4, a still (.png) and the window's summary (.json).
@@ -41,17 +41,13 @@ from viz.gantt import CONTEXT_SHARE
 from viz.gantt import STATE_STYLE, IDLE_TRACK, dream_window, violations, state_agreement
 
 STATION_NOTE = ("Breakdowns", "Setup 10 min", "Breakdowns", "Setup 40 min")
-STATE_NAME = {IDLE: "Idle", WORK: "Processing", SETUP: "Setup", REPAIR: "Repair"}
 LAMP = {IDLE: "#b9bec4", WORK: STATE_STYLE[WORK][1], SETUP: STATE_STYLE[SETUP][1], REPAIR: STATE_STYLE[REPAIR][1]}
 WINDOW_TEXT = {WORK: "white", SETUP: style.INK, REPAIR: "white", IDLE: style.INK2}
 HOUSING, HOUSING_EDGE, PANEL = "#e6e9ed", "#7d848c", "#4b5563"
 PALLET, PALLET_LATE, TRANSIT = "#9aa1a9", style.INK, "#5f6772"
 BELT, BELT_EDGE, CHEVRON = "#e4e4e4", "#c9c9c9", "#a9a9a9"
-INFEASIBLE_TEXT = {"dispatch_busy_machine": "Machine still busy", "dispatch_empty_queue": "Job not in queue",
-                   "no_dispatch": "Works with no job", "processing_time": "Impossible processing time",
-                   "setup_occurrence": "Impossible setup", "setup_time": "Impossible setup time",
-                   "breakdown_occurrence": "Impossible breakdown", "repair_time": "Impossible repair time"}
 MAX_PALLETS = 4
+BUBBLE_FONT, BUBBLE_UP, BUBBLE_DOWN = 11.5, 0.9, 2.9   # machine bubbles: size, centre above the top / below the foot
 GRID = (("top", 0), ("top", 1), ("bottom", 0), ("bottom", 1))   # S1 S2 / S3 S4 (row, column)
 
 
@@ -69,8 +65,8 @@ ROUTE = __import__("tinyshop.shop", fromlist=["init_config"]).init_config()["rou
 
 # ------------------------------------------------------------------ data
 def window_data(agent, cfg, gantt):
-    """The F1 window (gantt: viz/gantt.py json) with the clock of its first decision and the
-    constraint checks. Reproduces F1's dream: same run, posterior seed and dream seed."""
+    """The Gantt chart's window (gantt: viz/gantt.py json) with the clock of its first decision and the
+    constraint checks. Reproduces the Gantt chart's dream: same run, posterior seed and dream seed."""
     import torch
     from agent.evaluate import evaluate_policy
     from viz.rollout import history_posterior
@@ -89,7 +85,7 @@ def window_data(agent, cfg, gantt):
     win["seed"] = seed
     from tinyshop.env import N_DISPATCH
     from viz.components import all_values
-    c = int(win["context"])                # F6's R2 per predicted decision, for this one window
+    c = int(win["context"])                # R² of viz/components per predicted decision, this window
     fit = all_values({"state": win["real_states"][None, c:], "mask": win["real_masks"][None, c:]},
                      {"state": win["dream_states"][None, c:], "mask": win["dream_masks"][None]},
                      {"state": win["real_states"][[c - 1]], "mask": win["real_masks"][[c - 1]]},
@@ -201,7 +197,7 @@ class Side:
                              "xmark": any(v["t1"] == v["t0"] for v in viol),
                              "viol": viol[0]["type"] if viol else None})
         return {"tau": tau, "q": q, "late": self.head_late[i], "wip": int(self.wip[i]),
-                "overdue": int(self.overdue[i]), "machines": machines, "asking": int(self.stations[i]),
+                "overdue": int(self.overdue[i]), "machines": machines, "deciding": int(self.stations[i]),
                 "dispatch": disp, "transit": transit if (j > 0 and frac < 1.0) else [], "frac": frac,
                 "decision": i}
 
@@ -345,8 +341,8 @@ DRAWING_FILES = ("viz/factory_movie.py", "viz/decode.py", "viz/style.py")  # wha
 
 
 def drawing_id(files=DRAWING_FILES):
-    """Hash of the code that draws a shop: V1 (its json) and F0's shop pictures (f0_parts/parts.json)
-    record it, and video/make_video.py checks that both match the code as it is now."""
+    """Hash of the code that draws a shop: the factory video (its json) and the method figure's shop
+    pictures (method_parts/parts.json) record it, so both can be checked against the code as it is now."""
     import hashlib
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     h = hashlib.sha256()
@@ -440,8 +436,9 @@ class Panel:
                          arrowprops=dict(arrowstyle="-|>", color=CHEVRON, lw=1.8, mutation_scale=17))
 
     def _bubble(self, anchor, text_xy, ha):
-        b = self.ax.annotate("", anchor, text_xy, fontsize=12.5, color=style.INK, ha=ha, va="center", zorder=20,
-                             bbox=dict(boxstyle="round,pad=0.45,rounding_size=0.8", fc="#fffdf2", ec=style.INK, lw=1.3),
+        b = self.ax.annotate("", anchor, text_xy, fontsize=BUBBLE_FONT, color=style.INK, ha=ha, va="center", zorder=20,
+                             linespacing=1.05,
+                             bbox=dict(boxstyle="round,pad=0.35,rounding_size=0.8", fc="#fffdf2", ec=style.INK, lw=1.3),
                              arrowprops=dict(arrowstyle="wedge,tail_width=0.9,shrink_factor=0.5", fc="#fffdf2",
                                              ec=style.INK, lw=1.3, shrinkA=0, shrinkB=1.5),
                              annotation_clip=False, visible=False)
@@ -473,12 +470,14 @@ class Panel:
         for m in range(N_MACHINE):
             mx = mx0 + m * (mw + mgap)
             mb = self._machine(st * N_MACHINE + m, mx, my, mw, mh)
+            # a machine's bubble sits on the machine's rack side, over its control strip and lamp (top
+            # row) or its progress bar and the rack's header (bottom row), so it hides no waiting job
             if row == "top":
-                anchor = (mx + mw / 2 - 2.0, my + mh + 0.2)
-                text_xy = (mx + mw / 2, my + mh + 6.4)
+                anchor = (mx + mw / 2 + 1.0, my + mh - 2.6)
+                text_xy = (mx + mw / 2 + 1.0, my + mh + BUBBLE_UP)
             else:
-                anchor = (mx + mw / 2, my - 1.9)
-                text_xy = (mx + mw / 2, my - 7.4)
+                anchor = (mx + mw / 2, my + 0.4)
+                text_xy = (mx + mw / 2, my - BUBBLE_DOWN)
             mb["bubble"] = (anchor, text_xy, "center")
             mb["out"] = (mx + mw / 2, my + (mh if row == "top" else 0.0))
             c["machines"].append(mb)
@@ -553,8 +552,7 @@ class Panel:
         ax.add_patch(bar)
         x, = ax.plot([mx + mw / 2], [my + 1.0 + (mh - 4.0) / 2], "x", ms=34, mew=4.0, color=style.INK, zorder=7,
                      visible=False)
-        return {"window": window, "txt": txt, "lamp": lamp, "bar": bar, "w": mw, "x": x,
-                "in_xy": (mx + mw / 2, my + mh)}
+        return {"window": window, "txt": txt, "lamp": lamp, "bar": bar, "w": mw, "x": x}
 
     # -------------------------------------------------------------- paths of moving jobs
     def _loop_point(self, p):
@@ -616,9 +614,9 @@ class Panel:
         self.counts.set_text(counts)
         self.note.set_text(note)
         for st, c in self.cells.items():
-            asking = flash and v["asking"] == st
-            c["frame"].set_edgecolor(style.INK if asking else style.AXIS)
-            c["frame"].set_linewidth(2.6 if asking else 1.2)
+            deciding = flash and v["deciding"] == st
+            c["frame"].set_edgecolor(style.INK if deciding else style.AXIS)
+            c["frame"].set_linewidth(2.6 if deciding else 1.2)
             for slot, rects in c["pallets"].items():
                 n = int(v["q"][st, slot])
                 late = bool(v["late"][st, slot]) and n > 0
@@ -644,8 +642,8 @@ class Panel:
                 x0, y0 = c["slot_xy"][slot]
                 c["ring"].set_xy((x0, y0))
                 c["ring"].set_visible(True)
-                c["arrow"].xy = c["machines"][k % N_MACHINE]["in_xy"] if GRID[st][0] == "bottom" else \
-                    (c["machines"][k % N_MACHINE]["in_xy"][0], c["machines"][k % N_MACHINE]["in_xy"][1] + 0.2)
+                ox, oy = c["machines"][k % N_MACHINE]["out"]   # the arrow stops at the machine's rack side
+                c["arrow"].xy = (ox, oy + (0.2 if GRID[st][0] == "top" else 0.0))
                 c["arrow"].set_position((x0 + c["slot_w"] / 2, y0 + (0.0 if GRID[st][0] == "top" else 2.7)))
                 c["arrow"].set_visible(True)
             else:
@@ -676,6 +674,7 @@ class Panel:
 def build_figure():
     plt = style.setup()
     import matplotlib.patches as mp
+    from matplotlib.lines import Line2D
     fig = plt.figure(figsize=(19.2, 10.8), dpi=100)
     fig.patch.set_facecolor("white")
     real = Panel(fig, [0.012, 0.135, 0.482, 0.725], "Simulator", style.REAL, False, conveyor=False)
@@ -685,16 +684,21 @@ def build_figure():
     renderer = fig.canvas.get_renderer()
     items = [dict(fc=STATE_STYLE[WORK][1]), "Processing", dict(fc=STATE_STYLE[SETUP][1]), "Setup",
              dict(fc=STATE_STYLE[REPAIR][1]), "Repair", dict(fc=IDLE_TRACK), "Idle",
-             dict(fc=IDLE_TRACK, hatch="////"), "Infeasible",
+             dict(fc=IDLE_TRACK, hatch="////"), dict(xmark=True), "Infeasible",
              dict(fc=PALLET, small=True), "Waiting job", dict(fc=PALLET_LATE, small=True), "Late job"]
+    key, small_key, gap = (0.016, 0.026), (0.0095, 0.017), 0.005   # key sizes and spacing, figure fractions
     x, y = 0.012, 0.024
     for it in items:
-        if isinstance(it, dict):
-            w, h = (0.0095, 0.017) if it.get("small") else (0.016, 0.026)
+        if isinstance(it, dict) and it.get("xmark"):     # the cross a machine shows for an infeasible event
+            fig.lines.append(Line2D([x + key[0] / 2], [y], transform=fig.transFigure, marker="x", ms=16, mew=2.6,
+                                    color=style.INK, ls="none"))
+            x += key[0] + gap
+        elif isinstance(it, dict):
+            w, h = small_key if it.get("small") else key
             fig.patches.append(mp.Rectangle((x, y - h / 2), w, h, transform=fig.transFigure, fc=it["fc"],
                                             ec="none" if it.get("small") else "#bdbdbd", lw=0.8,
                                             hatch=it.get("hatch")))
-            x += w + 0.005
+            x += w + gap
         else:
             t = fig.text(x, y, it, fontsize=14, va="center", color=style.INK2)
             x += t.get_window_extent(renderer).width / fig.bbox.width + 0.018
@@ -755,7 +759,7 @@ def render(win, out, fps=30, sec_per_decision=1.4, hold_start=1.5, hold_end=4.0,
     real, dream = Side(win, "real"), Side(win, "dream")
     context, length = int(win["context"]), len(win["t_real"])
     clock0 = float(win["clock0"])
-    # decisions of the context shown: CONTEXT_SHARE of the decisions on screen (as the F1 still)
+    # decisions of the context shown: CONTEXT_SHARE of the decisions on screen (as the Gantt chart)
     first = max(0, context - int(round(int(win["horizon"]) * CONTEXT_SHARE / (1.0 - CONTEXT_SHARE))))
 
 
@@ -788,135 +792,12 @@ def render(win, out, fps=30, sec_per_decision=1.4, hold_start=1.5, hold_end=4.0,
     return len(frames) / fps
 
 
-# ------------------------------------------------------------------ poster version (viz/poster.py)
-POSTER_WINDOW = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                             "results", "r7_cont", "video", "factory_window.pkl")
-
-
-def still_interval(dream, context, length):
-    """The interval render() draws as its still: the one after the first decision at which the
-    world model starts a repair in the predicted part."""
-    hit = [i for i in range(context, length)
-           if any(dream.ms[i, k] == REPAIR and dream.ms[i - 1, k] != REPAIR for k in range(N_MACHINES))]
-    return min((hit[0] + 1) if hit else context + 2, length - 1)
-
-
-def poster(w, h, window=POSTER_WINDOW):
-    """The still of Video 1 for the poster's title slide, w x h inches with every text at 10 or
-    12 pt: the same frame (still_interval, halfway), both shops with their stations, machines,
-    progress bars and waiting jobs, the world model's breakdown bubble, a legend and the decision
-    bar. Left out at this size: the queue racks' headers, the conveyor, the header counts and the
-    other bubbles."""
-    import pickle
-    import matplotlib.patches as mp
-    plt = style.poster()
-    with open(window, "rb") as f:
-        win = pickle.load(f)
-    real, dream = Side(win, "real"), Side(win, "dream")
-    context, length = int(win["context"]), len(win["t_real"])
-    j = still_interval(dream, context, length)
-    views = {"real": real.view(j, 0.5), "dream": dream.view(j, 0.5)}
-    i = views["real"]["decision"]
-    bub = {key[1]: text for key, text in bubbles(real, dream, views["real"], views["dream"], context).items()
-           if key[0] == "machine" and text.startswith(("Breaks down", "Breakdown"))}
-
-    fig = plt.figure(figsize=(w, h))
-    fig.patch.set_facecolor("white")
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, w)
-    ax.set_ylim(0, h)
-    ax.axis("off")
-    m, pgap, head, foot, sgap = 0.1, 0.22, 0.3, 0.46, 0.1     # inches
-    pw = (w - 2 * m - pgap) / 2
-    sw, sh = (pw - sgap) / 2, (h - 2 * m - head - foot - sgap) / 2
-    mx_pad, mgap, mh = 0.08, 0.12, 0.55
-    mw = (sw - 2 * mx_pad - mgap) / 2
-    sq, sqg = 0.1, 0.035                                      # waiting-job squares
-
-    for p, (side, title, color) in enumerate((("real", "Simulator", style.REAL),
-                                              ("dream", "World model", style.DREAM))):
-        v = views[side]
-        px = m + p * (pw + pgap)
-        ax.text(px, h - m, title, fontsize=12, fontweight="bold", color=color, va="top", ha="left")
-        clock = int(round(float(win["clock0"]) + v["tau"]))
-        ax.text(px + pw, h - m - 0.02, f"Day {clock // 1440 + 1}, {clock % 1440 // 60:02d}:{clock % 60:02d}",
-                fontsize=10, color=style.INK2, va="top", ha="right")
-        for st, (row, col) in enumerate(GRID):
-            x = px + col * (sw + sgap)
-            y = m + foot + (sh + sgap if row == "top" else 0.0)
-            ax.add_patch(mp.FancyBboxPatch((x, y), sw, sh, boxstyle="round,pad=0,rounding_size=0.06",
-                                           fc="#fafafa", ec=style.AXIS, lw=0.8, zorder=1))
-            ax.text(x + 0.07, y + sh - 0.06, f"Station {st + 1}", fontsize=10, fontweight="bold", color=style.INK,
-                    va="top", ha="left", zorder=3)
-            ax.text(x + sw - 0.07, y + sh - 0.06, STATION_NOTE[st], fontsize=10, color=style.INK2, va="top",
-                    ha="right", zorder=3)
-            my = y + sh - 0.45 - mh                           # machine bottom
-            for mm in range(N_MACHINE):
-                k = st * N_MACHINE + mm
-                mv = v["machines"][k]
-                s = mv["state"]
-                mx = x + mx_pad + mm * (mw + mgap)
-                ax.text(mx, y + sh - 0.27, f"Machine {k + 1}", fontsize=10, color=style.INK2, va="top", ha="left",
-                        zorder=3)
-                ax.add_patch(mp.FancyBboxPatch((mx, my), mw, mh, boxstyle="round,pad=0,rounding_size=0.05",
-                                               fc=HOUSING, ec=HOUSING_EDGE, lw=0.9, zorder=3))
-                ax.add_patch(mp.Rectangle((mx + 0.05, my + mh - 0.1), mw - 0.1, 0.055, fc=PANEL, ec="none",
-                                          zorder=4))
-                ax.add_patch(mp.FancyBboxPatch((mx + 0.05, my + 0.05), mw - 0.1, mh - 0.18,
-                                               boxstyle="round,pad=0,rounding_size=0.03",
-                                               fc=IDLE_TRACK if s == IDLE else STATE_STYLE[s][1], ec="#9aa1a9",
-                                               lw=0.6, zorder=4))
-                label = mv["label"]
-                text = {REPAIR: "Repair", IDLE: "Idle",
-                        SETUP: "Setup\n" + label.split("\n")[0] if label else "Setup"}.get(s, label)
-                ax.text(mx + mw / 2, my + 0.05 + (mh - 0.18) / 2, text, fontsize=10, fontweight="bold",
-                        color=WINDOW_TEXT[s], ha="center", va="center", linespacing=1.1, zorder=6)
-                ax.add_patch(mp.Rectangle((mx, my - 0.09), mw, 0.04, fc="#ececec", ec="none", zorder=3))
-                ax.add_patch(mp.Rectangle((mx, my - 0.09), mw * (mv["left"] or 0.0), 0.04, fc=style.INK2,
-                                          ec="none", zorder=4))
-                if side == "dream" and k in bub:
-                    ax.annotate(bub[k], (mx + mw / 2, my), (x + sw / 2 - 0.05, y + 0.2), fontsize=10,
-                                color=style.INK, ha="center", va="center", zorder=20, annotation_clip=False,
-                                bbox=dict(boxstyle="round,pad=0.25,rounding_size=0.12", fc="#fffdf2",
-                                          ec=style.INK, lw=0.8),
-                                arrowprops=dict(arrowstyle="wedge,tail_width=0.6,shrink_factor=0.5", fc="#fffdf2",
-                                                ec=style.INK, lw=0.8, shrinkA=0, shrinkB=1))
-            n = int(v["q"][st].sum())                         # waiting jobs, one square each
-            free = my - 0.09 - y
-            for c in range(n):
-                ax.add_patch(mp.Rectangle((x + mx_pad + c * (sq + sqg), y + (free - sq) / 2), sq, sq, fc=PALLET,
-                                          ec="none", zorder=4))
-
-    # legend (below the simulator) and the decision bar (below the world model)
-    yb = m + 0.13
-    renderer = fig.canvas.get_renderer()
-    x = m
-    for fc, name in ((STATE_STYLE[WORK][1], "Processing"), (STATE_STYLE[SETUP][1], "Setup"),
-                     (STATE_STYLE[REPAIR][1], "Repair"), (PALLET, "Waiting job")):
-        ax.add_patch(mp.Rectangle((x, yb - 0.06), 0.12, 0.12, fc=fc, ec="none"))
-        t = ax.text(x + 0.17, yb, name, fontsize=10, color=style.INK2, va="center", ha="left")
-        x += 0.17 + t.get_window_extent(renderer).width / fig.dpi + 0.18
-    first = max(0, context - int(round(int(win["horizon"]) * CONTEXT_SHARE / (1.0 - CONTEXT_SHARE))))
-    x0 = m + pw + pgap
-    tw = pw / (length - first)
-    pos = j - 1 + 0.5
-    for d in range(first, length):
-        dreamt, done = d >= context, d <= pos + 1e-9
-        c = (style.DREAM if dreamt else style.REAL) if done else ("#d9d3f7" if dreamt else "#dddddd")
-        ax.add_patch(mp.Rectangle((x0 + (d - first + 0.08) * tw, m + 0.06), 0.84 * tw, 0.14, fc=c, ec="none"))
-    xc = x0 + (context - first) * tw
-    ax.plot([xc, xc], [m + 0.03, m + 0.42], color=style.INK, lw=1.2)
-    ax.text(x0 + 0.08 * tw, m + 0.25, "Context", fontsize=10, color=style.INK2, va="bottom", ha="left")
-    ax.text(xc + 0.06, m + 0.25, "Open-loop prediction", fontsize=10, color=style.INK2, va="bottom", ha="left")
-    return fig
-
-
 def main():
     from viz.checkpoint import load_agent
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--logdir", required=True)
     ap.add_argument("--ckpt", default="best.pt")
-    ap.add_argument("--gantt", default=None, help="F1 json (default: <logdir>/figs/gantt_breakdown.json)")
+    ap.add_argument("--gantt", default=None, help="Gantt json (default: <logdir>/figs/gantt_breakdown.json)")
     ap.add_argument("--sec-per-decision", type=float, default=1.4)
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--device", default=None)
@@ -941,7 +822,7 @@ def main():
             with open(args.window_cache, "wb") as f:
                 pickle.dump(win, f)
     agree, persist = state_agreement(win)
-    assert abs(agree - gantt["state_match"]) < 1e-9, "the window differs from F1's"
+    assert abs(agree - gantt["state_match"]) < 1e-9, "the window differs from the Gantt chart's"
     out = args.out or os.path.join(args.logdir, "video", "factory_breakdown.mp4")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     base = os.path.splitext(out)[0]

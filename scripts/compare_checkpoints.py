@@ -1,5 +1,5 @@
 """More checkpoints on the test scenarios: evaluate further learned policies on them and compare them in
-pairs with the policies already in results/e2/per_seed.json.
+pairs with the policies already in results/compare_policies/per_seed.json.
 
 Run from the project root:
   python -m scripts.compare_checkpoints --model r7_cont=results/r7_cont:best.pt
@@ -8,19 +8,20 @@ Run from the project root:
 
 The seeds, the evaluation (agent.evaluate.evaluate_policies, most probable action unless --sampled),
 the metrics and the paired t intervals are those of scripts/compare_policies.py, which this script
-imports and does not change. results/e2/per_seed.json is only read; the new runs and the
-comparison go to results/e2_extra/ (per_seed.json, summary.json, summary.md)."""
+imports and does not change. results/compare_policies/per_seed.json is only read; the new runs and the
+comparison go to results/compare_checkpoints/ (per_seed.json, summary.json, summary.md)."""
 import argparse
 import os
 
-from scripts import compare_policies as e2
+from scripts import compare_policies as policies
 
-OUT = os.path.join(e2.ROOT, "results", "e2_extra")
+OUT = os.path.join(policies.ROOT, "results", "compare_checkpoints")
+FINAL = os.path.join(OUT, "final")    # the final model's tables and figure (--final with the default --out)
 
 
 def report(new, base, keys, against, seeds, out):
     def col(key, m):
-        return e2.column(new if key in new else base, key, m, seeds)
+        return policies.column(new if key in new else base, key, m, seeds)
 
     def row(key):
         def ms(m, scale=1.0):
@@ -31,18 +32,20 @@ def report(new, base, keys, against, seeds, out):
         return (f"| {name} | {ms('tardy')} | {ms('tardy_all_hw2')} | {ms('late_share', 100.0)}% | "
                 f"{ms('late_mean_h')} | {ms('setup_per_day')} |")
 
+    def stats(v):
+        return {"mean": float(v.mean()), "sd": float(v.std(ddof=1))}
+
     summary = {"seeds": seeds, "policies": {}, "paired": {}}
     for k in keys + against:
-        summary["policies"][k] = {m: {"mean": float(col(k, m).mean()), "sd": float(col(k, m).std(ddof=1))}
-                                  for m in e2.METRICS}
+        summary["policies"][k] = {m: stats(col(k, m)) for m in policies.METRICS}
         summary["policies"][k]["updates"] = (new if k in new else base)[k][str(seeds[0])].get("updates")
     for a in keys:
         for b in against:
-            summary["paired"][f"{a} - {b}"] = {m: e2.paired(col(a, m), col(b, m))
+            summary["paired"][f"{a} - {b}"] = {m: policies.paired(col(a, m), col(b, m))
                                                for m in ("tardy", "tardy_all_hw2", "late_share", "late_mean_h")}
-    e2._save(os.path.join(out, "summary.json"), summary)
+    policies._save(os.path.join(out, "summary.json"), summary)
 
-    lines = [f"Seeds {seeds[0]}-{seeds[-1]} (n={len(seeds)}), the E2 condition of scripts/compare_policies.py. "
+    lines = [f"Seeds {seeds[0]}-{seeds[-1]} (n={len(seeds)}), the test condition of scripts/compare_policies.py. "
              "Mean over seeds (SD over seeds).", "",
              "| Policy | HW2 tardy (min/job) | tardy_all_hw2 | late share | late mean (h) | setups/day |",
              "|---|---|---|---|---|---|"]
@@ -75,11 +78,11 @@ def main():
                     help="a learned policy to evaluate; repeat for more")
     ap.add_argument("--sampled", action="store_true", help="sampled actions instead of the most probable")
     ap.add_argument("--against", nargs="+", default=["r7", "atcs_best", "r6"],
-                    help="policies in results/e2/per_seed.json to compare with")
+                    help="policies in results/compare_policies/per_seed.json to compare with")
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--report-only", action="store_true")
     ap.add_argument("--final", metavar="KEY", default=None,
-                    help="also write the E2 tables and figure of scripts/compare_policies.py with the policy KEY "
+                    help="also write the tables and figure of scripts/compare_policies.py with the policy KEY "
                          "as the model-based RL method (in place of r7 and r7_sampled) to <out>/final")
     args = ap.parse_args()
 
@@ -89,37 +92,37 @@ def main():
         logdir, _, ckpt = rest.partition(":")
         if not (key and logdir and ckpt):
             ap.error(f"--model {spec}: expected KEY=LOGDIR:CHECKPOINT")
-        if not os.path.exists(os.path.join(e2.ROOT, logdir, ckpt)):
+        if not os.path.exists(os.path.join(policies.ROOT, logdir, ckpt)):
             ap.error(f"--model {spec}: {os.path.join(logdir, ckpt)} does not exist")
         models[key] = (logdir, ckpt, args.sampled)
-    base = e2._load(os.path.join(e2.OUT, "per_seed.json"))
-    missing = [k for k in args.against if e2._missing(base, k, e2.SEEDS)]
+    base = policies._load(os.path.join(policies.OUT, "per_seed.json"))
+    missing = [k for k in args.against if policies._missing(base, k, policies.SEEDS)]
     if missing:
-        ap.error(f"not in results/e2/per_seed.json for every seed: {missing}")
+        ap.error(f"not in results/compare_policies/per_seed.json for every seed: {missing}")
     clash = [k for k in models if k in base]
     if clash:
-        ap.error(f"keys already used in results/e2/per_seed.json: {clash}")
+        ap.error(f"keys already used in results/compare_policies/per_seed.json: {clash}")
 
     os.makedirs(args.out, exist_ok=True)
     path = os.path.join(args.out, "per_seed.json")
-    data = e2._load(path)
+    data = policies._load(path)
     if not args.report_only:
         from agent.model import load_config
         days = int(load_config().eval.days)
-        e2.MODELS, e2.ORDER = models, list(models)  # run_models evaluates the keys of ORDER found in MODELS
-        e2.run_models(data, path, e2.SEEDS, days)
-    keys = [k for k in models if not e2._missing(data, k, e2.SEEDS)]
-    report(data, base, keys, args.against, e2.SEEDS, args.out)
+        policies.MODELS, policies.ORDER = models, list(models)  # run_models evaluates the keys of ORDER found in MODELS
+        policies.run_models(data, path, policies.SEEDS, days)
+    keys = [k for k in models if not policies._missing(data, k, policies.SEEDS)]
+    report(data, base, keys, args.against, policies.SEEDS, args.out)
     if args.final:
         if args.final not in keys:
-            ap.error(f"--final {args.final}: not evaluated on every E2 seed")
+            ap.error(f"--final {args.final}: not evaluated on every test seed")
         merged = {k: v for k, v in base.items() if k not in ("r7", "r7_sampled")}
         merged["r7"] = data[args.final]
         final = os.path.join(args.out, "final")
         os.makedirs(final, exist_ok=True)
-        e2._save(os.path.join(final, "per_seed.json"), merged)   # read by scripts/behaviour_vs_atcs.py --out
-        summary = e2.report(merged, e2.SEEDS, final)
-        print("saved", *e2.figure(merged, summary, e2.SEEDS, final))
+        policies._save(os.path.join(final, "per_seed.json"), merged)   # read by scripts/behaviour_vs_atcs.py --out
+        summary = policies.report(merged, policies.SEEDS, final)
+        print("saved", *policies.figure(merged, summary, policies.SEEDS, final))
 
 
 if __name__ == "__main__":

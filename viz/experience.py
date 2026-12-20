@@ -12,7 +12,7 @@ imagined decision, logged by the model). The imagined decisions come in pieces o
 imag_horizon decisions, each starting from a real state.
 
   python -m viz.experience --logdir results/r6_main
-Writes <logdir>/figs/f8_experience.{pdf,png} and experience.json. CPU only.
+Writes <logdir>/figs/experience.{pdf,png} and experience.json. CPU only.
 """
 import argparse
 import glob
@@ -71,8 +71,7 @@ def measure(logdir, cfg):
 
 
 def big(n):
-    """8,000,912 -> 8M; 6,451,200,000 -> 6B: millions and billions without decimals (the user's
-    rule for the poster, 2026-12-20)."""
+    """8,000,912 -> 8M; 6,451,200,000 -> 6B: millions and billions without decimals."""
     if n >= 1e9:
         return f"{n / 1e9:.0f}B"
     if n >= 1e6:
@@ -139,96 +138,6 @@ def plot(m, base, tt=None):
     return style.save(fig, base)
 
 
-POSTER_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "r7_cont", "figs")
-
-
-def _short(n):
-    """1e6 -> '1M', 1e9 -> '1B': tick labels without exponents."""
-    for div, unit in ((1e9, "B"), (1e6, "M"), (1e3, "k")):
-        if n >= div:
-            return f"{n / div:g}{unit}"
-    return f"{n:g}"
-
-
-def poster(w, h):
-    """F8 on the poster (viz/poster.py, slide 9), drawn at w x h in from experience.json and
-    train_time.json: (a) decisions of experience, (b) the training wall time by part. The time to
-    produce the imagined decisions is left to the full figure (user, 2026-12-20: not for this slide).
-    Tick labels are plain numbers (no exponents); margins are in inches."""
-    from matplotlib.patches import Patch
-    from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
-    plt = style.poster()
-    with open(os.path.join(POSTER_DIR, "experience.json"), encoding="utf-8") as f:
-        m = json.load(f)
-    with open(os.path.join(POSTER_DIR, "train_time.json"), encoding="utf-8") as f:
-        tt = json.load(f)
-    fig = plt.figure(figsize=(w, h))
-    left, right, top, title, ticks, bar2, bar1, legend = 1.3, 0.08, 0.27, 0.36, 0.24, 1.6, 0.75, 0.56
-    # the height left over goes into the two bars (in proportion), not into the gap between the
-    # panels (user, 2026-12-20: "(a)와 (b)의 세로 간격을 줄여"), so the legend still ends at the bottom
-    spare = max(0.0, h - (top + bar2 + ticks + title + bar1 + legend))
-    bar2, bar1 = bar2 + spare * bar2 / (bar2 + bar1), bar1 + spare * bar1 / (bar2 + bar1)
-    aw = w - left - right
-    y = h - top
-
-    def axes(height):
-        nonlocal y
-        ax = fig.add_axes([left / w, (y - height) / h, aw / w, height / h])
-        y -= height
-        return ax
-
-    panels = (("(a) Decisions of experience", (("Simulator", style.REAL, m["real_decisions"]),
-                                               ("World model", style.DREAM, m["imagined_decisions"])),
-               big, (1e6, 1e11), [10 ** k for k in range(6, 11)], _short),)
-    for title_text, rws, fmt, lim, tick, tick_fmt in panels:
-        ax = axes(bar2)
-        ys = np.arange(len(rws))[::-1]
-        for yy, (_, color, v) in zip(ys, rws):
-            ax.barh(yy, v, height=0.6, color=color)
-            ax.annotate(fmt(v), (v, yy), xytext=(4, 0), textcoords="offset points", va="center",
-                        color=style.INK, bbox=dict(boxstyle="square,pad=0.15", facecolor="white",
-                                                   edgecolor="none"))    # the grid stops at the value
-        ax.set_xscale("log")
-        ax.set_xlim(*lim)
-        ax.xaxis.set_major_locator(FixedLocator(tick))
-        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _, f=tick_fmt: f(v) if f is _short else f(v, _)))
-        ax.xaxis.set_minor_locator(NullLocator())
-        ax.set_ylim(-0.6, len(rws) - 0.4)
-        ax.set_yticks(ys, [name for name, *_ in rws])
-        ax.tick_params(axis="y", length=0)
-        ax.grid(axis="y", visible=False)
-        ax.set_title(title_text, pad=5)
-        y -= ticks + title
-    from matplotlib.colors import to_hex, to_rgb
-    light = to_hex([(c + 1) / 2 for c in to_rgb(style.DREAM)])  # the world model's colour, lighter: not the simulator's
-    parts = (("world_model", "World model learning", light), ("imagination", "Imagination", style.DREAM),
-             ("policy_value", "Policy and value learning", style.SECOND), ("other", "Other", "#c9c9c9"),
-             ("validation", "Validation", style.BASELINE))
-    total = sum(tt["training_hours"][k] for k, *_ in parts)
-    ax = axes(bar1)
-    x0 = 0.0
-    for k, label, color in parts:
-        v = tt["training_hours"][k] / total
-        ax.barh(0, v, left=x0, height=1.0, color=color, edgecolor="white", linewidth=1.2)
-        if v >= 0.06:
-            ax.text(x0 + v / 2, 0, f"{v:.0%}", ha="center", va="center",
-                    color="white" if k in ("imagination", "policy_value") else style.INK)
-        x0 += v
-    ax.set_xlim(0, 1)
-    ax.set_ylim(-0.5, 0.5)
-    ax.set_yticks([0], [f"Training, {duration(total)}"])
-    ax.tick_params(axis="y", length=0)
-    ax.xaxis.set_major_locator(NullLocator())
-    ax.grid(False)
-    ax.spines["bottom"].set_visible(False)
-    ax.set_title("(b) Training wall time", pad=5)
-    order = (0, 3, 1, 4, 2)                     # read row by row in 3 columns, as the bar runs
-    ax.legend([Patch(facecolor=parts[i][2]) for i in order], [parts[i][1] for i in order], loc="upper left",
-              bbox_to_anchor=(0.0, -0.12), ncol=3, frameon=False, handlelength=1.0, handletextpad=0.4,
-              columnspacing=1.0, borderaxespad=0.0)
-    return fig
-
-
 def main():
     from agent.model import load_config
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -244,7 +153,7 @@ def main():
     if os.path.exists(tt_path):
         with open(tt_path, encoding="utf-8") as f:
             tt = json.load(f)
-    plot(m, os.path.join(out, "f8_experience"), tt)
+    plot(m, os.path.join(out, "experience"), tt)
     with open(os.path.join(out, "experience.json"), "w", encoding="utf-8") as f:
         json.dump(m, f, indent=1)
     print(json.dumps(m, indent=1))

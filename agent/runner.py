@@ -89,7 +89,7 @@ class Run:
         """latest.pt always; best.pt too when the last validation was the best so far. The save
         right after a validation also writes snapshots/update_<updates>.pt: the model weights and
         run state without the optimizer (about 40% of latest.pt), so the run's history can be
-        evaluated again later (learning curve E3 with another procedure, policy ranking F6;
+        evaluated again later (for example the learning curve with another action procedure;
         viz/checkpoint.load_agent reads them). Runs before 2026-12-19 kept no snapshots."""
         t0 = time.perf_counter()
         self.buffer.save_new(self.data_dir)

@@ -33,7 +33,7 @@ results/*/watchdog.out
 
 # Test runs, not results
 results/check_gantt/
-results/e6_why/batch200/
+results/gain_over_atcs/batch200/
 
 # ---------------------------------------------------------------- video build
 # Per-scene renders; video/make_video.py rebuilds them. The final video stays.
@@ -52,15 +52,20 @@ hw2/
 # Internal working notes (Korean): plan and decision log, not published
 /project_plan.md
 /direction_notes.md
+# One-off launcher of the 2026-12-18 run switch (paths of the development PC) and its log
+results/decide_4h.py
+results/decision_4h.log
 
 # ---------------------------------------------------------------- not published: video and poster production
 # The public repository keeps the factory video (viz/factory_movie.py, results/*/video/factory_*) and PNG figures.
 video/
 viz/poster.py
+viz/poster_parts/
 viz/speed_race.py
 scripts/make_poster.py
 results/report/poster/
 results/poster_qa/
+results/captions.md
 results/*/video/speed_race.*
 # figures are published as PNG only
 *.pdf

@@ -5,9 +5,9 @@ after a cut, starting from its posterior filtered from the first decision of the
 trajectory up to the cut (viz/rollout.py, as the agent's latent while acting; the
 `context` decisions before the cut are the real part of each window). Two modes:
   open   : fed the real actions (open loop, as in the Gantt chart). Job data and
-           asking stations are the real ones.
+           deciding stations are the real ones.
   closed : picks its own actions with the actor and the predicted mask, as in
-           imagination training (viz/feasibility.py then reads job data and asking
+           imagination training (viz/feasibility.py then reads job data and deciding
            stations from the dream itself, so it tests the dream's self-consistency).
 Rates per constraint category (viz/feasibility.CATEGORIES), each with its own denominator:
   dispatching     : infeasible dispatch events / dispatch events, and machine-intervals
@@ -16,9 +16,9 @@ Rates per constraint category (viz/feasibility.CATEGORIES), each with its own de
   setup           : operations with a violation / operations
   breakdown       : breakdowns (and repairs running at the cut) with a violation / those
 plus the share of machine-intervals with a violation per horizon step, and in open loop
-how often the dream's asking station is the real one (the action names a queue slot and
-machine 0/1 of the asking station, not the station), the dispatching rate split by that,
-and how well the mask head finds the valid actions.
+how often the dream's deciding station is the real one (the action names a queue slot and
+machine 0/1 of the deciding station, not the station), the dispatching rate split by that,
+and how well the mask head finds the feasible actions.
 
 The horizon defaults to the imagination horizon of training, cfg.model.imag_horizon (15).
 Training (agent/model.py _actor_critic) starts imagination from the posterior at every
@@ -38,7 +38,7 @@ import numpy as np
 import torch
 
 from viz import feasibility
-from viz.decode import (IDLE, WORK, SETUP, REPAIR, N_MACHINES, machine_states, asking_station,
+from viz.decode import (WORK, SETUP, REPAIR, N_MACHINES, machine_states, deciding_station,
                         assigned_machine, _M_END)
 from tinyshop.env import N_STATION
 
@@ -55,8 +55,8 @@ def _by_bucket(x, buckets):
 
 
 def station_argmax(states):
-    """Asking station as the largest of the four one-hot entries (a dream may not reach 0.5;
-    every dispatch event has an asking station)."""
+    """Deciding station as the largest of the four one-hot entries (a dream may not reach 0.5;
+    every dispatch event has a deciding station)."""
     return np.asarray(states)[..., _M_END + 3:_M_END + 3 + N_STATION].argmax(-1)
 
 
@@ -103,13 +103,13 @@ def _timelines(episode, starts, length, context, pred, mode):
         dream[context:] = pred["state"][b]
         acts = episode["action"][idx].astype(np.int64)
         if mode == "open":
-            out.append({"t": t_d, "states": dream, "actions": acts, "stations": asking_station(real),
+            out.append({"t": t_d, "states": dream, "actions": acts, "stations": deciding_station(real),
                         "jobs": real, "real": real, "t_real": t})
         else:
             acts = acts.copy()
             acts[context - 1:context - 1 + len(pred["action"][b])] = pred["action"][b][:length - context + 1]
             stations = station_argmax(dream)
-            stations[:context] = asking_station(real)[:context]
+            stations[:context] = deciding_station(real)[:context]
             out.append({"t": t_d, "states": dream, "actions": acts, "stations": stations,
                         "jobs": dream, "real": real, "t_real": t})
     return out
@@ -254,7 +254,7 @@ def measure(agent, cfg, trajs, n_windows=100, context=16, horizon=None, seed=0):
                                                   w["real"], j0=1, report_from=context)
                     _window_rates({**w, "t": w["t_real"], "states": w["real"]}, real_viol, context, accs["real"])
                     ds = station_argmax(w["states"])
-                    station_match += (asking_station(w["states"])[context:] == w["stations"][context:])
+                    station_match += (deciding_station(w["states"])[context:] == w["stations"][context:])
                     station_match_argmax += (ds[context:] == w["stations"][context:])
                     for j in range(context, length):
                         k = assigned_machine(int(w["actions"][j - 1]), int(w["stations"][j - 1]))

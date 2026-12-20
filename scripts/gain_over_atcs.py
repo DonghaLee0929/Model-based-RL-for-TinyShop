@@ -6,8 +6,8 @@ Run from the project root (one GPU job, about 30 min; resumes from per_seed.json
 
 Two analyses in one batch of runs, all read from PyDES (nothing is simulated here):
 
-1. Decisions. With the policy at every station (E2's runs, same loop, seeding and action choice as
-   scripts/behaviour_vs_atcs.run_model), each decision records the job the policy dispatches and the
+1. Decisions. With the policy at every station (the runs of scripts/compare_policies.py, same loop,
+   seeding and action choice as scripts/behaviour_vs_atcs.run_model), each decision records the job the policy dispatches and the
    job ATCS best (k1 = 30, k2 = 1.5) would dispatch from the same state: job type, visit, slack
    (due - now - remaining processing), processing time of the step, setup time, remaining
    processing, and time waited at the station. decisions.npz holds one row per decision.
@@ -17,16 +17,17 @@ Two analyses in one batch of runs, all read from PyDES (nothing is simulated her
    action that was executed (one-hot), so it follows the real trajectory. With the two pure
    policies this gives where the difference in average tardiness comes from.
 
-Results: results/e6_why/ (decisions.npz, per_seed.json, summary.json, summary.md)."""
+Results: results/gain_over_atcs/ (decisions.npz, per_seed.json, summary.json, summary.md)."""
 import argparse
 import os
 import time
 
 import numpy as np
 
+from scripts import compare_checkpoints
 from scripts.compare_policies import ROOT, SEEDS, _load, _save
 
-OUT = os.path.join(ROOT, "results", "e6_why")
+OUT = os.path.join(ROOT, "results", "gain_over_atcs")
 COLS = ["seed", "station", "now", "same",
         "p_type", "p_round", "p_slack", "p_pt", "p_setup", "p_rem", "p_wait",
         "a_type", "a_round", "a_slack", "a_pt", "a_setup", "a_rem", "a_wait",
@@ -56,9 +57,10 @@ def job_row(env, action):
 
 def run(logdir, ckpt, seeds, days, out, only=None, tag=""):
     """Each configuration as its own batch of the test seeds, as agent.evaluate.evaluate_policies runs
-    E2 (one batch of 20, torch seeded with the first seed): the batch size changes the GPU arithmetic,
-    so only this layout gives E2's runs for "policy". Saves per_seed.json (per_seed_<tag>.json with a
-    tag, so that several processes can take disjoint `only` lists) after every configuration."""
+    scripts/compare_policies.py (one batch of 20, torch seeded with the first seed): the batch size
+    changes the GPU arithmetic, so only this layout gives its runs for "policy". Saves per_seed.json
+    (per_seed_<tag>.json with a tag, so that several processes can take disjoint `only` lists) after
+    every configuration."""
     import torch
     from agent.model import ShopDreamer, load_config
     from tinyshop import rules
@@ -145,23 +147,29 @@ def paired(a, b):
     return float(d.mean()), float(d.mean() - h), float(d.mean() + h)
 
 
-def report(out, seeds):
+def load_per_seed(out=OUT):
+    """per_seed.json merged with the per_seed_<tag>.json of parallel runs."""
     per = {}
     for fn in sorted(os.listdir(out)):
         if fn.startswith("per_seed") and fn.endswith(".json"):
             per.update(_load(os.path.join(out, fn)))
+    return per
+
+
+def report(out, seeds):
+    per = load_per_seed(out)
     z = np.load(os.path.join(out, "decisions.npz"))
     D = {c: z["rows"][:, k] for k, c in enumerate(COLS)}
-    e2 = _load(os.path.join(ROOT, "results", "e2_extra", "per_seed.json"))
-    lines = ["E6, seeds 9001-9020 (n=20), 101 days. Average tardiness is tardy (HW2 KPI, min/job).", ""]
+    checkpoints = _load(os.path.join(compare_checkpoints.OUT, "per_seed.json"))
+    lines = ["Gain over ATCS, seeds 9001-9020 (n=20), 101 days. Average tardiness is tardy (HW2 KPI, min/job).", ""]
     summary = {}
 
     def col(name, key="tardy"):
         return np.array([per[name][str(s)][key] for s in seeds])
-    ref = e2.get("r7_cont", {})
+    ref = checkpoints.get("r7_cont", {})
     if ref:
         diff = max(abs(per["policy"][str(s)]["tardy"] - ref[str(s)]["tardy"]) for s in seeds)
-        lines.append(f"Check: policy runs against results/e2_extra r7_cont, max |tardy difference| per seed {diff:.4f}.")
+        lines.append(f"Check: policy runs against results/compare_checkpoints r7_cont, max |tardy difference| per seed {diff:.4f}.")
         lines.append("")
     pol, atc = col("policy"), col("atcs")
     gap = atc.mean() - pol.mean()

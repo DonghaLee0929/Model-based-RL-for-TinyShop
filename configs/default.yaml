@@ -29,11 +29,11 @@ shop:
   events: true             # r7 (2026-12-19): one bit per machine, set when its "in repair" flag changed since the
                            # previous decision (breakdown or repair end), read from consecutive observations. It enters
                            # the RSSM next to the action; an event head predicts it from the state and the action and
-                           # imagination samples it. Without it the imagined shop never broke down (direction_notes.md).
+                           # imagination samples it. Without it the imagined shop never broke down.
                            # false: DreamerV3 as is (r6_main, the pure DreamerV3 comparison)
   actor: shared            # r7: shared = one network scores every dispatching action from the latent state's summary
                            # and that action's row of the decoded state (slot queue, machine), weights shared by all
-                           # actions; it learned at 1/3 of the signal the per-action outputs needed (direction_notes.md).
+                           # actions; it learned at 1/3 of the signal the per-action outputs needed.
                            # mlp: DreamerV3's actor, one output per action (r6_main)
 
 model:                     # overrides of the r2dreamer model config

@@ -2,7 +2,6 @@
 model checks ("wm") run on a small model with a little rule data."""
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import torch
 from agent.model import ShopDreamer, load_config
 from agent.collect import EpisodeBuffer, collect_rule_episodes
 from agent.evaluate import evaluate_policy, world_model_accuracy

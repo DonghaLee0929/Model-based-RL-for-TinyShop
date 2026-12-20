@@ -2,18 +2,17 @@
 250,000-update run (results/r7_main, results/r6_main). DreamerV3 here has the same TinyShop
 additions as Ours (time to the next decision, mask, reward, observation) but no machine-event input.
 
-(a) Breakdowns per 1,000 windows of 15 decisions, three bars (user, 2026-12-21: "그냥 막대 3개를
-    두면 안되나?"): the simulator, and the imagination of Ours and of DreamerV3 from the same
-    states with the policy acting as in training (viz/imag_breakdowns.py,
+(a) Breakdowns per 1,000 windows of 15 decisions, three bars: the simulator, and the imagination
+    of Ours and of DreamerV3 from the same states with the policy acting as in training (viz/imag_breakdowns.py,
     results/imag_breakdowns/imag_breakdowns.json). The simulator bar is the mean of the two
     runs' real counts (36.8 and 37.0, both 37).
-(b) Average tardiness on the 20 test scenarios (results/e2/per_seed.json, keys r7 and r6),
+(b) Average tardiness on the 20 test scenarios (results/compare_policies/per_seed.json, keys r7 and r6),
     one line per scenario, sorted by DreamerV3.
 (c) Extra overdue hours in the day after a breakdown, on the same 20 test scenarios
     (viz/breakdown_response.py --model results/r7_main:best.pt --out results/breakdown_250k),
     with ATCS for reference; dot: scenario, diamond: mean with 95% t-interval.
 
-  python -m viz.ablation_figure [--out results/diagrams/f12_ablation]
+  python -m viz.ablation_figure [--out results/diagrams/ablation]
 """
 import argparse
 import json
@@ -21,10 +20,11 @@ import os
 
 import numpy as np
 
+from scripts import compare_policies
 from viz import style
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODELS = (("r7_main", "r7", "model", "Ours", style.DREAM),   # imag key, E2 key, F9 key, label, colour
+MODELS = (("r7_main", "r7", "model", "Ours", style.DREAM),   # imag key, per_seed.json key, breakdown_response key, label, colour
           ("r6_main", "r6", "dreamerv3", "DreamerV3", style.SECOND))
 
 
@@ -51,8 +51,8 @@ def three_bars(imag):
 def draw(base):
     plt = style.setup()
     imag = load("results", "imag_breakdowns", "imag_breakdowns.json")
-    e2 = load("results", "e2", "per_seed.json")
-    seeds = sorted(e2["r7"], key=int)
+    per_seed = load(compare_policies.OUT, "per_seed.json")
+    seeds = sorted(per_seed["r7"], key=int)
     fig, (ax, bx, cx) = plt.subplots(1, 3, figsize=(11.69, 3.7), gridspec_kw={"width_ratios": [1.05, 1, 1]})
 
     # (a) three bars: the simulator, imagined by Ours, imagined by DreamerV3
@@ -69,8 +69,8 @@ def draw(base):
     ax.set_title("(a) Breakdowns in 15 decisions")
 
     # (b) test average tardiness, one line per scenario
-    va = np.array([e2["r7"][s]["tardy"] for s in seeds])
-    vb = np.array([e2["r6"][s]["tardy"] for s in seeds])
+    va = np.array([per_seed["r7"][s]["tardy"] for s in seeds])
+    vb = np.array([per_seed["r6"][s]["tardy"] for s in seeds])
     order = np.argsort(vb)
     yy = np.arange(len(seeds))
     bx.hlines(yy, va[order], vb[order], color=style.AXIS, lw=1.2, zorder=1)
@@ -87,14 +87,14 @@ def draw(base):
     bx.legend(hd[::-1], lb[::-1], loc="lower right", fontsize=8.6, handletextpad=0.2)
 
     # (c) extra overdue hours after a breakdown
-    f9 = np.load(os.path.join(ROOT, "results", "breakdown_250k", "runs.npz"))
+    runs = np.load(os.path.join(ROOT, "results", "breakdown_250k", "runs.npz"))
     from viz.breakdown_response import event_curves
     rows = [(k, label, color) for _, _, k, label, color in MODELS] + [("atcs", "ATCS", style.REAL)]
     rng = np.random.default_rng(0)
     for i, (k, label, color) in enumerate(rows):
         extra = []
         for j in range(len(seeds)):
-            run = {f: f9[f"{k}_{j}_{f}"] for f in ("t", "ms", "acc")}
+            run = {f: runs[f"{k}_{j}_{f}"] for f in ("t", "ms", "acc")}
             extra.append(event_curves(run, None)[2].mean())
         yi = len(rows) - 1 - i
         m, lo, hi = tint(extra)
@@ -111,67 +111,9 @@ def draw(base):
     return style.save(fig, base)
 
 
-def breakdown_cost(key, n):
-    """Extra overdue hours in the day after a breakdown, per test scenario (panel (c) of draw())."""
-    from viz.breakdown_response import event_curves
-    f9 = np.load(os.path.join(ROOT, "results", "breakdown_250k", "runs.npz"))
-    return [event_curves({f: f9[f"{key}_{j}_{f}"] for f in ("t", "ms", "acc")}, None)[2].mean() for j in range(n)]
-
-
-def poster(w, h):
-    """Poster version (viz/poster.py, slide 14), lettered (c) and (d) after F5's (a) and (b), for a
-    figure about 5 x 4 in under the slide's second card (user, 2026-12-21, "13장 14장" drafts).
-    (c) breakdowns per 1,000 windows as three bars, as draw()'s panel (a); (d) average tardiness
-    on each of the 20 test scenarios, Ours joined to DreamerV3 by a line, as draw()'s panel (b);
-    diamond: the mean. draw()'s panel (c), the cost of a breakdown, is left to the report."""
-    plt = style.poster()
-    imag = load("results", "imag_breakdowns", "imag_breakdowns.json")
-    e2 = load("results", "e2", "per_seed.json")
-    seeds = sorted(e2["r7"], key=int)
-    left, gap, right, top, bottom = 1.0, 0.85, 0.12, 0.3, 0.47         # inches; left: (c)'s bar labels
-    wd = 1.6                                                             # width of (d)
-    wc = w - left - gap - wd - right
-    ah = (h - top - bottom) / h
-    fig = plt.figure(figsize=(w, h))
-    ax = fig.add_axes((left / w, bottom / h, wc / w, ah))
-    dx = fig.add_axes(((left + wc + gap) / w, bottom / h, wd / w, ah))
-
-    # (c) three bars: the simulator, imagined by Ours, imagined by DreamerV3
-    rows = three_bars(imag)
-    yc = np.arange(len(rows))[::-1]
-    top_x = max(r[1] for r in rows)
-    for yi, (label, v, color) in zip(yc, rows):
-        ax.barh(yi, v, height=0.55, color=color, zorder=2)
-        ax.text(v + top_x * 0.04, yi, f"{v:.0f}", va="center", ha="left", color=style.INK)
-    ax.set_xlim(0, top_x * 1.3)
-    ax.set_yticks(yc, [r[0] for r in rows])
-    ax.set_ylim(-0.6, len(rows) - 0.4)
-    ax.tick_params(axis="y", length=0)
-    ax.grid(axis="y", visible=False)
-    ax.set_xlabel("Per 1,000 windows")
-    ax.set_title("(c) Breakdowns")
-
-    # (d) average tardiness per test scenario: Ours, then DreamerV3, a grey line per scenario
-    vals = {label: np.array([e2[key][s]["tardy"] for s in seeds]) for _, key, _, label, _ in MODELS}
-    labels = [m[3] for m in MODELS]
-    for pair in zip(*(vals[l] for l in labels)):
-        dx.plot(range(len(labels)), pair, color="#d0d0d0", lw=1.0, zorder=1)
-    for i, (*_, label, color) in enumerate(MODELS):
-        dx.plot(np.full(len(seeds), i), vals[label], ls="", marker="o", ms=4.5, color=color, alpha=0.8, zorder=2)
-        dx.plot([i], [vals[label].mean()], ls="", marker="D", ms=7, color=style.INK, mec="white", mew=0.8,
-                zorder=3)
-    dx.set_xticks(range(len(labels)), labels)
-    dx.set_xlim(-0.35, len(labels) - 0.65)
-    dx.set_ylim(0, np.ceil(max(v.max() for v in vals.values()) / 20) * 20)
-    dx.grid(axis="x", visible=False)
-    dx.set_ylabel("Min/job")
-    dx.set_title("(d) Average tardiness")
-    return fig
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--out", default=os.path.join(ROOT, "results", "diagrams", "f12_ablation"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "results", "diagrams", "ablation"))
     args = ap.parse_args()
     print("saved", *draw(args.out))
 

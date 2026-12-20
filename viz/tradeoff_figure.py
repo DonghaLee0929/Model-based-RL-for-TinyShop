@@ -1,13 +1,13 @@
 """What the lower tardiness comes with. Setups per day, cycle time and
 jobs finished per day on each of the 20 test scenarios, model-based reinforcement learning against ATCS.
 
-Reads results/e2_extra/final/e4_per_seed.json (scripts/behaviour_vs_atcs.py on the E2 runs of the final
-model): setups_per_day_all, flow_h (cycle time: completion minus arrival of the finished jobs, hours)
+Reads results/compare_checkpoints/final/behaviour_per_seed.json (scripts/behaviour_vs_atcs.py on the
+test runs of the final model): setups_per_day_all, flow_h (cycle time: completion minus arrival of the finished jobs, hours)
 and done_per_day. Each panel has one row per test scenario, sorted by ATCS, with the two policies
-joined by a line, as in E2 (b). CPU only.
+joined by a line, as in panel (b) of scripts/compare_policies.py. CPU only.
 
-  python -m viz.tradeoff_figure [--data results/e2_extra/final/e4_per_seed.json]
-                                [--out results/e2_extra/final/e5_tradeoffs]
+  python -m viz.tradeoff_figure [--data results/compare_checkpoints/final/behaviour_per_seed.json]
+                                [--out results/compare_checkpoints/final/tradeoffs]
 """
 import argparse
 import json
@@ -19,10 +19,12 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+from scripts.behaviour_vs_atcs import PER_SEED  # noqa: E402
+from scripts.compare_checkpoints import FINAL  # noqa: E402
 from viz import style  # noqa: E402
 
-DATA = os.path.join(ROOT, "results", "e2_extra", "final", "e4_per_seed.json")
-OUT = os.path.join(ROOT, "results", "e2_extra", "final", "e5_tradeoffs")
+DATA = os.path.join(FINAL, PER_SEED)
+OUT = os.path.join(FINAL, "tradeoffs")
 POLICIES = ("r7", "atcs_best")
 NAMES = {"r7": "Model-based reinforcement learning", "atcs_best": "ATCS"}   # r7: the final model (r7_cont)
 PANELS = (("setups_per_day_all", "(a) Setups", "Setups per day"),
@@ -73,21 +75,6 @@ def figure(values, out):
     legend(fig, plt, 5.5)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
     return style.save(fig, out)
-
-
-def poster(w, h, data_path=DATA):
-    """Poster version of figure() (viz/poster.py, slide 15), drawn at w x h inches with the poster's
-    text sizes."""
-    plt = style.poster()
-    values, _ = load(data_path)
-    left, gap, right, top, bottom = 0.42, 0.42, 0.15, 0.66, 0.52          # inches; legend and titles on top
-    pw = (w - left - right - 2 * gap) / 3
-    fig = plt.figure(figsize=(w, h))
-    for i, (key, title, xlabel) in enumerate(PANELS):
-        ax = fig.add_axes([(left + i * (pw + gap)) / w, bottom / h, pw / w, (h - top - bottom) / h])
-        panel(ax, values[key], title, xlabel, 22, i == 0)
-    legend(fig, plt, 5.5)
-    return fig
 
 
 def main():

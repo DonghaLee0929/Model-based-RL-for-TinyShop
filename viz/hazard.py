@@ -15,18 +15,17 @@ Wilson interval) and the mean probability of the event head. Dashed: the lower e
 simulator's uptime and repair-time distributions (tinyshop.shop.init_config), below which the
 event cannot happen. The model never reads that configuration; it saw only real decisions.
 Right column: ROC curves of the same probabilities over all decisions of a panel row, one
-line per station, with the area under them (0.5 = chance). They were F6 (g), (h) before.
+line per station, with the area under them (0.5 = chance).
 
-Runs: the most probable action (as evaluate_policies) on the 20 unseen seeds of E2
+Runs: the most probable action (as evaluate_policies) on the 20 test seeds
 (scripts/compare_policies.py), eval.days days each, all in one policy batch. Bins: Sturges' rule
 on the decisions of each panel.
 
   python -m viz.hazard --logdir results/r7_main --ckpt best.pt
   python -m viz.hazard --logdir results/r7_main --replot
-Writes <logdir>/figs/f5_hazard.{pdf,png} and hazard.{json,npz}.
+Writes <logdir>/figs/hazard.{pdf,png} and hazard.{json,npz}.
 """
 import argparse
-import importlib.util
 import json
 import os
 
@@ -34,13 +33,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BREAKABLE = (0, 2)          # stations with breakdowns, as in init_config()["uptime"]
-
-
-def e2_seeds():
-    spec = importlib.util.spec_from_file_location("e2", os.path.join(ROOT, "scripts", "compare_policies.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return list(mod.SEEDS)
+FIGURE = "hazard"
 
 
 def record(agent, days, seeds):
@@ -231,54 +224,6 @@ def plot(res, rocs, base):
     return style.save(fig, base)
 
 
-POSTER_DATA = os.path.join(ROOT, "results", "r7_cont", "figs", "hazard.json")
-
-
-def poster(w, h):
-    """F5 on the poster (viz/poster.py, slide 14), drawn at w x h in: Station 1's breakdown and
-    repair-end probability before the next decision against the processing hours since the last
-    repair and the hours in repair, simulator against world model, from hazard.json. Station 3 and
-    the ROC panels are left out; the slide's card says what the probability is. Margins are in
-    inches, so the panels follow h; the labels fit a panel about 2 in wide (half of a 5.25 in figure)."""
-    from matplotlib.ticker import MaxNLocator
-    from matplotlib.transforms import blended_transform_factory
-    from viz import style
-    plt = style.poster()
-    with open(POSTER_DATA, encoding="utf-8") as f:
-        res = json.load(f)["panels"]
-    fig = plt.figure(figsize=(w, h))
-    left, right, gap, top, bottom = 0.5, 0.06, 0.62, 0.3, 0.47           # inches; gap: (b) has its y label
-    aw, ah = (w - left - right - gap) / 2, h - top - bottom
-    kinds = (("breakdown", "breakdown", "Processing hours since repair", "Shortest\nuptime"),
-             ("repair_end", "repair end", "Hours in repair", "Shortest\nrepair"))
-    axes = []
-    for i, (kind, name, xlabel, law_label) in enumerate(kinds):
-        ax = fig.add_axes([(left + i * (aw + gap)) / w, bottom / h, aw / w, ah / h])
-        r = res[f"{kind}_S1"]
-        e = np.array(r["edges"])
-        mid = (e[:-1] + e[1:]) / 2
-        m = np.array(r["n"]) > 0
-        rate, lo, hi = (100 * np.array(r[k])[m] for k in ("rate", "rate_lo", "rate_hi"))
-        ax.axvspan(e[0], r["law_h"][0], color=style.GRID, alpha=0.6, lw=0, zorder=0)
-        ax.axvline(r["law_h"][0], color=style.INK2, lw=1.0, ls=(0, (4, 3)), zorder=1)
-        ax.annotate(law_label, (r["law_h"][0], 1), xycoords=blended_transform_factory(ax.transData, ax.transAxes),
-                    xytext=(-4, -3), textcoords="offset points", ha="right", va="top", color=style.INK2)
-        ax.errorbar(mid[m], rate, yerr=[np.clip(rate - lo, 0, None), np.clip(hi - rate, 0, None)], ls="",
-                    marker="o", ms=4.0, color=style.REAL, elinewidth=1.0, capsize=0, zorder=3, label="Simulator")
-        ax.plot(mid[m], 100 * np.array(r["model"])[m], color=style.DREAM, lw=1.8, zorder=4, label="World model")
-        ax.set_title(f"({'ab'[i]}) Station 1 {name}")
-        ax.set_xlabel(xlabel)
-        ax.set_xlim(e[0], e[-1])
-        ax.set_ylim(0, hi.max() * 1.04)
-        ax.yaxis.set_major_locator(MaxNLocator(nbins=4, steps=[1, 2, 5, 10]))
-        ax.set_ylabel("Probability (%)")
-        axes.append(ax)
-    handles, labels = axes[1].get_legend_handles_labels()
-    axes[1].legend(handles[::-1], labels[::-1], loc="upper left", bbox_to_anchor=(0.36, 1.0), handlelength=1.4,
-                   handletextpad=0.5, borderaxespad=0.2)
-    return fig
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--logdir", required=True)
@@ -295,12 +240,13 @@ def main():
         rocs = roc_curves(lambda kind, s: (z[f"{kind}_S{s + 1}_p"], z[f"{kind}_S{s + 1}_y"]))
         for k, r in rocs.items():                              # the ranks AUC of hazard.json, by another route
             assert abs(r["auc"] - res["panels"][k]["auc"]) < 1e-6, k
-        print("saved", *plot(res["panels"], rocs, os.path.join(out, "f5_hazard")))
+        print("saved", *plot(res["panels"], rocs, os.path.join(out, FIGURE)))
         return
     from viz.checkpoint import load_agent
     cfg, agent, _ = load_agent(args.logdir, args.ckpt, args.device)
     agent.eval()
-    seeds = e2_seeds()
+    from scripts.compare_policies import SEEDS
+    seeds = list(SEEDS)
     days = int(cfg.eval.days)
     print(f"policy on {len(seeds)} seeds x {days} days", flush=True)
     rec = record(agent, days, seeds)
@@ -317,7 +263,7 @@ def main():
               f"{r['model_expected_total']:.1f}, AUC {r['auc']}, below law: model {r['model_mean_below_law']}, "
               f"events {r['events_below_law']}")
     rocs = roc_curves(lambda kind, s: (pan[(kind, s)]["p"], pan[(kind, s)]["y"]))
-    print("saved", *plot(res["panels"], rocs, os.path.join(out, "f5_hazard")))
+    print("saved", *plot(res["panels"], rocs, os.path.join(out, FIGURE)))
 
 
 if __name__ == "__main__":

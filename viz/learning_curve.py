@@ -28,7 +28,7 @@ cached in learning_curve_evals.json (by file, modification time and procedure; a
 before a summary key in KEYS existed is measured again), so a redraw costs nothing.
 
   python -m viz.learning_curve --logdir results/r6_main --ckpts best.pt latest.pt
-Writes <logdir>/figs/e3_learning_curve.{pdf,png}, learning_curve.json, learning_curve_evals.json.
+Writes <logdir>/figs/learning_curve.{pdf,png}, learning_curve.json, learning_curve_evals.json.
 """
 import argparse
 import glob
@@ -293,7 +293,7 @@ def main():
     late = late_series(val, evals, Run.ACTIONS)
     per_update = factory_days_per_update(args.logdir, collect)
     wip_limit = cfg.env.get("wip_limit", None)
-    plot(val, collect, train, ref, evals, late, per_update, wip_limit, os.path.join(out, "e3_learning_curve"))
+    plot(val, collect, train, ref, evals, late, per_update, wip_limit, os.path.join(out, "learning_curve"))
     by_val = []
     for r in val:
         span = [c for c in collect if r["updates"] - int(cfg.validation.every) < c["updates"] <= r["updates"]]

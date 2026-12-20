@@ -5,13 +5,13 @@ Fig. 3, "Training process of Dreamer".
     state and the mask of the slot-machine actions: the vector card, and the shop it describes), the RSSM keeps a
     deterministic state h_t and a stochastic state z_t, and the decoder reconstructs x_t. The
     action a_t and the observed machine events e_t+1 (repair flags that changed) drive the
-    transition (agent/model.py, ShopDreamer._cal_grad). The shop pictures are the F1 window:
+    transition (agent/model.py, ShopDreamer._cal_grad). The shop pictures are the Gantt chart's window:
     x_t is the simulator's state at its last three observed decisions, and x^_t the world
     model's reconstruction there, decoded from the posterior of results/<run>/best.pt and drawn
     with the same code (viz/factory_movie.py).
 (b) Actor-critic learning in imagination: from the posterior of a replayed decision the policy
     acts on the predicted mask, the machine events are sampled from the event head,
-    and the heads give the tardiness accrued, the time to the next decision and the value
+    and the heads give the tardiness increment, the time to the next decision and the value
     (ShopDreamer._actor_critic, _imagine, imag_step).
 (c) The training loop (agent/dreamerv3.py): the collector steps collect.processes PyDES
     processes with a copy of the policy on the CPU and fills the replay; the learner updates
@@ -21,10 +21,10 @@ Every number comes from the run's config.yaml and the code's constants.
 
   python -m viz.method_diagram --logdir results/r7_cont --parts      (reconstruction, GPU, ~2 min)
   python -m viz.method_diagram --logdir results/r7_cont              (pictures and figure, CPU)
-Writes <logdir>/figs/f0_method.{pdf,png}; the pictures and their check in <logdir>/figs/f0_parts/.
-The shop pictures are redrawn on every run with V1's current drawing (viz/factory_movie.py, as V1:
-no conveyor) from the reconstruction kept in f0_parts/recon.npz, and parts.json records the drawing
-id (factory_movie.drawing_id) that video/make_video.py compares with V1's.
+Writes <logdir>/figs/method.{pdf,png}; the pictures and their check in <logdir>/figs/method_parts/.
+The shop pictures are redrawn on every run with the factory video's current drawing
+(viz/factory_movie.py, as in the video: no conveyor) from the reconstruction kept in
+method_parts/recon.npz, and parts.json records the drawing id (factory_movie.drawing_id).
 """
 import argparse
 import json
@@ -56,12 +56,12 @@ def obs_view(side, i):
             label = f"Type {typ + 1}\nStep {STEP[(st, rnd)]}" if typ >= 0 and (st, rnd) in STEP else ""
         machines.append({"state": s, "label": label, "left": None, "hatched": False, "xmark": False, "viol": None})
     return {"tau": float(side.t[i]), "q": side.q[i].copy(), "late": side.head_late[i], "wip": int(side.wip[i]),
-            "overdue": int(side.overdue[i]), "machines": machines, "asking": int(side.stations[i]),
+            "overdue": int(side.overdue[i]), "machines": machines, "deciding": int(side.stations[i]),
             "dispatch": None, "transit": [], "frac": 1.0, "decision": i}
 
 
 def make_parts(logdir, ckpt, folder, device=None):
-    """The world model's reconstruction of the F1 window (GPU), kept in folder/recon.npz, then
+    """The world model's reconstruction of the Gantt chart's window (GPU), kept in folder/recon.npz, then
     the pictures (draw_parts)."""
     import pickle
     import torch
@@ -78,8 +78,8 @@ def make_parts(logdir, ckpt, folder, device=None):
         win = pickle.load(f)
     agent.eval()
     _, ep = evaluate_policy(agent, int(g["days"]), int(g["seed"]))
-    s0, n, c = int(win["start"]), len(win["t_real"]), int(win["context"])
-    assert np.allclose(ep["state"][s0:s0 + n], win["real_states"]), "the run is not F1's"
+    s0, n = int(win["start"]), len(win["t_real"])
+    assert np.allclose(ep["state"][s0:s0 + n], win["real_states"]), "the run is not the Gantt chart's"
     torch.manual_seed(int(g["posterior_seed"]))
     with torch.no_grad():
         stoch, deter = history_posterior(agent, ep)
@@ -94,7 +94,7 @@ def make_parts(logdir, ckpt, folder, device=None):
 
 def draw_parts(logdir, folder):
     """Pictures of the simulator's shop (x1..) and of the world model's reconstruction (xhat1..) at
-    the last N_SHOWN observed decisions of the F1 window, drawn with V1's Panel as it is now, and
+    the last N_SHOWN observed decisions of the Gantt chart's window, drawn with the factory video's Panel as it is now, and
     parts.json with the check and the drawing id. CPU: the reconstruction comes from recon.npz."""
     import pickle
     from viz.decode import machine_states, queue_counts
@@ -103,7 +103,7 @@ def draw_parts(logdir, folder):
     with open(os.path.join(logdir, "video", "factory_window.pkl"), "rb") as f:
         win = pickle.load(f)
     s0, c, rec = int(win["start"]), int(win["context"]), z["rec"]
-    assert int(z["start"]) == s0 and len(rec) == len(win["t_real"]), "recon.npz is not the F1 window: run --parts"
+    assert int(z["start"]) == s0 and len(rec) == len(win["t_real"]), "recon.npz is not the Gantt chart's window: run --parts"
     rwin = dict(win, dream_states=rec, t_dream=win["t_real"], violations={"real": [], "dream": []})
     real, recon = Side(rwin, "real"), Side(rwin, "dream")
     shown = list(range(c - N_SHOWN, c))                       # the last observed decisions
@@ -127,7 +127,7 @@ def draw_parts(logdir, folder):
                       "machine_states_same": int((ms_r == ms_d).sum()), "machines": int(ms_r.size),
                       "queue_slots_same": int((q_r == q_d).sum()), "queue_slots": int(q_r.size)})
     plt.close(fig)
-    out = {"checkpoint": str(z["checkpoint"]), "window": "F1 (gantt_breakdown.json)",
+    out = {"checkpoint": str(z["checkpoint"]), "window": "gantt_breakdown.json",
            "posterior_seed": int(z["posterior_seed"]), "pictures": check,
            "drawing": {"id": drawing_id(), "files": list(DRAWING_FILES)}}
     with open(os.path.join(folder, "parts.json"), "w", encoding="utf-8") as f:
@@ -408,152 +408,6 @@ def panel_c(cv, cfg):
     t((a[0] + b[0]) / 2, a[1] - 5.8, f"policy weights every {int(cfg.dreamerv3.sync_every)} updates")
 
 
-# ------------------------------------------------------------------ poster version (viz/poster.py)
-POSTER_RUN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "r7_cont")
-POSTER_KEY = ((r"$x$", "observation"), (r"$h$", "deterministic state"), (r"$z$", "stochastic state"),
-              (r"$a$", "action"), (r"$e$", "machine events"), (r"$\hat{r}$", "reward"),
-              (r"$\Delta\hat{t}$", "time to next decision"), (r"$\hat{m}$", "mask"),
-              (r"$v$", "value"), (r"$\pi$", "policy"))
-
-
-def shop_icon(cv, x0, y0, w, states):
-    """A shop without text: the four stations as in the HW2 layout (1 2 above, 3 4 below), each
-    with its two machines coloured by state. Returns the height."""
-    from viz.factory_movie import GRID
-    from viz.gantt import STATE_STYLE, IDLE_TRACK
-    from viz.decode import IDLE
-    hgt = 0.72 * w
-    cv.rbox(x0, y0, w, hgt, "#fafafa", INK, lw=1.0, r=0.6, z=5)
-    pad = 0.6
-    cw, ch = (w - 3 * pad) / 2, (hgt - 3 * pad) / 2
-    mw = min(0.4 * cw, 0.8 * ch)
-    for st, (row, col) in enumerate(GRID):
-        cx = x0 + pad + col * (cw + pad)
-        cy = y0 + pad + (ch + pad if row == "top" else 0.0)
-        cv.rbox(cx, cy, cw, ch, "white", "#b5b5b5", lw=0.6, r=0.25, z=6)
-        for m in range(2):
-            s = int(states[st * 2 + m])
-            mx = cx + (cw - 2 * mw) / 3 * (m + 1) + m * mw
-            cv.rbox(mx, cy + (ch - mw) / 2, mw, mw, IDLE_TRACK if s == IDLE else STATE_STYLE[s][1], "#7d848c",
-                    lw=0.5, r=0.15, z=7)
-    return hgt
-
-
-def poster_panel_a(cv, icons):
-    """Panel (a) for the poster: as panel_a, each observation and reconstruction a shop icon."""
-    D = style.DREAM
-    gxs = [16.0, 52.0, 88.0]
-    y_lat, y_enc, y_ico = 30.0, 17.0, 3.0
-    anchors = []
-    for k, gx in enumerate(gxs, start=1):
-        anchors.append(latent(cv, gx, y_lat, k, fs=12, lw=1.6))
-        for side, cx, sub in ((-1, gx - 9.5, f"$x_{k}$"), (1, gx + 8.9, rf"$\hat{{x}}_{k}$")):
-            top = y_ico + shop_icon(cv, cx - 5.5, y_ico, 11.0, icons[k - 1])
-            cv.text(cx, y_ico - 3.2, sub, fs=12)
-            if side < 0:
-                cv.trapezoid(cx, y_enc, 11.6, 7.4, 6.6, "enc", tint(D, 0.10), D, fs=10, lw=1.4)
-                cv.arrow((cx, top + 0.4), (cx, y_enc), D, lw=1.6, head=8)
-                cv.curve([(cx, y_enc + 6.6), (cx, y_enc + 10.5), (gx - 3.4, y_lat - 1.0), (gx - 2.6, y_lat + 1.75)],
-                         D, lw=1.6, arrow=True, z=4)
-            else:
-                cv.trapezoid(cx, y_enc, 11.6, 7.4, 6.6, "dec", tint(D, 0.38), D, fs=10, lw=1.4)
-                cv.curve([(gx + 4.2, y_lat + 0.8), (gx + 5.6, y_lat - 1.0), (cx, y_enc + 10.0), (cx, y_enc + 6.6)],
-                         D, lw=1.6, z=1)
-                cv.arrow((cx, y_enc), (cx, top + 0.4), D, lw=1.6, head=8)
-    for i in range(len(gxs) - 1):
-        transition(cv, anchors[i], anchors[i + 1], 59.0, label=f"$a_{i + 1}$", event_label=f"$e_{i + 2}$", fs=12,
-                   lw=1.7)
-
-
-def poster_panel_b(cv, icon, H, B, T):
-    """Panel (b) for the poster: as panel_b, the start observation a shop icon. The note under the
-    drawing gives the imagination's size: H decisions ahead, one trajectory from each of the B x T
-    real states of a replayed batch (B sequences of T decisions)."""
-    D, P = style.DREAM, style.SECOND
-    gxs = [12.0, 38.0, 64.0]
-    y_lat, y_enc, y_ico = 30.0, 17.0, 3.0
-    anchors = [latent(cv, gx, y_lat, k, fs=12, lw=1.6) for k, gx in enumerate(gxs, start=1)]
-    cx = gxs[0]
-    top = y_ico + shop_icon(cv, cx - 5.5, y_ico, 11.0, icon)
-    cv.text(cx, y_ico - 3.2, r"$x_1$", fs=12)
-    cv.trapezoid(cx, y_enc, 11.6, 7.4, 6.6, "enc", tint(D, 0.10), D, fs=10, lw=1.4)
-    cv.arrow((cx, top + 0.4), (cx, y_enc), D, lw=1.6, head=8)
-    cv.arrow((cx, y_enc + 6.6), (cx, y_lat + 1.65), D, lw=1.6, head=8)
-    for k, (gx, a) in enumerate(zip(gxs, anchors), start=1):
-        x, y = a["h_t"]
-        outs = [(rf"$v_{k}$", P, 0.0, 0.0)]
-        if k > 1:
-            outs = [(rf"$\hat{{r}}_{k}$", D, -9.8, -12.2), (rf"$\Delta\hat{{t}}_{k}$", D, -4.6, -5.8)] + outs
-        if k < len(gxs):
-            outs.append((rf"$a_{k}$", P, 5.2, 6.5))
-        for label, color, dx, lx in outs:
-            cv.arrow((x + 0.35 * dx, y), (x + dx, y + 7.4), color, lw=1.6, head=8)
-            cv.text(x + lx, y + 9.8, label, fs=12, color=color)
-    for i in range(len(gxs) - 1):
-        transition(cv, anchors[i], anchors[i + 1], 62.0, label=None, event_label=rf"$\hat{{e}}_{i + 2}$", fs=12,
-                   lw=1.7)
-    cv.text(gxs[-1] + 7.0, y_lat + 15.4, r"$\cdots$", fs=12, color=INK2, ha="left")
-    note = [f"H = {H} imagined decisions", f"{B * T:,} trajectories at once,",
-            f"from {B} sequences × {T} real states", r"$a_k\sim\pi(\cdot\,|\,h_k, z_k, \hat{m}_k)$"]
-    for i, text in enumerate(note):                 # centred under h2-h3, clear of the key on the right
-        cv.text((gxs[1] + gxs[2]) / 2 - 1, y_ico + 4.5 * (len(note) - 1 - i), text, fs=10, color=INK2)
-
-
-def _text_width(text, size):
-    """Width of a line of figure text, in inches."""
-    import matplotlib.pyplot as plt
-    f = plt.figure(figsize=(1, 1))
-    t = f.text(0, 0, text, fontsize=size)
-    f.canvas.draw()
-    width = t.get_window_extent().width / f.dpi
-    plt.close(f)
-    return width
-
-
-def poster(w, h, logdir=POSTER_RUN):
-    """F0 for the poster (slide 6), at most w x h inches with text at 10 and 12 pt: panels (a) and
-    (b) side by side and a key of the symbols on the right. The drawing scales to whichever of the
-    width and the height runs out first, and the figure is as large as the drawing. The shop
-    pictures would carry text far below 10 pt, so every observation is a shop icon of its machine
-    states (the F1 window's decisions of f0_parts; the reconstructions' machine states equal the
-    simulator's there, as parts.json records). Panel (c), the training loop, is left out."""
-    import pickle
-    from agent.model import load_config
-    from viz.decode import machine_states
-    plt = style.poster()
-    cfg = load_config(os.path.join(logdir, "config.yaml"))
-    with open(os.path.join(logdir, "video", "factory_window.pkl"), "rb") as f:
-        win = pickle.load(f)
-    with open(os.path.join(logdir, "figs", "f0_parts", "parts.json"), encoding="utf-8") as f:
-        pics = json.load(f)["pictures"]
-    if any(p["machine_states_same"] != p["machines"] for p in pics):
-        raise SystemExit("F0 poster: a reconstruction's machine states differ from the simulator's")
-    icons = [machine_states(win["real_states"][p["window_decision"]]) for p in pics]
-    title_h, bottom, gap, sym_w = 0.3, 0.02, 0.2, 0.3
-    key_w = sym_w + max(_text_width(what, 10) for _, what in POSTER_KEY) + 0.05
-    unit = min((h - title_h - bottom) / 73.0, (w - 2 * gap - key_w) / 185.5)   # inches per drawing unit
-    wa, wb = 110.0 * unit, 75.5 * unit
-    w, h = wa + wb + 2 * gap + key_w, title_h + 73.0 * unit + bottom          # the drawing's size
-    fig = plt.figure(figsize=(w, h))
-    ch = 73.0 * unit / h
-    ax_a = fig.add_axes([0.0, bottom / h, wa / w, ch])
-    ax_b = fig.add_axes([(wa + gap) / w, bottom / h, wb / w, ch])
-    poster_panel_a(Canvas(ax_a, (-2, 108), (-4, 69)), icons)
-    poster_panel_b(Canvas(ax_b, (-1, 74.5), (-4, 69)), icons[-1], int(cfg.model.imag_horizon),
-                   int(cfg.batch_size), int(cfg.batch_length))
-    from matplotlib.transforms import offset_copy
-    for ax, title in ((ax_a, "(a) World model learning"), (ax_b, "(b) Actor-critic learning in imagination")):
-        ax.text(0.0, 1.0, title, transform=offset_copy(ax.transAxes, fig=fig, y=0.06, units="inches"),
-                ha="left", va="bottom", fontsize=12, weight="bold", color=INK)     # 0.06 in clear of the drawing
-    xk = (wa + wb + 2 * gap) / w
-    line = 0.21 / h
-    y0 = (bottom + 73.0 * unit / 2) / h + line * (len(POSTER_KEY) - 1) / 2
-    for i, (sym, what) in enumerate(POSTER_KEY):
-        fig.text(xk, y0 - i * line, sym, fontsize=10, color=INK, va="center", ha="left")
-        fig.text(xk + sym_w / w, y0 - i * line, what, fontsize=10, color=INK2, va="center", ha="left")
-    return fig
-
-
 def main():
     from agent.model import load_config
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -565,12 +419,12 @@ def main():
     args = ap.parse_args()
     cfg = load_config(os.path.join(args.logdir, "config.yaml"))
     out = args.out or os.path.join(args.logdir, "figs")
-    parts = os.path.join(out, "f0_parts")
+    parts = os.path.join(out, "method_parts")
     if args.parts or not os.path.exists(os.path.join(parts, "recon.npz")):
         print(json.dumps(make_parts(args.logdir, args.ckpt, parts, args.device), indent=1))
-    else:                                       # every run: the pictures with V1's drawing as it is now
+    else:                                       # every run: the pictures with the video's drawing as it is now
         print(json.dumps(draw_parts(args.logdir, parts), indent=1))
-    print("saved", *plot(cfg, parts, os.path.join(out, "f0_method")))
+    print("saved", *plot(cfg, parts, os.path.join(out, "method")))
 
 
 if __name__ == "__main__":

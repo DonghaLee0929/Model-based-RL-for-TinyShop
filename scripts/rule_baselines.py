@@ -7,9 +7,10 @@ Run from the project root:
 
 Every run is one HW2 run (101 days, first daily batch dropped) with the loop of
 scripts/behaviour_vs_atcs.py (its probe gives flow time, queue lengths and lateness spread). The
-loop is E2's: ATCS 30/1.5 must give results/e2/per_seed.json's atcs_best on every test seed.
+loop is that of scripts/compare_policies.py: ATCS 30/1.5 must give the atcs_best runs of
+results/compare_policies/per_seed.json on every test seed.
 
-Tuning grids: HW2's search values (hw2/TinyShop_HW2_experiment.ipynb cells 8-10), crossed into a
+Tuning grids: HW2's search values (the tuning cells of the HW2 notebook), crossed into a
 full grid. HW2 searched k1 in 10..90 with k2 = 0.1, then k2 in 0.7..2.0 with k1 fixed, and w[1]
 in -0.40..-0.10 with the other HW2 default weights, on seed 43, and evaluated on seed 42.
 Selection sets:
@@ -26,8 +27,8 @@ every column of COLS; the table shows the SHOW columns.
 
 WIP: jobs in the shop (created, not finished) over days 2-101, from the job log: time average
 and maximum. The table's rules are rerun for it (their tardiness must not change), and the
-learned policy (results/r7_cont/best.pt) is rerun with e4's loop (--part ours, on the GPU): its
-tardiness must equal results/e2_extra/final/e4_per_seed.json's r7 on every seed.
+learned policy (results/r7_cont/best.pt) is rerun with that loop (--part ours, on the GPU): its
+tardiness must equal results/compare_checkpoints/final/behaviour_per_seed.json's r7 on every seed.
 
 Rules run in a pool of CPU processes (13 by default: the 16-process limit with room for one
 other job)."""
@@ -39,9 +40,11 @@ import time
 
 import numpy as np
 
+from scripts import compare_checkpoints, compare_policies
+from scripts.behaviour_vs_atcs import PER_SEED
 from scripts.compare_policies import ROOT, SEEDS, _load, _save, paired
 
-OUT = os.path.join(ROOT, "results", "e7_baselines")
+OUT = os.path.join(ROOT, "results", "rule_baselines")
 DAYS = 101
 VAL = list(range(8001, 8006))
 HW2_EVAL, HW2_SEARCH = 42, 43
@@ -127,17 +130,17 @@ def _pool(jobs, data, path, workers):
 
 
 def run_ours(out):
-    """The learned policy with WIP: scripts/behaviour_vs_atcs.run_model (E2's loop and seeding) on the
-    final model, its probe extended by wip_stats."""
-    from scripts import behaviour_vs_atcs as e4
+    """The learned policy with WIP: scripts/behaviour_vs_atcs.run_model (the loop and seeding of
+    scripts/compare_policies.py) on the final model, its probe extended by wip_stats."""
+    from scripts import behaviour_vs_atcs as behaviour
     path = os.path.join(out, "ours.json")
 
-    class ProbeWIP(e4.Probe):
+    class ProbeWIP(behaviour.Probe):
         def summary(self, env):
             return {**super().summary(env), **wip_stats(env)}
 
-    e4.Probe = ProbeWIP
-    e4.run_model(_load(path), path, SEEDS, DAYS, "results/r7_cont", "best.pt")
+    behaviour.Probe = ProbeWIP
+    behaviour.run_model(_load(path), path, SEEDS, DAYS, "results/r7_cont", "best.pt")
 
 
 def mean(data, name, seeds, metric):
@@ -192,17 +195,17 @@ COLS = [("Average tardiness (min/job)", lambda r: r["tardy"], "{:.1f}"),
         ("Max WIP (jobs)", lambda r: r["wip_max"], "{:.1f}"),
         ("Max WIP, worst scenario (jobs)", lambda r: r["wip_max"], "{:.0f}", np.max)]
 SHOW = ["Average tardiness (min/job)", "Late share (%)", "Maximum tardiness (h)", "Mean flow time (h)",
-        "Setups per day", "Throughput (jobs/day)", "Max WIP (jobs)"]   # the poster's slide 10 order
+        "Setups per day", "Throughput (jobs/day)", "Max WIP (jobs)"]
 
 
 def report(data, out):
-    final = _load(os.path.join(ROOT, "results", "e2_extra", "final", "e4_per_seed.json"))["r7"]
+    final = _load(os.path.join(compare_checkpoints.FINAL, PER_SEED))["r7"]
     ours_rec = _load(os.path.join(out, "ours.json")).get("r7", {})
     if len(ours_rec) < len(SEEDS):
-        raise SystemExit("results/e7_baselines/ours.json: run --part ours first (learned policy with WIP)")
+        raise SystemExit("results/rule_baselines/ours.json: run --part ours first (learned policy with WIP)")
     check_ours = max(abs(ours_rec[str(s)]["tardy"] - final[str(s)]["tardy"]) for s in SEEDS)
-    e2 = _load(os.path.join(ROOT, "results", "e2", "per_seed.json"))
-    check = max(abs(data[HW2_PICK["atcs"]][str(s)]["tardy"] - e2["atcs_best"][str(s)]["tardy"]) for s in SEEDS)
+    per_seed = _load(os.path.join(compare_policies.OUT, "per_seed.json"))
+    check = max(abs(data[HW2_PICK["atcs"]][str(s)]["tardy"] - per_seed["atcs_best"][str(s)]["tardy"]) for s in SEEDS)
     table, note = rows(data, ours_rec)
     ours = np.array([ours_rec[str(s)]["tardy"] for s in SEEDS])
     head = ["Policy", "Tuned on"] + SHOW
@@ -224,9 +227,9 @@ def report(data, out):
         summary.append({"policy": lab, "tuned_on": how, "parameters": par, "in_table": i < len(table),
                         **{c[0]: v for c, v in zip(COLS, vals)}, "ours_minus_policy": diff, "ours_lower_on": low})
     rng = lambda k: f"{min(r[k] for r in summary if not r['in_table']):,.0f}-{max(r[k] for r in summary if not r['in_table']):,.0f}"
-    md = ["# E7 baselines: every policy on test scenarios 9001-9020 (n=20), 101 days, mean over scenarios",
+    md = ["# Rule baselines: every policy on test scenarios 9001-9020 (n=20), 101 days, mean over scenarios",
           "",
-          f"Checks: model-based RL rerun vs results/e2_extra/final r7, and ATCS 30/1.5 vs results/e2 atcs_best: "
+          f"Checks: model-based RL rerun vs results/compare_checkpoints/final r7, and ATCS 30/1.5 vs results/compare_policies atcs_best: "
           f"max |HW2 tardiness difference| over seeds = {check_ours:.2e} and {check:.2e} min.",
           "Tuning grid: HW2's search values crossed (k1 10-90 by 10; k2 0.1 and 0.7-2.0 by 0.1; w[1] -0.40 to -0.10 by 0.02).",
           "'test 9001-9020, hindsight': the one setting with the lowest mean tardiness over the 20 test scenarios "
@@ -251,8 +254,8 @@ def report(data, out):
         w = csv.writer(f)
         w.writerow(head)
         w.writerows(csv_rows)
-    _save(os.path.join(out, "summary.json"), {"rows": summary, "check_ours_vs_e2_extra": check_ours,
-                                               "check_atcs_vs_e2": check})
+    _save(os.path.join(out, "summary.json"), {"rows": summary, "check_ours_vs_compare_checkpoints": check_ours,
+                                               "check_atcs_vs_compare_policies": check})
     print("\n".join(md))
 
 

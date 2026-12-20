@@ -1,5 +1,5 @@
 """Where the training time went, and how long PyDES would take to produce the same
-imagined experience (F8).
+imagined experience.
 
 Training wall time: the sum over the run's training processes, each from its start line in
 train.log to its last metrics.jsonl row (a continued run includes its source run's processes;

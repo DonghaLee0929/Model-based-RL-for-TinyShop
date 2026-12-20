@@ -14,7 +14,7 @@ import numpy as np
 
 from tinyshop import rules
 from tinyshop.env import TinyShopEnv, run_episode, MACHINE_FEATS
-from viz.decode import (asking_station, machine_states, assigned_machine, IDLE, WORK, SETUP, REPAIR,
+from viz.decode import (deciding_station, machine_states, assigned_machine, IDLE, WORK, SETUP, REPAIR,
                         _Q_END)
 from tinyshop.env import SLOT_FEATS, N_SLOT, N_MACHINE
 from viz.feasibility import (check, counts, type_counts, TYPES, SETUP_MIN, REPAIR_MIN, UPTIME_MIN,
@@ -37,7 +37,7 @@ def _run(policy, seed, days):
     env = TinyShopEnv(episode_days=days)
     ep = run_episode(env, rules.make_policy(policy, seed), seed)
     t = np.concatenate([[0.0], np.cumsum(ep["dt"][1:])])
-    return t, ep["state"], ep["action"], asking_station(ep["state"])
+    return t, ep["state"], ep["action"], deciding_station(ep["state"])
 
 
 def _set(S, j, k, s):

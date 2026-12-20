@@ -5,7 +5,7 @@ latter from the PyDES run below (every operation is one dispatching decision, so
 hardly depends on the policy).
 
 World model: ShopDreamer.imagination_speed, the policy acting inside the model (prior
-step, actor, elapsed-time, reward and valid-action heads; no gradients; the run's
+step, actor, elapsed-time, reward and feasible-action heads; no gradients; the run's
 precision), for 1, 4, 16, ..., 16,384 factories at once. A rollout is imag_horizon + 1
 steps, as in training. Each batch size first runs one untimed rollout, then rollouts
 for as many imagined decisions as one training update has (batch_size x batch_length
@@ -26,7 +26,7 @@ included), drawn at batch_size x batch_length factories.
 
 Run only on an idle machine (no training, no other measurement).
   python -m viz.speed --logdir results/r6_main --ckpt best.pt
-Writes <logdir>/figs/f7_speed.{pdf,png} and speed.json.
+Writes <logdir>/figs/speed.{pdf,png} and speed.json.
 """
 import argparse
 import json
@@ -36,9 +36,9 @@ import os
 import statistics
 import time
 
-import numpy as np
 
 PYDES_RULE = "atcs_best"
+FIGURE = "speed"
 
 
 def _pydes(args):
@@ -230,7 +230,7 @@ def main():
         return
     if args.replot:
         with open(os.path.join(out, "speed.json"), encoding="utf-8") as f:
-            plot(json.load(f), os.path.join(out, "f7_speed"))
+            plot(json.load(f), os.path.join(out, FIGURE))
         print("redrawn", out)
         return
     from agent.model import load_config
@@ -263,7 +263,7 @@ def main():
         xs, ys, res["training"]["collector_decisions_per_s"] / per_day)
     res["peak_over_pydes"] = {k: max(ys) / v["factory_days_per_s"] for k, v in pydes.items()}
     os.makedirs(out, exist_ok=True)
-    plot(res, os.path.join(out, "f7_speed"))
+    plot(res, os.path.join(out, FIGURE))
     with open(os.path.join(out, "speed.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)
     print(json.dumps({"decisions_per_factory_day": round(per_day, 1), "crossing": res["crossing_factories"],

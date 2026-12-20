@@ -6,16 +6,16 @@ the start is the agent's posterior at the cut, filtered from the first decision 
 trajectory (viz/rollout.py), repeated N_DREAMS times; every copy gets the real actions
 (open loop) for imag_horizon decisions, the stretch imagination training uses.
 
-Figure: the window of the Gantt chart F1 (viz/gantt.py, --window breakdown: a breakdown
+Figure: the window of the Gantt chart (viz/gantt.py, --window breakdown: a breakdown
 starts after the cut and the dreams predict it; read from <figs>/gantt_breakdown.json). Same
-trajectory and start latent as F1 (the posterior drawn once with seed 0). Two quantities read back from the states
-(viz/decode.py): jobs in the shop (WIP) and machines under repair. Dreamed counts are
+trajectory and start latent as the Gantt chart (the posterior drawn once with seed 0). Two
+quantities read back from the states (viz/decode.py): jobs in the shop (WIP) and machines under repair. Dreamed counts are
 rounded to whole jobs and machines. The band is the range of the N dreams, the line in it
 their median, the dark line the real shop. The dotted line is the model's reading of the
 observed decisions (the decoder applied to the posterior): the dreams start from that
 belief, not from the real state, so an error already there carries into every dream.
 
-Coverage (json only; the figure shows the window): on the trajectories of F2 (viz/accuracy.py: learned policy and noisy ATCS, eval.days,
+Coverage (json only; the figure shows the window): on the trajectories of viz/accuracy.py (the learned policy, eval.days,
 eval.seed, the same random cuts), the share of (cut, decision ahead) where the real value lies
 within the range of the N dreams. If the real outcome were one more draw from the same
 distribution, it would fall outside the range of N draws with chance 2/(N+1), so the
@@ -25,7 +25,7 @@ dreams' median per decision ahead and of the reading at the cut, which tells an 
 model starts from apart from one its dreams grow.
 
   python -m viz.dream_band --logdir results/r6_main --ckpt best.pt
-Writes <logdir>/figs/f4_dream_band.{pdf,png}, dream_band.json and dream_band.npz.
+Writes <logdir>/figs/dream_band.{pdf,png}, dream_band.json and dream_band.npz.
 """
 import argparse
 import json
@@ -37,7 +37,8 @@ import torch
 from viz import style
 from viz.decode import REPAIR, machine_states, shop_counts
 
-N_DREAMS = 20                   # project_plan.md 5.2 F4
+N_DREAMS = 20                   # dreams per cut
+FIGURE = "dream_band"
 QUANTITIES = (("wip", "(a) WIP"), ("repair", "(b) Machines in repair"))
 
 
@@ -130,10 +131,10 @@ def plot(win, horizon, n, base):
 
 # ------------------------------------------------------------------ driver
 def figure_window(agent, cfg, horizon, n, chunk, gantt):
-    """The F1 window (gantt: its json): real path over context + horizon decisions, n dreams after the cut."""
+    """The Gantt chart's window (gantt: its json): real path over context + horizon decisions, n dreams after the cut."""
     from agent.evaluate import evaluate_policy
     from viz.rollout import history_posterior
-    assert gantt["traj"] == "model" and int(gantt["horizon"]) == horizon, "F1 window of another setting"
+    assert gantt["traj"] == "model" and int(gantt["horizon"]) == horizon, "Gantt window of another setting"
     _, ep = evaluate_policy(agent, int(gantt["days"]), int(gantt["seed"]))
     s0, context = int(gantt["start"]), int(gantt["context"])
     cut = s0 + context - 1
@@ -153,7 +154,7 @@ def coverage_runs(agent, cfg, horizon, n, chunk, n_windows, window_seed=0):
     days, seed = int(cfg.eval.days), int(cfg.eval.seed)
     cov, mpd, spread, err = {}, [], {}, {}
     for traj, _, _ in TRAJS:
-        ep = trajectory(agent, cfg, traj, days, seed)
+        ep = trajectory(agent, days, seed)
         rng = np.random.default_rng(window_seed)          # the cuts of viz/accuracy.py
         cuts = np.sort(rng.integers(1, len(ep["action"]) - horizon, size=n_windows))
         torch.manual_seed(window_seed)
@@ -175,8 +176,8 @@ def main():
     ap.add_argument("--logdir", required=True)
     ap.add_argument("--ckpt", default="best.pt")
     ap.add_argument("--dreams", type=int, default=N_DREAMS)
-    ap.add_argument("--windows", type=int, default=512, help="cuts per trajectory for the coverage (as F2)")
-    ap.add_argument("--gantt", default=None, help="F1 json of the window (default: <figs>/gantt_breakdown.json)")
+    ap.add_argument("--windows", type=int, default=512, help="cuts per trajectory for the coverage (as viz/accuracy.py)")
+    ap.add_argument("--gantt", default=None, help="Gantt json of the window (default: <figs>/gantt_breakdown.json)")
     ap.add_argument("--device", default=None)
     ap.add_argument("--out", default=None, help="folder (default: <logdir>/figs)")
     ap.add_argument("--replot", action="store_true", help="redraw from dream_band.json/.npz without the model")
@@ -189,7 +190,7 @@ def main():
         keys = [k for k, _ in QUANTITIES]
         win = {part: {k: z[f"window_{part}_{k}"] for k in keys} for part in ("real", "dream", "recon")}
         win["context"] = int(s["window"]["cut"]) - int(s["window"]["start"]) + 1
-        plot(win, int(s["horizon"]), int(s["dreams"]), os.path.join(out, "f4_dream_band"))
+        plot(win, int(s["horizon"]), int(s["dreams"]), os.path.join(out, FIGURE))
         print("redrawn", out)
         return
     cfg, agent, _ = load_agent(args.logdir, args.ckpt, args.device)
@@ -202,7 +203,7 @@ def main():
     win = figure_window(agent, cfg, horizon, args.dreams, chunk, gantt)
     cov, spread, err, mpd = coverage_runs(agent, cfg, horizon, args.dreams, chunk, args.windows)
     os.makedirs(out, exist_ok=True)
-    plot(win, horizon, args.dreams, os.path.join(out, "f4_dream_band"))
+    plot(win, horizon, args.dreams, os.path.join(out, FIGURE))
     rnd = lambda v: [round(float(x), 4) for x in v]
     w_real, w_dream = win["real"], win["dream"]
     ctx = win["context"]

@@ -15,7 +15,7 @@ from tinyshop.shop import N_MACHINE, init_config
 
 W_DEFAULT = init_config()["w"]
 W_BEST = W_DEFAULT.copy()
-W_BEST[1] = -0.16      # HW2's value (atcs_best / ws_best: HW2 reproduction and the stored E2 results)
+W_BEST[1] = -0.16      # HW2's value (atcs_best / ws_best: the HW2 reproduction and results/compare_policies)
 
 # Tuned ATCS (k1, k2) and weighted-sum w[1] (the other weights as W_DEFAULT): grid points of
 # scripts/rule_baselines.py, which checks that these are its picks. The decision rule is the same

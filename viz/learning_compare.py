@@ -16,15 +16,14 @@ Three panels on one axis of training updates, all on the validation seeds:
 Dots are logged validations, diamonds checkpoints measured here. Reference: ATCS (k1=30,
 k2=1.5) on the same seeds; it samples nothing, so it is the same line for both procedures.
 
-  python -m viz.learning_compare --runs results/r7_main results/r6_main --labels r7 "r6 (DreamerV3)" --out results/compare
-Writes <out>/e3_compare.{pdf,png} and e3_compare.json.
+  python -m viz.learning_compare --runs results/r7_main results/r6_main --labels r7 "r6 DreamerV3" --out results/learning_compare
+Writes <out>/learning_compare.{pdf,png} and learning_compare.json.
 """
 import argparse
 import glob
 import json
 import os
 
-import numpy as np
 
 from viz import style
 from viz import learning_curve as lc
@@ -140,7 +139,7 @@ def main():
             ref = lc.atcs_reference(run["cfg"], cache)
         lc.save_cache(cache_path, cache)
     os.makedirs(args.out, exist_ok=True)
-    plot(runs, curves, ref, Run.ACTIONS, os.path.join(args.out, "e3_compare"))
+    plot(runs, curves, ref, Run.ACTIONS, os.path.join(args.out, "learning_compare"))
     again = [(label, a, p["updates"], p["tardy_all_hw2"], p["tardy_measured"])
              for label, c in curves.items() for a, pts in c.items() for p in pts if "tardy_measured" in p]
     summary = {"runs": [{"logdir": r["logdir"], "label": r["label"]} for r in runs],
@@ -148,7 +147,7 @@ def main():
                "atcs_reference": ref, "curves": curves,
                "logged_vs_measured": [{"run": l, "actions": a, "updates": u, "logged": x, "measured": y}
                                       for l, a, u, x, y in again]}
-    with open(os.path.join(args.out, "e3_compare.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(args.out, "learning_compare.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=1)
     for label, c in curves.items():
         for a, pts in c.items():

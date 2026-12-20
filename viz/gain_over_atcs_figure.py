@@ -1,13 +1,14 @@
 """Why model-based reinforcement learning has lower average tardiness than ATCS.
 
-(a) Tardy jobs by job type (the E4 runs, results/e2_extra/final/e4_per_seed.json).
+(a) Tardy jobs by job type (the runs of scripts/behaviour_vs_atcs.py,
+    results/compare_checkpoints/final/behaviour_per_seed.json).
 (b) At the decisions where the policy dispatches another job than ATCS would from the same state,
     the processing time of the step each would start, by station (scripts/gain_over_atcs.py, decisions.npz).
 (c) Average tardiness with the policy at one station and ATCS at the other three, next to ATCS
     and the policy at all four (scripts/gain_over_atcs.py, per_seed.json).
 One dot per test scenario (20, seeds 9001-9020), a diamond at the mean. CPU only.
 
-  python -m viz.gain_over_atcs_figure [--out results/e6_why/e6_why]
+  python -m viz.gain_over_atcs_figure [--out results/gain_over_atcs/gain_over_atcs]
 """
 import argparse
 import json
@@ -19,24 +20,24 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+from scripts import gain_over_atcs  # noqa: E402
+from scripts.behaviour_vs_atcs import PER_SEED  # noqa: E402
+from scripts.compare_checkpoints import FINAL  # noqa: E402
 from viz import style  # noqa: E402
-from viz.late_jobs_figure import NAMES, POLICIES, column, strips  # noqa: E402
+from viz.late_jobs_figure import NAMES, POLICIES, late_share, strips  # noqa: E402
 
-E4 = os.path.join(ROOT, "results", "e2_extra", "final", "e4_per_seed.json")
-E6 = os.path.join(ROOT, "results", "e6_why")
+BEHAVIOUR = os.path.join(FINAL, PER_SEED)
+GAIN = gain_over_atcs.OUT
 SWAP = [("atcs", "None"), ("policy_at_S1", "Station 1"), ("policy_at_S2", "Station 2"),
         ("policy_at_S3", "Station 3"), ("policy_at_S4", "Station 4"), ("policy", "All four")]
 
 
 def load():
-    with open(E4, encoding="utf-8") as f:
-        e4 = json.load(f)
-    seeds = sorted(set(e4[POLICIES[0]]) & set(e4[POLICIES[1]]), key=int)
-    n_type = len(e4[POLICIES[0]][seeds[0]]["late_by_type"])
-    share = {p: np.column_stack([column(e4, p, seeds, lambda r, k=k: r["late_by_type"][k]) for k in range(n_type)]
-                                + [column(e4, p, seeds, lambda r: r["late_share"])]) * 100 for p in POLICIES}
-    types = [f"Type {k + 1}" for k in range(n_type)] + ["All"]
-    z = np.load(os.path.join(E6, "decisions.npz"))
+    with open(BEHAVIOUR, encoding="utf-8") as f:
+        behaviour = json.load(f)
+    seeds = sorted(set(behaviour[POLICIES[0]]) & set(behaviour[POLICIES[1]]), key=int)
+    types, share = late_share(behaviour, seeds)
+    z = np.load(os.path.join(GAIN, "decisions.npz"))
     cols = [str(c) for c in z["cols"]]
     d = {c: z["rows"][:, k] for k, c in enumerate(cols)}
     differ = d["same"] == 0
@@ -47,11 +48,7 @@ def load():
             if m.any():
                 step["r7"][i, st] = d["p_pt"][m].mean()
                 step["atcs_best"][i, st] = d["a_pt"][m].mean()
-    per = {}                                 # per_seed.json and the per_seed_<tag>.json of parallel runs
-    for fn in sorted(os.listdir(E6)):
-        if fn.startswith("per_seed") and fn.endswith(".json"):
-            with open(os.path.join(E6, fn), encoding="utf-8") as f:
-                per.update(json.load(f))
+    per = gain_over_atcs.load_per_seed(GAIN)
     swap = np.array([[per[key][s]["tardy"] for s in seeds] for key, _ in SWAP])   # (config, seed)
     return seeds, types, share, step, swap
 
@@ -104,29 +101,9 @@ def figure(out):
     return style.save(fig, out)
 
 
-def poster(w, h):
-    """Poster version (viz/poster.py, slide 11): the same three panels at w x h inches."""
-    plt = style.poster()
-    color = {"r7": style.DREAM, "atcs_best": style.REAL}
-    seeds, types, share, step, swap = load()
-    # inches: left margin for the row labels, gaps before (b)'s and (c)'s labels, legend and titles on top
-    left, gap_ab, gap_bc, right, top, bottom = 0.62, 0.86, 0.95, 0.12, 0.66, 0.52
-    span = w - left - gap_ab - gap_bc - right
-    wa, wb = span * 0.30, span * 0.36
-    wc = span - wa - wb
-    y0, ah = bottom / h, (h - top - bottom) / h
-    fig = plt.figure(figsize=(w, h))
-    a = fig.add_axes([left / w, y0, wa / w, ah])
-    b = fig.add_axes([(left + wa + gap_ab) / w, y0, wb / w, ah])
-    c = fig.add_axes([(left + wa + gap_ab + wb + gap_bc) / w, y0, wc / w, ah])
-    panels(a, b, c, types, share, step, swap, color)
-    legend(fig, plt, color, borderaxespad=0.1)
-    return fig
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--out", default=os.path.join(E6, "e6_why"))
+    ap.add_argument("--out", default=os.path.join(GAIN, "gain_over_atcs"))
     args = ap.parse_args()
     print("saved", *figure(args.out))
 

@@ -3,13 +3,13 @@ confidence intervals of the paired differences from the seed-to-seed variation.
 
 Run from the project root:
   python -m scripts.compare_policies                 (evaluate what is missing, then tables and figure)
-  python -m scripts.compare_policies --report-only   (tables and figure from results/e2/per_seed.json)
+  python -m scripts.compare_policies --report-only   (tables and figure from results/compare_policies/per_seed.json)
 
 Each seed is one HW2 run (101 days, first daily batch dropped), the same for every policy. The
 seeds are new: training used 1000 and up (r6/r7 stopped below 1520), validation 8001-8005 picked
 best.pt, and seed 42 is the final evaluation, where the ATCS parameters were also tuned (HW2).
 One run's HW2 SE treats its 100 daily batch means as independent; if they are correlated it is
-too small (project_plan.md 4.2). Here a policy's score on one seed is one sample, and the 95%
+too small. Here a policy's score on one seed is one sample, and the 95%
 intervals are t intervals over seeds of the paired per-seed differences.
 
 Rules run through the env in a pool of CPU processes (at most 8, below the 16-process limit).
@@ -26,7 +26,7 @@ import time
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "results", "e2")
+OUT = os.path.join(ROOT, "results", "compare_policies")
 SEEDS = list(range(9001, 9021))
 RULES = ["atcs_best", "atcs_default", "ws_best", "ws_default"]
 MODELS = {  # key: (logdir, checkpoint, sampled actions)
@@ -144,7 +144,7 @@ def report(data, seeds, out):
             v = column(data, k, m, seeds)
             row[m] = {"mean": float(v.mean()), "sd": float(v.std(ddof=1)), "min": float(v.min()),
                       "max": float(v.max())}
-        # project_plan.md 4.2: one run's SE (100 daily batch means taken as independent) against
+        # one run's SE (100 daily batch means taken as independent) against
         # the actual spread of a run's mean over seeds
         row["se_check"] = {"mean_within_run_se": row["se"]["mean"], "between_seed_sd": row["tardy"]["sd"],
                            "ratio": row["tardy"]["sd"] / row["se"]["mean"]}
@@ -195,13 +195,13 @@ def report(data, seeds, out):
 
 def validation_ws(data):
     """`data` with "ws_best" replaced by the weighted sum at its validation pick, the setting with the
-    lowest average tardiness on validation scenarios 8001-8005 (results/e7_baselines; the rule that
+    lowest average tardiness on validation scenarios 8001-8005 (results/rule_baselines; the rule that
     chose our checkpoint). ATCS's validation pick is its HW2 best, so only the weighted sum changes.
     The figures draw this; per_seed.json and the tables keep the HW2-best run."""
-    e7 = os.path.join(ROOT, "results", "e7_baselines")
-    with open(os.path.join(e7, "summary.json"), encoding="utf-8") as f:
+    from scripts.rule_baselines import OUT as baselines
+    with open(os.path.join(baselines, "summary.json"), encoding="utf-8") as f:
         ws = next(r for r in json.load(f)["rows"] if r["policy"] == "Weighted sum" and r["in_table"])
-    return {**data, "ws_best": _load(os.path.join(e7, "runs.json"))["ws:" + ws["parameters"]]}
+    return {**data, "ws_best": _load(os.path.join(baselines, "runs.json"))["ws:" + ws["parameters"]]}
 
 
 def figure(data, summary, seeds, out):
@@ -249,67 +249,7 @@ def figure(data, summary, seeds, out):
     handles, labels = bx.get_legend_handles_labels()
     bx.legend(handles[::-1], labels[::-1], loc="lower right", frameon=False)   # our method first
     fig.tight_layout()
-    return style.save(fig, os.path.join(out, "e2_multiseed"))
-
-
-def poster(w, h):
-    """Poster version of figure() (viz/poster.py, slide 10): the same two panels for the final
-    model (results/e2_extra/final, written by scripts/compare_checkpoints.py --final), drawn at w x h inches
-    with the poster's text sizes; the weighted sum at its validation pick (validation_ws)."""
-    import sys
-    sys.path.insert(0, ROOT)
-    from viz import style
-    plt = style.poster()
-    final = os.path.join(ROOT, "results", "e2_extra", "final")
-    data = _load(os.path.join(final, "per_seed.json"))
-    with open(os.path.join(final, "summary.json"), encoding="utf-8") as f:
-        summary = json.load(f)
-    data = validation_ws(data)
-    seeds = SEEDS
-    keys = [k for k in FIGURE if k in summary["policies"]]
-    color = {k: style.DREAM if k.startswith("r7") else style.REAL for k in keys}
-    left, right, gap, top, bottom = 1.6, 0.12, 0.62, 0.32, 0.52       # inches; left holds the two-line name
-    span = w - left - right - gap
-    wa, wb = span * 1.25 / 2.25, span / 2.25
-    fig = plt.figure(figsize=(w, h))
-    ax = fig.add_axes([left / w, bottom / h, wa / w, (h - top - bottom) / h])
-    bx = fig.add_axes([(left + wa + gap) / w, bottom / h, wb / w, (h - top - bottom) / h])
-
-    rng = np.random.default_rng(0)   # dot jitter only
-    for i, k in enumerate(keys):
-        y = len(keys) - 1 - i
-        v = column(data, k, "tardy", seeds)
-        ax.boxplot([v], positions=[y], orientation="horizontal", widths=0.55, showfliers=False, patch_artist=True,
-                   boxprops={"facecolor": "white", "edgecolor": color[k], "linewidth": 1.4},
-                   medianprops={"color": color[k], "linewidth": 2.0},
-                   whiskerprops={"color": color[k], "linewidth": 1.2}, capprops={"color": color[k], "linewidth": 1.2})
-        ax.scatter(v, y + rng.uniform(-0.18, 0.18, len(v)), s=12, color=color[k], alpha=0.55, linewidths=0, zorder=3)
-        ax.plot([v.mean()], [y], marker="D", ms=5.5, color=style.INK, mec="white", mew=0.8, zorder=4)
-    ax.set_yticks(range(len(keys)), [tick(k) for k in keys][::-1])
-    ax.tick_params(axis="y", length=0)
-    ax.set_xlim(left=0)
-    ax.set_xlabel("Average tardiness (min)")
-    ax.set_title("(a) Average tardiness")
-    ax.grid(axis="y", visible=False)
-
-    a, b = FIGURE_PAIR
-    va, vb = column(data, a, "tardy", seeds), column(data, b, "tardy", seeds)
-    order = np.argsort(vb)                   # the scenario where ATCS does best at the bottom
-    y = np.arange(len(seeds))
-    bx.hlines(y, va[order], vb[order], color=style.AXIS, linewidth=1.2, zorder=1)
-    bx.scatter(vb[order], y, s=24, color=color.get(b, style.REAL), zorder=3, label=LABEL[b])
-    bx.scatter(va[order], y, s=24, color=color.get(a, style.DREAM), zorder=4, label=LABEL[a])
-    bx.set_yticks([])
-    bx.set_ylim(-0.8, len(seeds) - 0.2)
-    bx.set_xlim(left=0)
-    bx.set_ylabel("Test scenario")
-    bx.set_xlabel("Average tardiness (min)")
-    bx.set_title("(b) Each test scenario")
-    bx.grid(axis="y", visible=False)
-    handles, labels = bx.get_legend_handles_labels()
-    bx.legend(handles[::-1], labels[::-1], loc="lower right", frameon=False, handletextpad=0.3,
-              borderaxespad=0.2)   # our method first
-    return fig
+    return style.save(fig, os.path.join(out, "tardiness_by_policy"))
 
 
 def main():

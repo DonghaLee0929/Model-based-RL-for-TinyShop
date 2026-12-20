@@ -35,8 +35,8 @@ policy's checkpoint was, and picked on the test scenarios themselves (hindsight)
 - World model, 15 decisions ahead: R² over the observation is 0.52, compared with −0.47 for predicting no change.
 - 1,024 imagined shops run in parallel on one RTX 4090. Training generated 6B imagined decisions from 13M real ones.
 
-Tables: [results/e7_baselines/kpi_table.md](results/e7_baselines/kpi_table.md) (more columns, EDD, FIFO and Random) and
-[results/e2_extra/final/summary.md](results/e2_extra/final/summary.md). Figures and the factory video:
+Tables: [results/rule_baselines/kpi_table.md](results/rule_baselines/kpi_table.md) (more columns, EDD, FIFO and Random) and
+[results/compare_checkpoints/final/summary.md](results/compare_checkpoints/final/summary.md). Figures and the factory video:
 [results/report/](results/report/).
 
 ## Installation
@@ -103,7 +103,7 @@ python -m scripts.rule_baselines --part rules --workers 8   # rule baselines on 
 python -m scripts.rule_baselines --part ours      # the learned policy with the same KPIs (GPU)
 python -m scripts.rule_baselines --report-only    # KPI table; checks rules.TUNED against the grid picks
 python -m scripts.gain_over_atcs --logdir results/r7_cont --ckpt best.pt   # where the gain over ATCS comes from (GPU)
-python -m viz.components --logdir results/r7_cont --replot     # world-model accuracy by prediction (F6)
+python -m viz.components --logdir results/r7_cont --replot     # world-model accuracy by prediction
 python -m viz.factory_movie --logdir results/r7_cont --ckpt best.pt --window-cache results/r7_cont/video/factory_window.pkl
 python -m scripts.collect_report                # copy the final figures and the factory video to results/report/
 ```

@@ -19,7 +19,7 @@ Added for r7 (2026-12-19; configs shop.events, shop.actor; r6_main is the pure D
                         real observations. The bits enter the RSSM next to the action; an event
                         head predicts them from the state and the action, and imagination samples
                         them from it before each step. The factorized prior alone never imagined
-                        a breakdown (direction_notes.md).
+                        a breakdown.
   * shared scorer     : the policy scores each dispatching action with one network shared by all
                         actions, from a summary of the latent state and that action's row of the
                         decoded state (its slot's queue, its machine). The never-allowed 17th

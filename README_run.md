@@ -156,7 +156,7 @@ kill $(cat results/r1_main/watchdog.pid) # 멈춤 (같은 명령으로 이어 �
 - 처음에는 보상·가치 머리의 출력이 0으로 초기화돼 있어 (DreamerV3) 이점이 0이고, 정책 기울기는 엔트로피 항뿐이다. 보상을 배우기 시작하면 정책 기울기가 생긴다.
 - 10,000회마다 검증 (검증 seed 5개 × 101일, 약 75초)과 `best.pt` 갱신, 5,000회마다 `latest.pt`. `metrics.jsonl`의 `"kind": "collect"` 줄에 공장-일당 지연 누적 시간, 실제 재생 비율 (`replay_ratio`), 학습자 대기 비율, 수집 속도와 쉬는 비율, 쓰인 새 구간 수가 남는다.
 - 학습 기록 보완 (2026-12-19, r7부터, 사용자 지시: 계획한 분석이 학습 로그로 안 되면 로그를 고친다):
-  - 검증 직후 저장 때 `snapshots/update_<갱신 수>.pt`도 쓴다 (`agent/runner.py` `save`). 가중치와 run state만 넣고 optimizer는 뺀다. r6 best.pt로 시험하니 182 MiB (`latest.pt` 520 MiB)라 25만 회 런 26개면 약 4.7 GB. 학습 과정을 다른 평가 방식으로 다시 재거나 (E3), 체크포인트 순위를 비교하는 데 (F6) 쓴다. `viz/checkpoint.load_agent`, `agent/evaluate.py --ckpt snapshots/update_0100000.pt`로 읽는다 (`restore`가 optimizer 없는 파일을 받는다). 재개는 여전히 `latest.pt`로 한다. r6_main까지는 `latest.pt`와 `best.pt`만 있다.
+  - 검증 직후 저장 때 `snapshots/update_<갱신 수>.pt`도 쓴다 (`agent/runner.py` `save`). 가중치와 run state만 넣고 optimizer는 뺀다. r6 best.pt로 시험하니 182 MiB (`latest.pt` 520 MiB)라 25만 회 런 26개면 약 4.7 GB. 학습 과정을 다른 평가 방식으로 다시 재거나 (학습 곡선), 체크포인트 순위를 비교하는 데 쓴다. `viz/checkpoint.load_agent`, `agent/evaluate.py --ckpt snapshots/update_0100000.pt`로 읽는다 (`restore`가 optimizer 없는 파일을 받는다). 재개는 여전히 `latest.pt`로 한다. r6_main까지는 `latest.pt`와 `best.pt`만 있다.
   - collect 줄에 `factory_days`가 새로 들어간다: 그 구간 결정들의 모의 시간 (분 / 1440). 줄마다 더하면 실제 경험의 공장-일이다. 전에는 `data/`의 에피소드에서 다시 계산했다 (`viz/experience.py`는 두 방식 모두 읽는다).
   - validation 줄의 `actions` (06:44부터)로 검증 방식을 구분한다. 이 키가 없는 줄은 표본 행동이다.
 
@@ -254,7 +254,7 @@ WSL에서 best 모델: `./scripts/run_eval.sh results/r1_main --ckpt best.pt --r
 - `world_model_accuracy`: PyDES 궤적 대비 1·5·15 결정 앞 예측 오차 (경과 시간, 보상, 관측, 가림 벡터)와 15 결정 합계 비교
 - `speed`: PyDES 1코어와 월드 모델의 초당 결정 수
 
-### 여러 seed 평가 (E2)와 행동 분석 (E4)
+### 여러 seed 평가와 행동 분석
 
 seed 42 한 run의 SE는 하루 배치 평균끼리의 상관 때문에 실제 변동보다 2.8~3.7배 작다. 그래서 정책 비교는 새 seed 여러 개로 한다. 비교 대상은 r7·r6 `best.pt`와 규칙 4종이다.
 
@@ -263,21 +263,21 @@ seed 42 한 run의 SE는 하루 배치 평균끼리의 상관 때문에 실제 �
 
 ```bash
 .venv/bin/python -m scripts.compare_policies      # 규칙 80 run (CPU 8개, 30초) + 모델 4번 (GPU, 20 seed 한 배치, 2~3분씩)
-.venv/bin/python -m scripts.behaviour_vs_atcs      # E2 다음: r7 대 ATCS 최적의 행동 (같은 seed, r7 run은 E2와 같음)
+.venv/bin/python -m scripts.behaviour_vs_atcs      # compare_policies 다음: r7 대 ATCS 최적의 행동 (같은 seed, 같은 r7 run)
 # --report-only: 저장된 결과로 표와 그림만 다시 만든다
-.venv/bin/python -m viz.late_jobs_figure             # E4 그림 (e4_per_seed.json만 읽음, CPU 몇 초)
+.venv/bin/python -m viz.late_jobs_figure             # 늦은 작업 그림 (behaviour_per_seed.json만 읽음, CPU 몇 초)
 ```
 
-결과는 `results/e2/`에 저장된다.
+결과는 `results/compare_policies/`에 저장된다.
 
 | 파일 | 내용 |
 |---|---|
 | `per_seed.json`, `per_seed.csv` | 정책 × seed마다 `agent.evaluate._summary`의 지표 전부 |
 | `summary.md`, `summary.json` | 정책별 seed 평균·SD, 한 run SE와 seed 간 SD의 비율, 짝지은 차이의 95% 구간 |
-| `e2_multiseed.pdf`, `e2_multiseed.png` | 상자 그림 + 짝지은 차이 구간 |
-| `e4_per_seed.json` | r7·ATCS의 행동 지표 (seed별) |
-| `e4_summary.md`, `e4_summary.json` | ATCS와 같은 선택 비율, 스테이션별 셋업·대기열·기계 상태 시간, 작업 종류별 늦은 작업, 짝지은 차이 |
-| `e4_behaviour.pdf`, `e4_behaviour.png` | 포스터 15번 그림 (`viz/late_jobs_figure.py`): (a) 작업 종류별·전체 늦은 작업 비율, (b) 늦은 작업 하나의 평균 지연, (c) seed별 늦은 작업 지연의 중앙값·90%·99%·최댓값. 점은 seed, ◆는 평균. 값은 `e4_summary.md` 표에 있다 |
+| `tardiness_by_policy.pdf`, `tardiness_by_policy.png` | 상자 그림 + 짝지은 차이 구간 |
+| `behaviour_per_seed.json` | r7·ATCS의 행동 지표 (seed별) |
+| `behaviour_summary.md`, `behaviour_summary.json` | ATCS와 같은 선택 비율, 스테이션별 셋업·대기열·기계 상태 시간, 작업 종류별 늦은 작업, 짝지은 차이 |
+| `late_jobs.pdf`, `late_jobs.png` | 늦은 작업 그림 (`viz/late_jobs_figure.py`): (a) 작업 종류별·전체 늦은 작업 비율, (b) 늦은 작업 하나의 평균 지연, (c) seed별 늦은 작업 지연의 중앙값·90%·99%·최댓값. 점은 seed, ◆는 평균. 값은 `behaviour_summary.md` 표에 있다 |
 
 결과 (2026-12-19, 20 seed 평균 HW2 지연, 분/작업):
 
@@ -288,24 +288,24 @@ seed 42 한 run의 SE는 하루 배치 평균끼리의 상관 때문에 실제 �
 | r6 `best.pt` (최댓값 행동) | 50.36 | 34.3% | 2.30시간 |
 
 - 짝지은 차이: r7 − ATCS 최적 −13.85 [−18.82, −8.89], 19/20 seed에서 r7이 낮다. r7 − r6 −25.09 [−31.99, −18.19].
-- 자세한 표: `results/e2/summary.md`, `results/e2/e4_summary.md`.
+- 자세한 표: `results/compare_policies/summary.md`, `results/compare_policies/behaviour_summary.md`.
 
-다른 체크포인트를 같은 E2 조건으로 평가하고 위 정책들과 짝지어 비교할 때 (`results/e2/`는 읽기만 하고, 결과는 `results/e2_extra/`의 `per_seed.json`, `summary.md`, `summary.json`):
+다른 체크포인트를 같은 시험 조건으로 평가하고 위 정책들과 짝지어 비교할 때 (`results/compare_policies/`는 읽기만 하고, 결과는 `results/compare_checkpoints/`의 `per_seed.json`, `summary.md`, `summary.json`):
 
 ```bash
 .venv/bin/python -m scripts.compare_checkpoints --model r7_cont=results/r7_cont:best.pt   # GPU, 20 seed 한 배치 약 3분
 # --model은 여러 번 줄 수 있다. --against로 비교 대상 (기본 r7 atcs_best r6), --sampled로 표본 행동
 ```
 
-최종 모델 (2026-12-20): r7을 25만 회에서 42만 회까지 이어 학습한 `results/r7_cont`의 `best.pt` (37만 회)다. 검증 seed (8001~8005) 기준으로 골랐다 (21.96, 24만 회는 29.87). E2 seed는 모델을 고르는 데 쓰지 않고 보고에만 쓴다.
+최종 모델 (2026-12-20): r7을 25만 회에서 42만 회까지 이어 학습한 `results/r7_cont`의 `best.pt` (37만 회)다. 검증 seed (8001~8005) 기준으로 골랐다 (21.96, 24만 회는 29.87). 시험 seed (9001~9020)는 모델을 고르는 데 쓰지 않고 보고에만 쓴다.
 
-| 정책 | E2 HW2 지연 (20 seed) | 늦은 작업 비율 | 늦은 작업 평균 지연 | seed 42 HW2 지연 (SE) |
+| 정책 | 시험 HW2 지연 (20 seed) | 늦은 작업 비율 | 늦은 작업 평균 지연 | seed 42 HW2 지연 (SE) |
 |---|---|---|---|---|
 | r7_cont `best.pt` (37만 회) | 20.17 | 18.8% | 1.62시간 | 34.13 (4.93) |
 | r7 `best.pt` (24만 회) | 25.27 | 21.4% | 1.78시간 | 38.16 (5.40) |
 | ATCS 최적 | 39.12 | 17.2% | 3.63시간 | 44.13 (5.11) |
 
-- 짝지은 차이 (E2): 37만 회 − ATCS 최적 −18.95 [−24.53, −13.38], 20/20 seed에서 낮다. 37만 회 − 24만 회 −5.10 [−8.23, −1.97], 14/20. 늦은 작업 비율은 37만 회 − ATCS +1.62 %p [−0.59, +3.83]로 차이가 구간 안에 0을 포함한다.
+- 짝지은 차이 (시험 seed): 37만 회 − ATCS 최적 −18.95 [−24.53, −13.38], 20/20 seed에서 낮다. 37만 회 − 24만 회 −5.10 [−8.23, −1.97], 14/20. 늦은 작업 비율은 37만 회 − ATCS +1.62 %p [−0.59, +3.83]로 차이가 구간 안에 0을 포함한다.
 - seed 42 최종 평가: `./scripts/run_eval.sh results/r7_cont --ckpt best.pt --rules` → `results/r7_cont/eval_101d_best.json`.
 
 ### 실제 대 상상 간트 차트
@@ -332,7 +332,7 @@ seed 42 한 run의 SE는 하루 배치 평균끼리의 상관 때문에 실제 �
 
 - `--window predicted` (기본): 예측 부분에서 고장이 시작되는 구간. `--window observed`: 관찰 부분에서 고장이 시작돼 수리가 예측 부분까지 이어지는 구간. `--start`를 주면 그 결정부터 그린다.
 - `Logdir/figs/gantt_<window>.{pdf,png,npz,json}`에 저장한다. npz에는 구간의 실제·상상 상태와 시계가 들어 있어 다시 그리거나 영상에 쓸 수 있다. json에는 수치가 들어 있다: 예측 부분 상태 일치율 (`state_match`), "아무것도 안 바뀐다" 기준선, 실제·상상 구간 길이, 규칙 위반 수 (`infeasible_dream`, `infeasible_real`).
-- 위 패널은 실제 (PyDES), 아래 패널은 상상. 같은 시간 축을 쓰고 점선이 관찰과 예측의 경계다. 그림에는 글자를 거의 넣지 않는다 (범례, Real/Dream, 기계·스테이션 이름, observed/predicted, 시간 축). 수치는 json이나 화면 출력에서 가져다 슬라이드 본문에 쓴다. 작은 표시가 필요하면 `--note "..."`.
+- 위 패널은 실제 (PyDES), 아래 패널은 상상. 같은 시간 축을 쓰고 점선이 관찰과 예측의 경계다. 그림에는 글자를 거의 넣지 않는다 (범례, Real/Dream, 기계·스테이션 이름, observed/predicted, 시간 축). 수치는 json이나 화면 출력에서 가져다 본문에 쓴다. 작은 표시가 필요하면 `--note "..."`.
 - 상상 패널은 `viz/feasibility.py`로 공장 제약을 검사한다. 제약 범주 4개 (교수님 논문의 용어): Dispatching (`////`, 불가능한 dispatch event는 ×: 바쁜 기계나 빈 waiting queue, dispatch 없는 셋업·가공), Processing time (`\\\\`: operation이 PT보다 짧거나 김), Setup (점: S1·S3 셋업, operation 중간 셋업, sequence-dependent setup time과 다른 셋업), Breakdown (`++++`: S2·S4 고장, 가공 중이 아닌 기계 고장, Uptime 범위 밖 (age + 현재 operation이 하한 전에 고장, 210 h까지 고장 없음), repair time 범위 밖). 유형은 8개 (`feasibility.TYPES`). 빗금 아래 막대 색이 어느 상태인지 알려 준다. 범주·유형별 개수는 json의 `infeasible_dream`, `infeasible_dream_types`. 실제 패널은 위반이 0이어야 하며, 0이 아니면 시간표 재구성이나 검사기가 틀린 것이다.
 - 허용 오차 (2026-12-19 변경, `TOL` = 1분): 모든 시간 검사에서 1분 미만 차이는 위반이 아니다. 정답 PT는 분 단위 정수이고 (대기 job PT의 99.8%, 나머지는 고장 뒤 남은 PT), 기계 age도 79%가 분 단위 정수인데, 모델은 실수 분을 예측한다 (0.05분 안으로 정수에 가까운 비율 11%·8%, r6_main open loop 400구간). 그래서 정수 분은 상상한 길이를 내림과 올림 둘 다 해 보고 더 관대한 쪽으로 판정한다 (PT 50분은 49분 초과 51분 미만이면 가능). 정수가 아닌 값 (셋업 10.02·40.02분, repair·Uptime 한계, 고장 뒤 남은 PT)도 같은 1분이다: repair와 Uptime의 실제 길이는 연속 범위에서 뽑혀 어떤 단위로도 정수가 아니므로 시간 단위 허용 (±1 h)은 근거가 없다. 대기열 칸의 PT는 내림이나 올림이 Table 1 값이면 그 값으로 본다 (closed loop의 상상 job 데이터도 실수다). 실제 배정 6,781건 (ATCS seed 42, 30일) 중 6,765건이 표의 PT, 16건이 남은 PT. 전에는 모든 검사가 0.5분이었다.
 - `--traj model`(기본)은 학습한 정책의 궤적, 규칙 이름을 주면 그 규칙의 궤적.
@@ -347,47 +347,46 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python scripts/check_gantt.py results/check_
 
 - `check_feasibility.py`: 실제 PyDES 4개 실행에서 규칙 위반이 0인지, 8유형을 깨는 17가지 경우를 일부러 넣었을 때 그 유형 이름으로 잡는지 본다. 2026-12-17: 결정 16,505개에서 위반 0, 17/17 검출. 2026-12-19 허용 오차 1분으로 바꾼 뒤: 허용 오차 확인 (`check_tolerance`), 위반 0, 넣은 경우 16개 모두 검출 (지금 스크립트의 경우는 16개다).
 - 제약별 위반율 (체크포인트마다): `python -m viz.violation_rates --logdir results/<run>` → `figs/violation_rates.json`. 학습에 안 쓴 궤적 4개 (ATCS seed 42·7, WS 123, random 5, 각 10일)에서 구간 100개씩, 궤적 첫 결정부터 자르는 지점까지 관찰한 뒤 상상 학습 지평만큼 (15결정) 예측 (구간에서 자르는 지점 앞 16결정이 실제 부분). open = 실제 행동을 넣음 (간트 차트와 같음), closed = 학습 때 상상처럼 actor와 예측 가림 벡터로 스스로 고름. 제약마다 분모가 다르다: Dispatching은 dispatch event, Processing time·Setup은 operation, Breakdown은 고장 (예측 구간 시작 때 수리 중이던 것 포함). `--horizon`을 15보다 길게 주면 h1–15와 그 뒤로도 나눈다. 2026-12-18 전의 48결정 결과는 `figs/*_h48.*`로 남겨 두었다.
-- `check_gantt.py`: 10일 PyDES 실행에서 시간표 재구성을 PyDES가 실제로 바꾼 기계 상태와 분 단위로 비교한다. 2026-12-17: seed 42 / 7 / 123, 30일 모두 99.4~99.5% 일치 (구간 끝 상태로 칠하는 단순 방식은 83~84%). 그 뒤 작은 모델 (약 200만 파라미터)을 규칙 자료로 갱신 (CPU 갱신 1회 약 0.11초)하고 두 창의 그림 `gantt_check_{observed,predicted}.*`을 그린다. 그림에는 표시가 없지만 결과가 아니니 포스터에 쓰지 않는다.
+- `check_gantt.py`: 10일 PyDES 실행에서 시간표 재구성을 PyDES가 실제로 바꾼 기계 상태와 분 단위로 비교한다. 2026-12-17: seed 42 / 7 / 123, 30일 모두 99.4~99.5% 일치 (구간 끝 상태로 칠하는 단순 방식은 83~84%). 그 뒤 작은 모델 (약 200만 파라미터)을 규칙 자료로 갱신 (CPU 갱신 1회 약 0.11초)하고 두 창의 그림 `gantt_check_{observed,predicted}.*`을 그린다. 그림에는 표시가 없지만 결과가 아니니 보고서에 쓰지 않는다.
 
-### 정확도·속도 그림 (F0~F9, E2~E4; 최종본은 `results/report/`)
+### 정확도·속도 그림 (최종본은 `results/report/`)
 
-학습이 끝난 뒤 GPU로 그린다. 다른 세션의 학습·측정이 돌고 있으면 기다린다 (F7은 속도를 재므로 특히). 모두 `<logdir>/figs/`에 pdf·png와 수치 json을 쓴다. 색과 글꼴은 `viz/style.py` (실제 진한 회색, 상상 보라, 두 번째 궤적 청록).
+학습이 끝난 뒤 GPU로 그린다. 다른 세션의 학습·측정이 돌고 있으면 기다린다 (speed는 속도를 재므로 특히). 모두 `<logdir>/figs/`에 pdf·png와 수치 json을 쓴다. 색과 글꼴은 `viz/style.py` (실제 진한 회색, 상상 보라, 두 번째 궤적 청록).
 
 ```bash
-.venv/bin/python -m viz.accuracy --logdir results/r6_main --ckpt best.pt     # F2·F3, 약 2분
-.venv/bin/python -m viz.dream_band --logdir results/r6_main --ckpt best.pt   # F4, 약 2분
-.venv/bin/python -m viz.speed --logdir results/r6_main --ckpt best.pt        # F7, 약 1분, 빈 PC에서만
-.venv/bin/python -m viz.learning_curve --logdir results/r6_main --ckpts best.pt latest.pt   # E3, 체크포인트마다 약 75초
-.venv/bin/python -m viz.experience --logdir results/r6_main                  # F8, CPU 몇 초
+.venv/bin/python -m viz.accuracy --logdir results/r6_main --ckpt best.pt     # cumulative, 약 2분
+.venv/bin/python -m viz.dream_band --logdir results/r6_main --ckpt best.pt   # dream_band, 약 2분
+.venv/bin/python -m viz.speed --logdir results/r6_main --ckpt best.pt        # speed, 약 1분, 빈 PC에서만
+.venv/bin/python -m viz.learning_curve --logdir results/r6_main --ckpts best.pt latest.pt   # learning_curve, 체크포인트마다 약 75초
+.venv/bin/python -m viz.experience --logdir results/r6_main                  # experience, CPU 몇 초
 .venv/bin/python -m viz.speed --logdir results/r7_main --policy-cpu          # PyDES + CPU 정책 추론 속도 (빈 PC, 약 14분); 신경망이 같아 r7_cont는 이 speed.json을 복사해 쓴다
-.venv/bin/python -m viz.train_time --logdir results/r7_cont                  # 학습 시간 분해 (빈 GPU, 약 10분) → train_time.json, F8 (b)(c)
-.venv/bin/python -m viz.hazard --logdir results/r7_cont --ckpt best.pt        # F5 배운 고장·수리 확률과 ROC (GPU, seed 20개 × 101일; --replot)
-.venv/bin/python -m viz.gantt --logdir results/r7_cont --ckpt best.pt --window breakdown --out results/r7_cont/figs/gantt_breakdown.pdf   # F1, 고장을 맞힌 창
-.venv/bin/python -m viz.factory_movie --logdir results/r7_cont --ckpt best.pt --window-cache results/r7_cont/video/factory_window.pkl   # 공장 영상 (F1 창, 말풍선; 맥락은 마지막 5결정만 보여 25:75)
-.venv/bin/python -m viz.gantt --logdir results/r7_cont --window breakdown --replot   # F1 다시 그리기 (모델 없이, 시간축 맥락 25% : 예측 75%)
-.venv/bin/python -m viz.components --logdir results/r7_cont --ckpt best.pt    # F6 예측 항목별 정확도 (accuracy.py와 같은 궤적 2개 × 지점 512개, 예전 F2 포함; --replot)
-.venv/bin/python -m viz.method_diagram --logdir results/r7_cont [--parts]   # F0 학습 과정 그림 (DreamerV3 Fig. 3 형식; --parts는 공장 장면·복원 이미지를 GPU로 다시 만듦)
-.venv/bin/python -m viz.breakdown_response --out results/breakdown         # F9 고장 전후 지연 (최종 모델·DreamerV3·Tuned ATCS, E2 seed 20개; --replot)
-.venv/bin/python -m viz.accuracy --logdir results/r7_cont --ckpt best.pt      # 최종 모델 (r7_cont best.pt, 37만 회)의 F3과 accuracy.json·npz (F6이 같은 지점을 확인)
-.venv/bin/python -m viz.dream_band --logdir results/r7_cont --ckpt best.pt    # F4 (F1 창)
-.venv/bin/python -m viz.learning_curve --logdir results/r7_cont               # E3: 이어 학습은 원래 런 (r7_main)의 스냅샷 측정 캐시도 쓴다
-.venv/bin/python -m viz.experience --logdir results/r7_cont                   # F8: 학습 시간은 train.log의 프로세스별 구간 합 (멈춘 시간 제외)
-.venv/bin/python -m scripts.compare_checkpoints --model r7_cont=results/r7_cont:best.pt --report-only --final r7_cont   # 최종 모델로 E2 표·그림 → results/e2_extra/final/
-.venv/bin/python -m scripts.behaviour_vs_atcs --logdir results/r7_cont --out results/e2_extra/final   # 최종 모델로 E4 (ATCS 줄은 results/e2/e4_per_seed.json에서 복사)
-.venv/bin/python -m viz.late_jobs_figure --data results/e2_extra/final/e4_per_seed.json --out results/e2_extra/final/e4_behaviour
-.venv/bin/python -m viz.speed --logdir results/r7_cont --replot              # F7 (r7_main에서 복사한 speed.json)
+.venv/bin/python -m viz.train_time --logdir results/r7_cont                  # 학습 시간 분해 (빈 GPU, 약 10분) → train_time.json, experience (b)(c)
+.venv/bin/python -m viz.hazard --logdir results/r7_cont --ckpt best.pt        # hazard: 배운 고장·수리 확률과 ROC (GPU, seed 20개 × 101일; --replot)
+.venv/bin/python -m viz.gantt --logdir results/r7_cont --ckpt best.pt --window breakdown --out results/r7_cont/figs/gantt_breakdown.pdf   # 간트, 고장을 맞힌 창
+.venv/bin/python -m viz.factory_movie --logdir results/r7_cont --ckpt best.pt --window-cache results/r7_cont/video/factory_window.pkl   # 공장 영상 (간트와 같은 창, 말풍선; 맥락은 마지막 5결정만 보여 25:75)
+.venv/bin/python -m viz.gantt --logdir results/r7_cont --window breakdown --replot   # 간트 다시 그리기 (모델 없이, 시간축 맥락 25% : 예측 75%)
+.venv/bin/python -m viz.components --logdir results/r7_cont --ckpt best.pt    # components: 예측 항목별 정확도 (accuracy.py와 같은 궤적 × 지점 512개; --replot)
+.venv/bin/python -m viz.method_diagram --logdir results/r7_cont [--parts]   # 학습 과정 그림 (DreamerV3 Fig. 3 형식; --parts는 공장 장면·복원 이미지를 GPU로 다시 만듦)
+.venv/bin/python -m viz.breakdown_response --out results/breakdown         # breakdown_response: 고장 전후 지연 (최종 모델·DreamerV3·Tuned ATCS, 시험 seed 20개; --replot)
+.venv/bin/python -m viz.accuracy --logdir results/r7_cont --ckpt best.pt      # 최종 모델 (r7_cont best.pt, 37만 회)의 cumulative와 accuracy.json·npz (components가 같은 지점을 확인)
+.venv/bin/python -m viz.dream_band --logdir results/r7_cont --ckpt best.pt    # dream_band (간트와 같은 창)
+.venv/bin/python -m viz.learning_curve --logdir results/r7_cont               # learning_curve: 이어 학습은 원래 런 (r7_main)의 스냅샷 측정 캐시도 쓴다
+.venv/bin/python -m viz.experience --logdir results/r7_cont                   # experience: 학습 시간은 train.log의 프로세스별 구간 합 (멈춘 시간 제외)
+.venv/bin/python -m scripts.compare_checkpoints --model r7_cont=results/r7_cont:best.pt --report-only --final r7_cont   # 최종 모델로 정책 비교 표·그림 → results/compare_checkpoints/final/
+.venv/bin/python -m scripts.behaviour_vs_atcs --logdir results/r7_cont --out results/compare_checkpoints/final   # 최종 모델로 행동 분석 (ATCS 줄은 results/compare_policies/behaviour_per_seed.json에서 복사)
+.venv/bin/python -m viz.late_jobs_figure --data results/compare_checkpoints/final/behaviour_per_seed.json --out results/compare_checkpoints/final/late_jobs
+.venv/bin/python -m viz.speed --logdir results/r7_cont --replot              # speed (r7_main에서 복사한 speed.json)
 .venv/bin/python -m scripts.collect_report                                   # 최종 그림·영상을 results/report/에 모으고 README (원본, 명령) 작성. 그림을 다시 그린 뒤 매번
 ```
 
-- `viz.accuracy` (F3 `f3_cumulative`, `accuracy.json`·`.npz`; 예전 F2 곡선은 `viz.components`의 F6이 그린다): 궤적 2개 (학습한 정책, 학습에 안 쓴 노이즈 ATCS `atcs_noisy`; HW2 조건 `eval.days` = 101일, `eval.seed` = 42)에서 무작위 자르는 지점 512개씩, 첫 결정부터 걸러 낸 사후 잠재 상태에서 실제 행동만 넣고 15결정 예측 (open loop). F2는 1~15결정 앞마다 경과 시간 MAE (분), 누적 지연 (보상) MAE (시간), 기계 상태 일치율, 가림 벡터 전체 일치율, 각각 단순 기준선 (궤적 평균 / "아무것도 안 바뀐다"). F3은 구간마다 15결정 합계 (경과 시간, 쌓인 지연) 실제 대 상상.
-- `viz.dream_band` (F4 `f4_dream_band`, `dream_band.json`·`.npz`): 같은 사후 잠재 상태에서 같은 행동으로 20번 상상 (사전 분포에서 매 걸음 확률적으로 뽑힘). 그림 창은 간트 F1의 predicted 창 (같은 시작 잠재 상태). WIP와 수리 중 기계 수의 띠 (범위와 중앙값), 실제 경로, 관찰 부분에서 모델이 읽은 값 (사후 잠재 상태를 디코더로 되돌린 값, 점선). 오른쪽은 F2와 같은 궤적·지점에서 실제 WIP가 20개 상상의 범위 안에 든 비율, 기준 19/21 = 90.5% (실제가 같은 분포의 한 표본이면 N개 범위 밖에 나올 확률 2/(N+1)).
-- `viz.speed` (F7 `f7_speed`, `speed.json`): 월드 모델 `imagination_speed` (정책이 모델 안에서 행동, 기울기 없음, eager) 공장 1~16,384개 동시, 크기마다 학습 갱신 한 번 분량 (1,024 × 16걸음)을 잰다. PyDES는 ATCS로 101일, 1프로세스와 16프로세스 (`collect.processes`). 공장-일 환산은 PyDES 실행의 하루 결정 수 (229.9). 학습 중 수집 속도와 학습 안 상상 속도 (`metrics.jsonl` 중앙값)를 참고로 함께 그린다. `--replot`은 측정 없이 json에서 다시 그린다.
-- `viz.learning_curve` (E3 `e3_learning_curve`, `learning_curve.json`): `metrics.jsonl`만으로 그린다. 네 패널은 다음과 같다. (1) 검증 `tardy_all_hw2` (seed 5개 평균과 범위, `best.pt` 표시). (2) 검증의 늦은 작업 비율 (`late_share`, seed 범위). 검증 줄에 있으면 그 값을, 없으면 (r7까지) 다시 잰 체크포인트 값을 쓴다. (3) 학습 시뮬레이터의 공장-일당 지연 시간 (collect 줄)과 WIP 한도로 끝난 에피소드 위치. (4) `expert_agree`. 같은 절차로 돈 ATCS (k1=30, k2=1.5) 검증 seed 값을 기준선으로 그린다. 검증 방식은 줄의 `actions`를 따르고, 없으면 표본 행동이다. `--ckpts`는 체크포인트를 지금 방식 (가장 확률 높은 행동)으로 검증 seed에서 다시 재서 ◇로 표시한다. 기본값은 `snapshots/update_*.pt` 전부다. ATCS와 체크포인트 결과는 `learning_curve_evals.json`에 파일·수정 시각·방식별로 저장해 다시 그릴 때는 재지 않는다. 단, `late_share`가 생기기 전에 저장된 항목은 다시 잰다. 검증 줄과 같은 방식으로 다시 잰 체크포인트는 (1)에 ◇를 다시 찍지 않고, 두 값을 `learning_curve.json`의 `checkpoint_vs_logged`에 남긴다.
-- `viz.learning_compare` (E3 비교 `e3_compare`, `e3_compare.json`): 여러 런의 검증 곡선을 같은 절차끼리만 겹친다. r6까지는 표본 행동으로, r7부터는 가장 확률 높은 행동으로 검증했다. 그래서 로그 곡선을 그대로 겹치면 절차가 어긋난다. 세 패널: (1) 표본 행동의 `tardy_all_hw2`, (2) 가장 확률 높은 행동의 `tardy_all_hw2`, (3) 가장 확률 높은 행동의 늦은 작업 비율. 두 `tardy` 패널은 y축 범위가 같다. 런마다, 절차마다 그 절차의 로그 줄이 없는 (현재 절차는 `late_share`도 없는) 갱신의 체크포인트를 `agent.evaluate.evaluate_policies(..., sample=True/False)`로 다시 잰다. 스냅샷이 있으면 스냅샷을, 없으면 `best.pt`·`latest.pt`를 쓴다. 결과는 각 런의 `learning_curve_evals.json`을 `viz.learning_curve`와 함께 쓴다. r6+r7이면 r7 스냅샷 × 2절차 + r6 두 개, 약 54개 × 75초 ≈ 70분 (GPU). `sample=True`는 2026-12-19 이전 검증과 같은 절차다 (같은 시드 고정 `manual_seed(seeds[0])`, `agent.act(eval=False)`).
+- `viz.accuracy` (`cumulative`, `accuracy.json`·`.npz`; 1~15결정 앞 곡선은 `viz.components`가 그린다): 학습한 정책의 궤적 하나 (HW2 조건 `eval.days` = 101일, `eval.seed` = 42)에서 무작위 자르는 지점 512개, 첫 결정부터 걸러 낸 사후 잠재 상태에서 실제 행동만 넣고 15결정 예측 (open loop). `viz.components`는 1~15결정 앞마다 경과 시간 MAE (분), 누적 지연 (보상) MAE (시간), 기계 상태 일치율, 가림 벡터 전체 일치율, 각각 단순 기준선 (궤적 평균 / "아무것도 안 바뀐다"). `cumulative`는 구간마다 15결정 합계 (경과 시간, 쌓인 지연) 실제 대 상상.
+- `viz.dream_band` (`dream_band`, `dream_band.json`·`.npz`): 같은 사후 잠재 상태에서 같은 행동으로 20번 상상 (사전 분포에서 매 걸음 확률적으로 뽑힘). 그림 창은 간트의 predicted 창 (같은 시작 잠재 상태). WIP와 수리 중 기계 수의 띠 (범위와 중앙값), 실제 경로, 관찰 부분에서 모델이 읽은 값 (사후 잠재 상태를 디코더로 되돌린 값, 점선). 오른쪽은 `viz.accuracy`와 같은 궤적·지점에서 실제 WIP가 20개 상상의 범위 안에 든 비율, 기준 19/21 = 90.5% (실제가 같은 분포의 한 표본이면 N개 범위 밖에 나올 확률 2/(N+1)).
+- `viz.speed` (`speed`, `speed.json`): 월드 모델 `imagination_speed` (정책이 모델 안에서 행동, 기울기 없음, eager) 공장 1~16,384개 동시, 크기마다 학습 갱신 한 번 분량 (1,024 × 16걸음)을 잰다. PyDES는 ATCS로 101일, 1프로세스와 16프로세스 (`collect.processes`). 공장-일 환산은 PyDES 실행의 하루 결정 수 (229.9). 학습 중 수집 속도와 학습 안 상상 속도 (`metrics.jsonl` 중앙값)를 참고로 함께 그린다. `--replot`은 측정 없이 json에서 다시 그린다.
+- `viz.learning_curve` (`learning_curve`, `learning_curve.json`): `metrics.jsonl`만으로 그린다. 네 패널은 다음과 같다. (1) 검증 `tardy_all_hw2` (seed 5개 평균과 범위, `best.pt` 표시). (2) 검증의 늦은 작업 비율 (`late_share`, seed 범위). 검증 줄에 있으면 그 값을, 없으면 (r7까지) 다시 잰 체크포인트 값을 쓴다. (3) 학습 시뮬레이터의 공장-일당 지연 시간 (collect 줄)과 WIP 한도로 끝난 에피소드 위치. (4) `expert_agree`. 같은 절차로 돈 ATCS (k1=30, k2=1.5) 검증 seed 값을 기준선으로 그린다. 검증 방식은 줄의 `actions`를 따르고, 없으면 표본 행동이다. `--ckpts`는 체크포인트를 지금 방식 (가장 확률 높은 행동)으로 검증 seed에서 다시 재서 ◇로 표시한다. 기본값은 `snapshots/update_*.pt` 전부다. ATCS와 체크포인트 결과는 `learning_curve_evals.json`에 파일·수정 시각·방식별로 저장해 다시 그릴 때는 재지 않는다. 단, `late_share`가 생기기 전에 저장된 항목은 다시 잰다. 검증 줄과 같은 방식으로 다시 잰 체크포인트는 (1)에 ◇를 다시 찍지 않고, 두 값을 `learning_curve.json`의 `checkpoint_vs_logged`에 남긴다.
+- `viz.learning_compare` (`learning_compare`, `learning_compare.json`): 여러 런의 검증 곡선을 같은 절차끼리만 겹친다. r6까지는 표본 행동으로, r7부터는 가장 확률 높은 행동으로 검증했다. 그래서 로그 곡선을 그대로 겹치면 절차가 어긋난다. 세 패널: (1) 표본 행동의 `tardy_all_hw2`, (2) 가장 확률 높은 행동의 `tardy_all_hw2`, (3) 가장 확률 높은 행동의 늦은 작업 비율. 두 `tardy` 패널은 y축 범위가 같다. 런마다, 절차마다 그 절차의 로그 줄이 없는 (현재 절차는 `late_share`도 없는) 갱신의 체크포인트를 `agent.evaluate.evaluate_policies(..., sample=True/False)`로 다시 잰다. 스냅샷이 있으면 스냅샷을, 없으면 `best.pt`·`latest.pt`를 쓴다. 결과는 각 런의 `learning_curve_evals.json`을 `viz.learning_curve`와 함께 쓴다. r6+r7이면 r7 스냅샷 × 2절차 + r6 두 개, 약 54개 × 75초 ≈ 70분 (GPU). `sample=True`는 2026-12-19 이전 검증과 같은 절차다 (같은 시드 고정 `manual_seed(seeds[0])`, `agent.act(eval=False)`).
 - r7부터 (`shop.events`): 상상 (`viz/rollout.open_loop_from`, violation_rates의 closed loop)은 학습의 상상처럼 `agent.imag_step`으로 기계 사건을 사건 head에서 뽑는다. 실제 사건은 넣지 않는다. 넣으면 고장 시점을 알려 주는 셈이라 "행동만 넣은 예측"이 아니게 된다. 관찰 부분 (`history_posterior`)은 행위자처럼 실제 관측에서 읽은 사건을 넣는다. r6 이전 런은 전과 비트 단위로 같다 (best.pt로 확인, 2026-12-19).
-- `viz.factory_movie` (영상 `video/factory_<window>.mp4`, 첫 상상 결정의 정지 화면 `.png`, `.json`): 실제 공장 (PyDES)과 상상 공장 (월드 모델)을 같은 대표 배치로 나란히 그린다 (1920×1080, 30 fps, 결정당 1.2초, 약 43초). 창은 간트 F1과 같다. 앞 16결정은 Context (모델이 관찰), 뒤 15결정은 Open-loop prediction (같은 행동만 넣은 상상)이고, 아래 결정 막대에 이 두 이름만 적는다 (DreamerV3 Fig. 3 방식). 스테이션은 고리형 컨베이어 위에 S1→S2→S4→S3가 시계 방향이 되게 놓았다. 대기열은 열이 Job 1~4, 행이 그 스테이션을 지나는 Step 번호 (S1은 1·6, S2는 2·5, S3는 4·7, S4는 3·8; HW2·교수님 논문 Table 1의 번호)이고, 기계 칸에는 Job·Step을 적는다. 상태 색은 간트와 같고, 상상에서 실제 규칙에 어긋나는 구간은 빗금, 불가능한 배정은 ✕다. MP4는 `imageio-ffmpeg`의 ffmpeg로 쓴다.
-- `viz.speed_race` (영상 `video/speed_race.mp4`, 월드 모델이 끝나는 순간의 정지 화면 `.png`, 칸별 시간 `.json`): 공장-일 4,096개 (64×64 칸)를 세 방식이 채우는 경주. 속도는 F7 측정값 (`figs/speed.json`)이고 여기서 재지 않는다. PyDES 1프로세스는 한 칸씩, 16프로세스는 16칸씩, 월드 모델은 4,096칸이 한꺼번에 진행한다. 16프로세스가 끝나고 1.5초 뒤부터 ×10 빨리 감기 (화면 오른쪽 위에 표시). r7: 월드 모델 3.4초, PyDES 16프로세스 8.9초, 1프로세스 89.2초. 영상 24.8초. 화면 글자는 제목, 칸 이름, 속도, 시계, 끝난 시간뿐이다.
-- `viz.experience` (F8 `f8_experience`, `experience.json`): 실제 결정 수 (`env_steps`), 실제 공장-일 (저장된 에피소드의 경과 시간 합 + 끝날 때 진행 중이던 결정), 상상 결정 수 (갱신 × 1,024 × 15)와 상상 공장-일 (`imag_dt`).
+- `viz.factory_movie` (영상 `video/factory_<window>.mp4`, 첫 상상 결정의 정지 화면 `.png`, `.json`): 실제 공장 (PyDES)과 상상 공장 (월드 모델)을 같은 대표 배치로 나란히 그린다 (1920×1080, 30 fps, 결정당 1.2초, 약 43초). 창은 간트와 같다. 앞 16결정은 Context (모델이 관찰), 뒤 15결정은 Open-loop prediction (같은 행동만 넣은 상상)이고, 아래 결정 막대에 이 두 이름만 적는다 (DreamerV3 Fig. 3 방식). 스테이션은 고리형 컨베이어 위에 S1→S2→S4→S3가 시계 방향이 되게 놓았다. 대기열은 열이 Job 1~4, 행이 그 스테이션을 지나는 Step 번호 (S1은 1·6, S2는 2·5, S3는 4·7, S4는 3·8; HW2·교수님 논문 Table 1의 번호)이고, 기계 칸에는 Job·Step을 적는다. 상태 색은 간트와 같고, 상상에서 실제 규칙에 어긋나는 구간은 빗금, 불가능한 배정은 ✕다. MP4는 `imageio-ffmpeg`의 ffmpeg로 쓴다.
+- `viz.experience` (`experience`, `experience.json`): 실제 결정 수 (`env_steps`), 실제 공장-일 (저장된 에피소드의 경과 시간 합 + 끝날 때 진행 중이던 결정), 상상 결정 수 (갱신 × 1,024 × 15)와 상상 공장-일 (`imag_dt`).
 
 ## 5. 지금까지 확인한 것 (2026-12-17, 개발 PC)
 

@@ -43,7 +43,7 @@ import numpy as np
 import torch
 
 from viz.decode import (WORK, SETUP, REPAIR, N_MACHINES, machine_states, machine_label,
-                        machine_timeline, asking_station)
+                        machine_timeline, deciding_station)
 from viz import feasibility
 
 # Colours: slots of the dataviz reference palette, checked with its validator
@@ -94,7 +94,7 @@ def dream_window(agent, episode, start, context, horizon, dream_seed=0, post=Non
             "real_masks": episode["mask"][idx].astype(np.float32),  # the action masks, as the states
             "dream_masks": pred["mask"][0].float().cpu().numpy(),   # predicted decisions only
             "actions": episode["action"][idx].astype(np.int64),     # the real decisions, fed to both
-            "stations": asking_station(real_states).astype(np.int64)}
+            "stations": deciding_station(real_states).astype(np.int64)}
 
 
 def pick_start(episode, context, horizon, window="predicted", stride=4):
@@ -227,8 +227,8 @@ def _hours(runs):
 
 
 # ------------------------------------------------------------------ plot
-CONTEXT_SHARE = 0.25   # share of the time axis given to the context (user, 2026-12-20: 25% / 75%)
-# Size and text of the full figure (F1 and the Gantt video); poster() passes its own.
+CONTEXT_SHARE = 0.25   # share of the time axis given to the context (25% / 75%)
+# Size and text of the full figure; draw_gantt's layout replaces entries of it.
 GANTT_LAYOUT = {"figsize": (11.0, 7.4), "font": 9.5, "panel_font": 11.5,
                 "adjust": dict(left=0.06, right=0.95, top=0.875, bottom=0.075, hspace=0.24),
                 "legend_anchor": (0.95, 0.925), "panel_offset": (-22, 7), "station": "S{}"}
@@ -253,13 +253,12 @@ def draw_gantt(win, viol=None, title=None, note=None, context_share=CONTEXT_SHAR
     """The figure of plot_gantt: (fig, axes, info). The time axis shows the last part of the
     context and the whole prediction, the context taking `context_share` of its width; hours
     are counted from the cut (0). info: x range, cut time and clocks in hours. layout: entries
-    of GANTT_LAYOUT to replace (the poster's size and text)."""
+    of GANTT_LAYOUT to replace (another size and text)."""
     lay = dict(GANTT_LAYOUT, **(layout or {}))
     import matplotlib.pyplot as plt
     from matplotlib.legend_handler import HandlerTuple
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
-    from matplotlib.ticker import MultipleLocator
     from matplotlib.transforms import blended_transform_factory
 
     viol = viol or {"real": [], "dream": []}
@@ -367,27 +366,6 @@ def draw_gantt(win, viol=None, title=None, note=None, context_share=CONTEXT_SHAR
     if note:
         fig.text(0.06, 0.94, note, fontsize=8, color=INK2, ha="left", va="bottom")
     return fig, axes, {"x0": x0, "x_end": x_end, "t_cut": t_cut, "t_real": tr, "t_dream": td}
-
-
-POSTER_WINDOW = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "r7_cont",
-                             "figs", "gantt_breakdown.npz")
-
-
-def poster(w, h):
-    """F1 on the poster (viz/poster.py, slide 12), drawn at w x h in from the saved window
-    (gantt_breakdown.npz and .json): the full figure's content with the poster's text sizes.
-    Margins are in inches: a legend row and a title row above the simulator panel, a title row
-    between the panels, the time axis below; station names to the right."""
-    from viz import style
-    style.poster()
-    win, viol, _ = load_window(POSTER_WINDOW)
-    left, right, top, gap, bottom = 0.4, 0.68, 0.6, 0.42, 0.5
-    ah = (h - top - bottom - gap) / 2
-    fig, _, _ = draw_gantt(win, viol, layout={
-        "figsize": (w, h), "font": 10, "panel_font": 12, "station": "Station {}",
-        "adjust": dict(left=left / w, right=1 - right / w, top=1 - top / h, bottom=bottom / h, hspace=gap / ah),
-        "legend_anchor": (1 - right / w, 1 - 0.3 / h), "panel_offset": (-(left * 72 - 2), 7)})
-    return fig
 
 
 def load_window(path):

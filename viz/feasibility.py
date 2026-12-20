@@ -37,7 +37,7 @@ time after a breakdown): their true durations are not whole numbers in any unit
 job's PT read from a queue slot is taken as its Table 1 value when rounding it down or
 up gives that value (the dream's job data in closed loop is real-valued too).
 
-The real dispatch events (actions, asking stations) and the real jobs (remaining
+The real dispatch events (actions, deciding stations) and the real jobs (remaining
 processing time of the head of the chosen queue slot) are used for every timeline:
 the dream receives the real actions open loop. On a real trajectory check() must
 report nothing.

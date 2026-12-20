@@ -31,14 +31,14 @@
   "dreamerv3": "results/r6_main:best.pt",
   "atcs": "atcs_best"
  },
- "decisions_vs_e2_max_abs_diff": {
+ "decisions_vs_test_runs_max_abs_diff": {
   "model": 0,
   "dreamerv3": 0,
   "atcs": 0
  },
  "policies": {
   "model": {
-   "label": "Model-based RL",
+   "label": "Ours",
    "breakdowns": 1144,
    "per_seed_breakdowns_mean": 57.2,
    "extra_overdue_h": {
@@ -148,6 +148,6 @@
    "rel_to_b": -0.041431054651821606
   }
  },
- "pdf": "results/breakdown/f9_breakdown_response.pdf",
- "png": "results/breakdown/f9_breakdown_response.png"
+ "pdf": "results/breakdown/breakdown_response.pdf",
+ "png": "results/breakdown/breakdown_response.png"
 }

@@ -6,7 +6,7 @@
 2. Trains a tiny world model briefly on rule data and draws the Gantt chart for both
    windows (breakdown starting in the observed / predicted part), with the dream's rule
    violations marked. The figures test the pipeline only and are not results (they carry
-   no tag; keep them off the poster).
+   no tag; keep them out of the report).
 
   python scripts/check_gantt.py [out_dir] [updates]
 Also writes config.yaml and latest.pt to out_dir, so the command-line path can be tried:
@@ -27,7 +27,7 @@ from agent.model import ShopDreamer, load_config
 from agent.collect import EpisodeBuffer, collect_rule_episodes
 from tinyshop import shop as shop_mod, rules
 from tinyshop.env import TinyShopEnv, run_episode
-from viz.decode import (machine_block, machine_states, machine_timeline, asking_station,
+from viz.decode import (machine_block, machine_states, machine_timeline, deciding_station,
                         N_MACHINES, REPAIR, SETUP)
 from viz.gantt import make_figure
 
@@ -57,7 +57,7 @@ def check_timeline(days=10, seed=42):
         shop_mod.Machine.set_state = orig
     t = (t_end - ep["dt"].sum()) + np.concatenate([[0.0], np.cumsum(ep["dt"][1:])])
     T = len(t)
-    rebuilt = machine_timeline(t, ep["state"], ep["action"], asking_station(ep["state"]), 1, T)
+    rebuilt = machine_timeline(t, ep["state"], ep["action"], deciding_station(ep["state"]), 1, T)
     ms = machine_states(ep["state"])
     grid = np.arange(t[0] + 0.5, t[-1], 1.0)
     hit_new, hit_end = [], []

@@ -1,15 +1,15 @@
 """How the shop's tardiness responds to a machine breakdown, per policy.
 
 Runs Ours (--model, default results/r7_cont best.pt), DreamerV3 (results/r6_main
-best.pt) and ATCS (k1 = 30, k2 = 1.5, the HW2 best) on the 20 E2 seeds
+best.pt) and ATCS (k1 = 30, k2 = 1.5, the HW2 best) on the 20 test seeds
 (scripts/compare_policies.SEEDS), eval.days each, the learned policies
 with the most probable action in one batch as agent/evaluate.evaluate_policies. Per decision
-it keeps the time, the machine states (viz/decode.py) and the tardiness accrued in the
+it keeps the time, the machine states (viz/decode.py) and the tardiness increment of the
 interval before it (the env's reward_accrual: overdue unfinished jobs x elapsed hours).
 
 A breakdown is a machine first seen in repair. Around each one, from one day before to one
 day after (the run's first day and breakdowns closer than a day to its end are left out),
-the tardiness accrued per hour is the number of overdue jobs in the shop, hour by hour
+the tardiness increment per hour is the number of overdue jobs in the shop, hour by hour
 (accrual taken as even within an interval). Per breakdown, the extra overdue hours are the
 accrual in the day after it minus the day before it. Per seed the breakdowns are averaged; the
 figure gives the mean over seeds with a 95% t-interval, and the json the paired differences.
@@ -18,7 +18,7 @@ figure gives the mean over seeds with a 95% t-interval, and the json the paired 
   python -m viz.breakdown_response --out results/breakdown --replot
   python -m viz.breakdown_response --model results/r7_main:best.pt --out results/breakdown_250k
 The last is the equal-budget ablation: Ours and DreamerV3 both trained 250k updates.
-Writes <out>/f9_breakdown_response.{pdf,png}, breakdown_response.json and runs.npz.
+Writes <out>/breakdown_response.{pdf,png}, breakdown_response.json and runs.npz.
 """
 import argparse
 import json
@@ -27,6 +27,7 @@ import os
 
 import numpy as np
 
+from scripts import compare_checkpoints, compare_policies
 from viz import style
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,8 +37,9 @@ POLICIES = [  # key, label, colour, source; main() sets the model's source from 
     ("dreamerv3", "DreamerV3", style.SECOND, ("results/r6_main", "best.pt")),
     ("atcs", "ATCS", style.REAL, "atcs_best"),
 ]
-E2_REF = {  # run dir -> (E2 per_seed.json holding its test runs, key there), for the decisions check
-    "r7_cont": ("e2_extra", "r7_cont"), "r7_main": ("e2", "r7"), "r6_main": ("e2", "r6")}
+TEST_RUNS = {  # run dir -> (folder whose per_seed.json holds its test runs, key there), for the decisions check
+    "r7_cont": (compare_checkpoints.OUT, "r7_cont"), "r7_main": (compare_policies.OUT, "r7"),
+    "r6_main": (compare_policies.OUT, "r6")}
 
 
 def run_learned(logdir, ckpt, days, seeds, device=None):
@@ -101,7 +103,7 @@ def event_curves(run, days):
     station of each, and the extra overdue hours of each."""
     from viz.decode import REPAIR
     t, ms, acc = run["t"], run["ms"], run["acc"]
-    cum = np.cumsum(acc)                                    # accrued by each decision
+    cum = np.cumsum(acc)                                    # tardiness up to each decision
     starts = [(j, k) for j in range(1, len(t)) for k in range(ms.shape[1])
               if ms[j, k] == REPAIR and ms[j - 1, k] != REPAIR]
     edges = np.arange(-DAY_H, DAY_H + 1.0)
@@ -178,7 +180,6 @@ def plot(res, base):
 
 def main():
     from agent.model import load_config
-    import importlib.util
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "breakdown"))
     ap.add_argument("--model", default="results/r7_cont:best.pt", help="Ours: run dir:checkpoint")
@@ -189,10 +190,7 @@ def main():
     logdir, ckpt = args.model.rsplit(":", 1)
     POLICIES[0] = POLICIES[0][:3] + ((logdir.rstrip("/"), ckpt),)
     os.makedirs(args.out, exist_ok=True)
-    spec = importlib.util.spec_from_file_location("e2", os.path.join(ROOT, "scripts", "compare_policies.py"))
-    e2 = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(e2)
-    seeds, days = list(e2.SEEDS), int(load_config().eval.days)
+    seeds, days = list(compare_policies.SEEDS), int(load_config().eval.days)
     path = os.path.join(args.out, "runs.npz")
     if args.replot:
         z = np.load(path)
@@ -208,20 +206,20 @@ def main():
         np.savez_compressed(path, model_source=np.asarray(f"{logdir}:{ckpt}"),
                             **{f"{key}_{i}_{f}": r[f] for key, rs in runs.items()
                                for i, r in enumerate(rs) for f in ("t", "ms", "acc")})
-    # check: decisions per run as in E2 (results/e2/per_seed.json, e2_extra for r7_cont)
-    per_seed = {d: e2._load(os.path.join(ROOT, "results", d, "per_seed.json")) for d in ("e2", "e2_extra")}
-    ref = {"atcs": per_seed["e2"].get("atcs_best", {})}
+    # check: decisions per run as in the test runs
+    per_seed = {d: compare_policies._load(os.path.join(d, "per_seed.json")) for d, _ in TEST_RUNS.values()}
+    ref = {"atcs": per_seed[compare_policies.OUT].get("atcs_best", {})}
     for key, _, _, src in POLICIES:
         if key != "atcs":
-            d, k = E2_REF.get(os.path.basename(src[0]), (None, None)) if src[1] == "best.pt" else (None, None)
+            d, k = TEST_RUNS.get(os.path.basename(src[0]), (None, None)) if src[1] == "best.pt" else (None, None)
             ref[key] = per_seed[d].get(k, {}) if d else {}
     check = {key: int(max(abs((len(r["t"]) - 1) - ref[key][str(s)]["decisions"]) for s, r in zip(seeds, runs[key])))
              if ref[key] else None for key, *_ in POLICIES}
     res = analyse(runs, seeds, days)
-    pdf, png = plot(res, os.path.join(args.out, "f9_breakdown_response"))
+    pdf, png = plot(res, os.path.join(args.out, "breakdown_response"))
     summary = {"seeds": seeds, "days": days, "window_h": [-DAY_H, DAY_H],
                "sources": {key: (f"{src[0]}:{src[1]}" if key != "atcs" else src) for key, _, _, src in POLICIES},
-               "decisions_vs_e2_max_abs_diff": check, "policies": {}, "paired_extra": {}}
+               "decisions_vs_test_runs_max_abs_diff": check, "policies": {}, "paired_extra": {}}
     for key, label, *_ in POLICIES:
         r = res[key]
         m, lo, hi = tint(r["extra"])
@@ -235,7 +233,7 @@ def main():
             "extra_overdue_h_by_station": {f"station {s + 1}": dict(zip(("mean", "lo", "hi"), tint(v)))
                                            for s, v in sorted(r["by_station"].items())}}
     for a, b in (("model", "atcs"), ("model", "dreamerv3")):
-        summary["paired_extra"][f"{a} - {b}"] = e2.paired(res[a]["extra"], res[b]["extra"])
+        summary["paired_extra"][f"{a} - {b}"] = compare_policies.paired(res[a]["extra"], res[b]["extra"])
     summary["pdf"], summary["png"] = pdf, png
     with open(os.path.join(args.out, "breakdown_response.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=1)
