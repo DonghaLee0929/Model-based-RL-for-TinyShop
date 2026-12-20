@@ -1,0 +1,20 @@
+2026-12-17 23:46:58 waiting for the validation at 110,000 updates (latest 03:25)
+2026-12-18 03:17:28   validation  10,000: tardy_all 885.74 open jobs 67
+2026-12-18 03:17:28   validation  20,000: tardy_all 337.65 open jobs 43
+2026-12-18 03:17:28   validation  30,000: tardy_all 212.50 open jobs 36
+2026-12-18 03:17:28   validation  40,000: tardy_all 192.11 open jobs 36
+2026-12-18 03:17:28   validation  50,000: tardy_all 208.42 open jobs 35
+2026-12-18 03:17:28   validation  60,000: tardy_all 156.18 open jobs 32
+2026-12-18 03:17:28   validation  70,000: tardy_all 133.35 open jobs 33
+2026-12-18 03:17:28   validation  80,000: tardy_all 175.11 open jobs 35
+2026-12-18 03:17:28   validation  90,000: tardy_all 148.99 open jobs 33
+2026-12-18 03:17:28   validation 100,000: tardy_all 143.87 open jobs 33
+2026-12-18 03:17:28   validation 110,000: tardy_all 175.07 open jobs 35
+2026-12-18 03:17:28 best now 133.35, best three validations ago 133.35, gain 0.0%: SWITCH
+2026-12-18 03:17:28 sent SIGTERM to the r1_main watchdog 452923
+2026-12-18 03:17:32 r1_main stopped
+2026-12-18 03:17:32 start r2_tardy ['env.reward_mode=tardy'] until 2026-12-18 06:01
+2026-12-18 06:02:06 r2_tardy ended: watchdog rc 0, phase done, updates 72587, all processes gone: True
+2026-12-18 06:02:06 start r3_nodisc ['shop.time_scale=14400'] until 2026-12-18 08:45
+2026-12-18 08:46:06 r3_nodisc ended: watchdog rc 0, phase done, updates 71832, all processes gone: True
+2026-12-18 08:46:06 done

@@ -1,0 +1,11 @@
+2026-12-18 11:51:22 watchdog pid 738752 on /home/msslab10/projects/IE532_Term_Project/results/r4_main, hang limit 25.0 min
+2026-12-18 11:51:22 started pid 738754 (new run)
+2026-12-18 12:01:22 running: update 2437, 4.06 updates/s since this start, phase train
+2026-12-18 12:11:22 running: update 7210, 6.01 updates/s since this start, phase train
+2026-12-18 12:21:22 running: update 10103, 5.61 updates/s since this start, phase train
+2026-12-18 12:31:22 running: update 14190, 5.91 updates/s since this start, phase train
+2026-12-18 12:41:22 running: update 18999, 6.33 updates/s since this start, phase train
+2026-12-18 12:51:22 running: update 23017, 6.39 updates/s since this start, phase train
+2026-12-18 12:52:02 stopping pid 738754: the watchdog was asked to stop
+2026-12-18 12:54:02 pid 738754 still running 120 s after SIGTERM: SIGKILL
+2026-12-18 12:54:02 watchdog stopped; continue later with the same command

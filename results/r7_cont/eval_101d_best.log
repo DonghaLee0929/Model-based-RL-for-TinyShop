@@ -1,0 +1,83 @@
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'state': (311,), 'mask': (17,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'state': (311,)}
+    23,106,048: rssm
+     3,157,521: actor
+     3,279,615: value
+     2,753,279: reward
+     2,622,977: cont
+       695,296: encoder
+     3,308,343: decoder
+Optimizer has: 38923079 parameters.
+ShopDreamer: 47,747,152 trainable parameters
+world-model policy: tardy 34.127 (SE 4.925, n=100), incl. unfinished 33.767, open jobs 26 (2 overdue, 3.6 h), wait share 0.000
+{
+ "on_policy_trajectory": {
+  "h1": {
+   "dt_mae_min": 3.1948723793029785,
+   "reward_mae_h": 0.04423803836107254,
+   "state_symlog_rmse": 0.37336981296539307,
+   "mask_acc": 0.8646599054336548
+  },
+  "h5": {
+   "dt_mae_min": 4.78835391998291,
+   "reward_mae_h": 0.060795921832323074,
+   "state_symlog_rmse": 0.4403011202812195,
+   "mask_acc": 0.8200827240943909
+  },
+  "h15": {
+   "dt_mae_min": 5.877212047576904,
+   "reward_mae_h": 0.06576940417289734,
+   "state_symlog_rmse": 0.551491916179657,
+   "mask_acc": 0.7689567804336548
+  },
+  "sum15": {
+   "elapsed_true_mean_min": 94.48235321044922,
+   "elapsed_pred_mean_min": 96.43827819824219,
+   "elapsed_mae_min": 10.024081230163574,
+   "reward_true_mean_h": -1.038736343383789,
+   "reward_pred_mean_h": -0.7427076101303101,
+   "reward_mae_h": 0.5312999486923218
+  },
+  "baseline_dt_mae_min": 4.698182582855225
+ },
+ "on_noisy_atcs_trajectory": {
+  "h1": {
+   "dt_mae_min": 3.4788765907287598,
+   "reward_mae_h": 0.032471925020217896,
+   "state_symlog_rmse": 0.39882656931877136,
+   "mask_acc": 0.8635110259056091
+  },
+  "h5": {
+   "dt_mae_min": 4.840630531311035,
+   "reward_mae_h": 0.04064669832587242,
+   "state_symlog_rmse": 0.4697107970714569,
+   "mask_acc": 0.8365119695663452
+  },
+  "h15": {
+   "dt_mae_min": 5.570889472961426,
+   "reward_mae_h": 0.05542353168129921,
+   "state_symlog_rmse": 0.5877149701118469,
+   "mask_acc": 0.7926240563392639
+  },
+  "sum15": {
+   "elapsed_true_mean_min": 95.84233093261719,
+   "elapsed_pred_mean_min": 99.19903564453125,
+   "elapsed_mae_min": 9.840324401855469,
+   "reward_true_mean_h": -0.7205986380577087,
+   "reward_pred_mean_h": -0.46393561363220215,
+   "reward_mae_h": 0.42064613103866577
+  },
+  "baseline_dt_mae_min": 4.7090067863464355
+ }
+}
+{
+ "pydes_decisions_per_s_one_core": 10577.542309217342,
+ "world_model_decisions_per_s": 267577.78297444544
+}
+ws_default: tardy 186.016 (SE 14.816), incl. unfinished 183.545, open jobs 30 (6 overdue)
+ws_best: tardy 172.618 (SE 13.372), incl. unfinished 170.329, open jobs 27 (3 overdue)
+atcs_default: tardy 145.154 (SE 14.917), incl. unfinished 143.306, open jobs 30 (6 overdue)
+atcs_best: tardy 44.130 (SE 5.107), incl. unfinished 43.866, open jobs 25 (4 overdue)
+saved results/r7_cont/eval_101d_best.json

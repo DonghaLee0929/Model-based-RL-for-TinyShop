@@ -1,0 +1,629 @@
+{
+ "logdir": "results/r6_main",
+ "best": {
+  "metric": "tardy_all_hw2",
+  "score": 86.21812369390875,
+  "updates": 220000
+ },
+ "final": {
+  "updates": 250000,
+  "score": 292.8831451680197,
+  "actions": "sampled",
+  "per_seed": [
+   292.436827988254,
+   259.5019761196563,
+   294.73704124547555,
+   315.526354596946,
+   302.21352588976674
+  ],
+  "wip_end": 30.0,
+  "late_share": null,
+  "late_mean_h": null,
+  "collect_overdue_hours_per_day_median": 59.60052451823727,
+  "episodes_finished": 14,
+  "episodes_died": 0
+ },
+ "atcs_reference": {
+  "rule": "atcs_best",
+  "seeds": [
+   8001,
+   8002,
+   8003,
+   8004,
+   8005
+  ],
+  "days": 101,
+  "per_seed": [
+   {
+    "seed": 8001,
+    "tardy_all_hw2": 25.365688913099238,
+    "late_share": 0.15213615838832928,
+    "late_mean_h": 2.778836315860453,
+    "overdue_hours_per_day": 12.055078677760948
+   },
+   {
+    "seed": 8002,
+    "tardy_all_hw2": 16.384670071594943,
+    "late_share": 0.07785888077858881,
+    "late_mean_h": 3.5073434372007926,
+    "overdue_hours_per_day": 7.78088172001412
+   },
+   {
+    "seed": 8003,
+    "tardy_all_hw2": 56.62987177560235,
+    "late_share": 0.23743500866551126,
+    "late_mean_h": 3.975113870379874,
+    "overdue_hours_per_day": 26.969203521562694
+   },
+   {
+    "seed": 8004,
+    "tardy_all_hw2": 48.66246652187635,
+    "late_share": 0.20909404064760592,
+    "late_mean_h": 3.878834165650935,
+    "overdue_hours_per_day": 23.320822767545945
+   },
+   {
+    "seed": 8005,
+    "tardy_all_hw2": 53.82221322158127,
+    "late_share": 0.24766516776202005,
+    "late_mean_h": 3.6219743580910486,
+    "overdue_hours_per_day": 25.686680396229953
+   }
+  ],
+  "tardy_all_hw2": 40.172982100750836,
+  "late_share": 0.18483785124841107,
+  "late_mean_h": 3.5524204294366206,
+  "overdue_hours_per_day": 19.162533416622733
+ },
+ "checkpoints": [
+  {
+   "ckpt": "best.pt",
+   "updates": 220000,
+   "actions": "most probable",
+   "tardy_all_hw2": 55.74414817088783,
+   "late_share": 0.36077671687872376,
+   "late_mean_h": 2.4215432361455393,
+   "per_seed_tardy_all_hw2": [
+    38.6171201483136,
+    15.450777804535592,
+    72.21639771172171,
+    74.26421391936714,
+    78.17223127050111
+   ],
+   "per_seed_late_share": [
+    0.3130857341200972,
+    0.17268936761640027,
+    0.3896778662971943,
+    0.45989672977624785,
+    0.4685338865836791
+   ],
+   "per_seed_late_mean_h": [
+    2.0557265917829173,
+    1.4911917679897195,
+    3.088722076944305,
+    2.6913365947575043,
+    2.78073914925325
+   ],
+   "wip_end": 24.2
+  },
+  {
+   "ckpt": "latest.pt",
+   "updates": 250000,
+   "actions": "most probable",
+   "tardy_all_hw2": 267.0766490030951,
+   "late_share": 0.8734624481407668,
+   "late_mean_h": 5.096386165105207,
+   "per_seed_tardy_all_hw2": [
+    279.95452274166587,
+    253.5307132725167,
+    250.5658890400493,
+    271.9417031305077,
+    279.3904168307359
+   ],
+   "per_seed_late_share": [
+    0.8567464446756851,
+    0.865625,
+    0.8636678200692042,
+    0.8981067125645439,
+    0.8831662633944003
+   ],
+   "per_seed_late_mean_h": [
+    5.4460788735777514,
+    4.881457776606819,
+    4.835305951694328,
+    5.04657370380813,
+    5.272514519839002
+   ],
+   "wip_end": 29.8
+  }
+ ],
+ "late_jobs": [
+  {
+   "updates": 220000,
+   "late_share": 0.36077671687872376,
+   "late_mean_h": 2.4215432361455393,
+   "per_seed_late_share": [
+    0.3130857341200972,
+    0.17268936761640027,
+    0.3896778662971943,
+    0.45989672977624785,
+    0.4685338865836791
+   ],
+   "source": "best.pt"
+  },
+  {
+   "updates": 250000,
+   "late_share": 0.8734624481407668,
+   "late_mean_h": 5.096386165105207,
+   "per_seed_late_share": [
+    0.8567464446756851,
+    0.865625,
+    0.8636678200692042,
+    0.8981067125645439,
+    0.8831662633944003
+   ],
+   "source": "latest.pt"
+  }
+ ],
+ "checkpoint_vs_logged": [],
+ "factory_days_per_update": 0.14111809528611025,
+ "decisions_per_update": 32.003648,
+ "validation": [
+  {
+   "updates": 10000,
+   "score": 14409.74466936836,
+   "actions": "sampled",
+   "per_seed": [
+    13439.16099605227,
+    14279.829120879898,
+    15328.012685546193,
+    14790.781610447802,
+    14210.938933915628
+   ],
+   "wip_end": 645.8,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 823.960202153068,
+   "episodes_finished": 65,
+   "episodes_died": 65
+  },
+  {
+   "updates": 20000,
+   "score": 1902.1862035313752,
+   "actions": "sampled",
+   "per_seed": [
+    1682.5126257678633,
+    1708.5897876497427,
+    1999.2680933519844,
+    2179.5262123133034,
+    1941.0342985739824
+   ],
+   "wip_end": 80.8,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 960.9714773487892,
+   "episodes_finished": 15,
+   "episodes_died": 15
+  },
+  {
+   "updates": 30000,
+   "score": 1310.5133023045153,
+   "actions": "sampled",
+   "per_seed": [
+    1033.9527128329737,
+    919.877875596418,
+    1353.0135463199963,
+    1619.6792986156615,
+    1626.043078157527
+   ],
+   "wip_end": 69.8,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 607.2581877297077,
+   "episodes_finished": 16,
+   "episodes_died": 0
+  },
+  {
+   "updates": 40000,
+   "score": 669.7825645749988,
+   "actions": "sampled",
+   "per_seed": [
+    537.6605661985188,
+    456.47146261947427,
+    613.9628354592606,
+    966.9701645120421,
+    773.8477940856983
+   ],
+   "wip_end": 42.6,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 351.71382989679995,
+   "episodes_finished": 16,
+   "episodes_died": 0
+  },
+  {
+   "updates": 50000,
+   "score": 452.4353254769086,
+   "actions": "sampled",
+   "per_seed": [
+    447.72391089383495,
+    369.817360245598,
+    450.55426010805,
+    537.6992797609809,
+    456.38181637607903
+   ],
+   "wip_end": 34.0,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 294.36068788588335,
+   "episodes_finished": 16,
+   "episodes_died": 0
+  },
+  {
+   "updates": 60000,
+   "score": 311.2833087205139,
+   "actions": "sampled",
+   "per_seed": [
+    269.1749687956574,
+    237.3837138079535,
+    311.11898212083605,
+    399.5231290486441,
+    339.2157498294786
+   ],
+   "wip_end": 30.0,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 222.7653703314743,
+   "episodes_finished": 16,
+   "episodes_died": 0
+  },
+  {
+   "updates": 70000,
+   "score": 206.88982791040152,
+   "actions": "sampled",
+   "per_seed": [
+    188.27988021504015,
+    155.70088197836205,
+    218.8362358388206,
+    250.67461636156443,
+    220.9575251582204
+   ],
+   "wip_end": 28.2,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 164.38015732856783,
+   "episodes_finished": 11,
+   "episodes_died": 0
+  },
+  {
+   "updates": 80000,
+   "score": 223.91812791697512,
+   "actions": "sampled",
+   "per_seed": [
+    186.5734768969194,
+    162.56848844549717,
+    229.7550251277999,
+    282.65816588304136,
+    258.03548323161766
+   ],
+   "wip_end": 29.4,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 126.16535721241956,
+   "episodes_finished": 14,
+   "episodes_died": 0
+  },
+  {
+   "updates": 90000,
+   "score": 793.9259197585286,
+   "actions": "sampled",
+   "per_seed": [
+    746.773082282707,
+    560.9275300174011,
+    794.7777610924544,
+    1039.6503105581394,
+    827.5009148419412
+   ],
+   "wip_end": 47.4,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 209.44129766925852,
+   "episodes_finished": 8,
+   "episodes_died": 0
+  },
+  {
+   "updates": 100000,
+   "score": 262.24052608509885,
+   "actions": "sampled",
+   "per_seed": [
+    240.42903301059684,
+    220.02694989444828,
+    249.69919345127167,
+    306.1504143733393,
+    294.89703969583826
+   ],
+   "wip_end": 29.8,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 139.72959790847707,
+   "episodes_finished": 15,
+   "episodes_died": 0
+  },
+  {
+   "updates": 110000,
+   "score": 217.4340841056281,
+   "actions": "sampled",
+   "per_seed": [
+    190.7376295100942,
+    166.6089345320415,
+    217.10793135904086,
+    273.67734292174634,
+    239.03858220521755
+   ],
+   "wip_end": 29.4,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 118.85235766438235,
+   "episodes_finished": 16,
+   "episodes_died": 0
+  },
+  {
+   "updates": 120000,
+   "score": 209.5948400267253,
+   "actions": "sampled",
+   "per_seed": [
+    197.89597982357802,
+    152.2003467928438,
+    220.39299547055282,
+    260.43543682455817,
+    217.04944122209372
+   ],
+   "wip_end": 27.8,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 100.77779000961259,
+   "episodes_finished": 16,
+   "episodes_died": 0
+  },
+  {
+   "updates": 130000,
+   "score": 197.25815728298502,
+   "actions": "sampled",
+   "per_seed": [
+    180.78315008574106,
+    145.2207399857351,
+    198.44667599149832,
+    240.3566862418454,
+    221.48353411010538
+   ],
+   "wip_end": 27.8,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 90.3234197383945,
+   "episodes_finished": 16,
+   "episodes_died": 0
+  },
+  {
+   "updates": 140000,
+   "score": 194.11650822759546,
+   "actions": "sampled",
+   "per_seed": [
+    181.04588913280458,
+    123.61706234005752,
+    196.14819574757738,
+    246.96758102357845,
+    222.80381289395942
+   ],
+   "wip_end": 28.0,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 94.15642375573279,
+   "episodes_finished": 16,
+   "episodes_died": 0
+  },
+  {
+   "updates": 150000,
+   "score": 140.15274164463352,
+   "actions": "sampled",
+   "per_seed": [
+    116.22588302054898,
+    76.99366415387395,
+    150.636870948026,
+    172.88934904371132,
+    184.0179410570074
+   ],
+   "wip_end": 27.8,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 90.80102350098645,
+   "episodes_finished": 11,
+   "episodes_died": 0
+  },
+  {
+   "updates": 160000,
+   "score": 172.24286252007818,
+   "actions": "sampled",
+   "per_seed": [
+    146.1572907803766,
+    113.64896166533484,
+    178.99302074305947,
+    213.7722254679797,
+    208.64281394364014
+   ],
+   "wip_end": 28.0,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 87.48656800244888,
+   "episodes_finished": 6,
+   "episodes_died": 0
+  },
+  {
+   "updates": 170000,
+   "score": 125.09329694432665,
+   "actions": "sampled",
+   "per_seed": [
+    125.27179057307487,
+    63.83961393533861,
+    124.97246099525537,
+    164.1096565572419,
+    147.27296266072258
+   ],
+   "wip_end": 26.0,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 70.54286770508574,
+   "episodes_finished": 15,
+   "episodes_died": 0
+  },
+  {
+   "updates": 180000,
+   "score": 94.25472194780194,
+   "actions": "sampled",
+   "per_seed": [
+    94.79771854928296,
+    50.218355453945456,
+    102.21217098771965,
+    116.58292802686215,
+    107.46243672119948
+   ],
+   "wip_end": 25.6,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 57.57747341658954,
+   "episodes_finished": 16,
+   "episodes_died": 0
+  },
+  {
+   "updates": 190000,
+   "score": 2921.2026503322522,
+   "actions": "sampled",
+   "per_seed": [
+    3298.4134499086585,
+    2034.3732742579593,
+    2536.243606963513,
+    3813.6970302565833,
+    2923.2858902745456
+   ],
+   "wip_end": 176.0,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 623.6195971213566,
+   "episodes_finished": 98,
+   "episodes_died": 93
+  },
+  {
+   "updates": 200000,
+   "score": 193.87613299205242,
+   "actions": "sampled",
+   "per_seed": [
+    157.2682617304665,
+    110.39958558827217,
+    216.09251588748867,
+    274.99075928037325,
+    210.62954247366153
+   ],
+   "wip_end": 27.6,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 541.5948218282463,
+   "episodes_finished": 17,
+   "episodes_died": 17
+  },
+  {
+   "updates": 210000,
+   "score": 110.24393420190093,
+   "actions": "sampled",
+   "per_seed": [
+    91.80421191049845,
+    60.04745197333141,
+    121.2938948786321,
+    143.7816308488281,
+    134.29248139821456
+   ],
+   "wip_end": 26.6,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 40.320822532388846,
+   "episodes_finished": 16,
+   "episodes_died": 0
+  },
+  {
+   "updates": 220000,
+   "score": 86.21812369390875,
+   "actions": "sampled",
+   "per_seed": [
+    67.59972115016328,
+    40.97948742937173,
+    102.30110784132039,
+    102.10630398625511,
+    118.10399806243325
+   ],
+   "wip_end": 25.4,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 55.262692879827156,
+   "episodes_finished": 16,
+   "episodes_died": 0
+  },
+  {
+   "updates": 230000,
+   "score": 123.77462041694898,
+   "actions": "sampled",
+   "per_seed": [
+    109.44692684931344,
+    74.67556876842819,
+    130.59460265999627,
+    159.69498575871097,
+    144.46101804829607
+   ],
+   "wip_end": 26.0,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 62.484792391585316,
+   "episodes_finished": 15,
+   "episodes_died": 0
+  },
+  {
+   "updates": 240000,
+   "score": 110.56048823302103,
+   "actions": "sampled",
+   "per_seed": [
+    90.71613485912735,
+    68.95206123793234,
+    109.59054459450935,
+    145.56651862153677,
+    137.97718185199932
+   ],
+   "wip_end": 25.8,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 54.43487146131876,
+   "episodes_finished": 16,
+   "episodes_died": 0
+  },
+  {
+   "updates": 250000,
+   "score": 292.8831451680197,
+   "actions": "sampled",
+   "per_seed": [
+    292.436827988254,
+    259.5019761196563,
+    294.73704124547555,
+    315.526354596946,
+    302.21352588976674
+   ],
+   "wip_end": 30.0,
+   "late_share": null,
+   "late_mean_h": null,
+   "collect_overdue_hours_per_day_median": 59.60052451823727,
+   "episodes_finished": 14,
+   "episodes_died": 0
+  }
+ ],
+ "expert_agree": {
+  "first": 0.6566953125,
+  "last": 0.4144831091761589,
+  "min": 0.30535546875,
+  "max": 0.6566953125
+ }
+}

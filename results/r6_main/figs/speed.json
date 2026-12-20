@@ -1,0 +1,125 @@
+{
+ "checkpoint": "results/r6_main/best.pt",
+ "device": "cuda:0",
+ "precision": "bfloat16",
+ "pydes_rule": "atcs_best",
+ "days": 101,
+ "seed": 42,
+ "processes": 16,
+ "decisions_per_factory_day": 229.87128712871288,
+ "rollout_steps": 16,
+ "pydes": {
+  "1": {
+   "processes": 1,
+   "decisions": 23217,
+   "factory_days": 101,
+   "wall_s": 2.2868468029773794,
+   "decisions_per_s": 10152.407222806718,
+   "factory_days_per_s": 44.16561698339486,
+   "per_process_s": [
+    2.2862533500010613
+   ]
+  },
+  "16": {
+   "processes": 16,
+   "decisions": 370796,
+   "factory_days": 1616,
+   "wall_s": 3.5044215790112503,
+   "decisions_per_s": 105808.04610403572,
+   "factory_days_per_s": 461.13173417221793,
+   "per_process_s": [
+    3.113990461017238,
+    3.4179638359928504,
+    3.3057924199965782,
+    3.215304454002762,
+    3.4425950400182046,
+    3.1024173220212106,
+    3.31587998001487,
+    3.418322106008418,
+    3.3960897849756293,
+    3.2649242040060926,
+    3.3274300770135596,
+    3.344055613008095,
+    3.492979781993199,
+    3.4349994259828236,
+    3.4128526500135195,
+    3.4216434370027855
+   ]
+  }
+ },
+ "model": [
+  {
+   "factories": 1,
+   "rollouts": 1024,
+   "seconds": 41.22143006324768,
+   "decisions_per_s": 397.4631635744169
+  },
+  {
+   "factories": 4,
+   "rollouts": 256,
+   "seconds": 10.67611813545227,
+   "decisions_per_s": 1534.640193385789
+  },
+  {
+   "factories": 16,
+   "rollouts": 64,
+   "seconds": 2.665067672729492,
+   "decisions_per_s": 6147.686292415959
+  },
+  {
+   "factories": 64,
+   "rollouts": 16,
+   "seconds": 0.6745853424072266,
+   "decisions_per_s": 24287.51259482522
+  },
+  {
+   "factories": 256,
+   "rollouts": 4,
+   "seconds": 0.16710805892944336,
+   "decisions_per_s": 98044.34391113165
+  },
+  {
+   "factories": 1024,
+   "rollouts": 1,
+   "seconds": 0.05232977867126465,
+   "decisions_per_s": 313091.32994664833
+  },
+  {
+   "factories": 4096,
+   "rollouts": 1,
+   "seconds": 0.1579887866973877,
+   "decisions_per_s": 414814.2496057514
+  },
+  {
+   "factories": 16384,
+   "rollouts": 1,
+   "seconds": 0.5608417987823486,
+   "decisions_per_s": 467411.66683571815
+  }
+ ],
+ "training": {
+  "collector_decisions_per_s": 256.82938403449407,
+  "updates_per_s": 7.986616885989281,
+  "imagination_starts": 1024,
+  "imagined_decisions_per_s": 122674.43536879536
+ },
+ "model_factory_days_per_s": [
+  1.7290683344538962,
+  6.6760847453144105,
+  26.744037366326907,
+  105.65700874692455,
+  426.51844489056714,
+  1362.028872145905,
+  1804.5500801215012,
+  2033.3625511654188
+ ],
+ "crossing_factories": {
+  "pydes_1": 26.542683249989796,
+  "pydes_16": 280.99618256137677,
+  "training_collector": 1.0
+ },
+ "peak_over_pydes": {
+  "1": 46.039491578480856,
+  "16": 4.409504704367241
+ }
+}

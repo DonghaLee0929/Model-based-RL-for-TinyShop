@@ -1,0 +1,451 @@
+{
+ "open": {
+  "dispatching_event_rate": 0.3943333333333333,
+  "dispatching_no_dispatch_rate": 0.08237342619876775,
+  "processing_time_rate": 0.339040694265275,
+  "setup_rate": 0.06778468394511551,
+  "breakdown_rate": 0.5128205128205128,
+  "denominators": {
+   "dispatch_events": 6000,
+   "busy_machine_intervals": 37330,
+   "operations": 8527,
+   "breakdowns": 78
+  },
+  "breakdown_starts": {
+   "real": 11,
+   "dream": 39
+  },
+  "type_counts": {
+   "dispatch_busy_machine": 1694,
+   "dispatch_empty_queue": 1104,
+   "no_dispatch": 3075,
+   "processing_time": 3133,
+   "setup_occurrence": 120,
+   "setup_time": 736,
+   "breakdown_occurrence": 37,
+   "repair_time": 21
+  },
+  "machine_interval_rate": {
+   "dispatching": 0.11335416666666666,
+   "processing_time": 0.06527083333333333,
+   "setup": 0.015770833333333335,
+   "breakdown": 0.0012083333333333334,
+   "any": 0.1755
+  },
+  "dispatching_event_rate_h1_15": 0.3943333333333333,
+  "machine_interval_rate_h1_15": {
+   "dispatching": 0.11335416666666666,
+   "processing_time": 0.06527083333333333,
+   "setup": 0.015770833333333335,
+   "breakdown": 0.0012083333333333334,
+   "any": 0.1755
+  },
+  "machine_interval_rate_by_step": {
+   "dispatching": [
+    0.0,
+    0.0281,
+    0.0394,
+    0.0575,
+    0.0688,
+    0.0806,
+    0.0941,
+    0.1081,
+    0.1288,
+    0.1406,
+    0.1537,
+    0.1787,
+    0.1934,
+    0.2081,
+    0.2203
+   ],
+   "processing_time": [
+    0.0316,
+    0.0437,
+    0.0534,
+    0.0587,
+    0.0572,
+    0.0641,
+    0.0603,
+    0.0622,
+    0.0709,
+    0.0706,
+    0.0778,
+    0.0775,
+    0.0819,
+    0.0813,
+    0.0878
+   ],
+   "setup": [
+    0.0028,
+    0.0078,
+    0.0094,
+    0.0097,
+    0.0116,
+    0.0122,
+    0.0125,
+    0.0172,
+    0.0156,
+    0.0187,
+    0.0194,
+    0.0203,
+    0.0234,
+    0.025,
+    0.0309
+   ],
+   "breakdown": [
+    0.0003,
+    0.0006,
+    0.0003,
+    0.0013,
+    0.0006,
+    0.0019,
+    0.0003,
+    0.0,
+    0.0009,
+    0.0003,
+    0.0019,
+    0.0022,
+    0.0022,
+    0.0025,
+    0.0028
+   ],
+   "any": [
+    0.0347,
+    0.0731,
+    0.0922,
+    0.1147,
+    0.1253,
+    0.1441,
+    0.1512,
+    0.1672,
+    0.1944,
+    0.2056,
+    0.2253,
+    0.25,
+    0.2697,
+    0.2797,
+    0.3053
+   ]
+  },
+  "asking_station_match": {
+   "h1": 0.8625,
+   "h1_15": 0.6203333333333334,
+   "by_step": [
+    0.863,
+    0.792,
+    0.745,
+    0.745,
+    0.735,
+    0.72,
+    0.645,
+    0.6,
+    0.605,
+    0.583,
+    0.527,
+    0.497,
+    0.398,
+    0.435,
+    0.415
+   ]
+  },
+  "asking_station_match_argmax": {
+   "h1": 0.905,
+   "h1_15": 0.6535
+  },
+  "mask_head": {
+   "entry_accuracy": 0.8827291666666667,
+   "valid_action_recall": 0.6086928358595673,
+   "empty_predicted_mask_share": 0.071
+  },
+  "dispatch_at_wrong_station_share": 0.30883333333333335,
+  "dispatching_event_rate_given_station": {
+   "match": 0.18422956353990838,
+   "mismatch": 0.864543982730707
+  }
+ },
+ "closed": {
+  "dispatching_event_rate": 0.15236661649105201,
+  "dispatching_no_dispatch_rate": 0.024522234712817965,
+  "processing_time_rate": 0.3651540089348695,
+  "setup_rate": 0.04161768163649189,
+  "breakdown_rate": 0.3125,
+  "denominators": {
+   "dispatch_events": 5979,
+   "busy_machine_intervals": 38251,
+   "operations": 8506,
+   "breakdowns": 48
+  },
+  "breakdown_starts": {
+   "real": 11,
+   "dream": 9
+  },
+  "type_counts": {
+   "dispatch_busy_machine": 401,
+   "dispatch_empty_queue": 702,
+   "no_dispatch": 938,
+   "processing_time": 6118,
+   "setup_occurrence": 33,
+   "setup_time": 402,
+   "breakdown_occurrence": 16,
+   "repair_time": 8
+  },
+  "machine_interval_rate": {
+   "dispatching": 0.03852083333333334,
+   "processing_time": 0.12745833333333334,
+   "setup": 0.008437499999999999,
+   "breakdown": 0.0005,
+   "any": 0.16660416666666666
+  },
+  "dispatching_event_rate_h1_15": 0.15236661649105201,
+  "machine_interval_rate_h1_15": {
+   "dispatching": 0.03852083333333334,
+   "processing_time": 0.12745833333333334,
+   "setup": 0.008437499999999999,
+   "breakdown": 0.0005,
+   "any": 0.16660416666666666
+  },
+  "machine_interval_rate_by_step": {
+   "dispatching": [
+    0.0006,
+    0.0206,
+    0.0238,
+    0.0297,
+    0.0291,
+    0.0359,
+    0.0406,
+    0.045,
+    0.0456,
+    0.0462,
+    0.0472,
+    0.0519,
+    0.0469,
+    0.0572,
+    0.0575
+   ],
+   "processing_time": [
+    0.0312,
+    0.0409,
+    0.0578,
+    0.0759,
+    0.0834,
+    0.0984,
+    0.1237,
+    0.1334,
+    0.1525,
+    0.1625,
+    0.1787,
+    0.1897,
+    0.1881,
+    0.1944,
+    0.2009
+   ],
+   "setup": [
+    0.0041,
+    0.0081,
+    0.0072,
+    0.0103,
+    0.0066,
+    0.0072,
+    0.01,
+    0.0103,
+    0.0112,
+    0.0116,
+    0.0097,
+    0.0056,
+    0.0053,
+    0.0094,
+    0.01
+   ],
+   "breakdown": [
+    0.0006,
+    0.0003,
+    0.0,
+    0.0006,
+    0.0,
+    0.0003,
+    0.0006,
+    0.0006,
+    0.0006,
+    0.0013,
+    0.0006,
+    0.0003,
+    0.0006,
+    0.0006,
+    0.0003
+   ],
+   "any": [
+    0.0362,
+    0.0631,
+    0.0825,
+    0.1087,
+    0.1125,
+    0.1322,
+    0.1641,
+    0.1806,
+    0.1988,
+    0.2122,
+    0.2275,
+    0.2394,
+    0.2325,
+    0.2503,
+    0.2584
+   ]
+  },
+  "empty_predicted_mask_share": 0.06339285522699356
+ },
+ "real": {
+  "dispatching_event_rate": 0.0,
+  "dispatching_no_dispatch_rate": 0.0,
+  "processing_time_rate": 0.0,
+  "setup_rate": 0.0,
+  "breakdown_rate": 0.0,
+  "denominators": {
+   "dispatch_events": 6000,
+   "busy_machine_intervals": 37974,
+   "operations": 8527,
+   "breakdowns": 50
+  },
+  "breakdown_starts": {
+   "real": 11,
+   "dream": 11
+  },
+  "type_counts": {
+   "dispatch_busy_machine": 0,
+   "dispatch_empty_queue": 0,
+   "no_dispatch": 0,
+   "processing_time": 0,
+   "setup_occurrence": 0,
+   "setup_time": 0,
+   "breakdown_occurrence": 0,
+   "repair_time": 0
+  },
+  "machine_interval_rate": {
+   "dispatching": 0.0,
+   "processing_time": 0.0,
+   "setup": 0.0,
+   "breakdown": 0.0,
+   "any": 0.0
+  },
+  "dispatching_event_rate_h1_15": 0.0,
+  "machine_interval_rate_h1_15": {
+   "dispatching": 0.0,
+   "processing_time": 0.0,
+   "setup": 0.0,
+   "breakdown": 0.0,
+   "any": 0.0
+  },
+  "machine_interval_rate_by_step": {
+   "dispatching": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "processing_time": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "setup": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "breakdown": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "any": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "windows": 400,
+ "context": 16,
+ "horizon": 15,
+ "imag_horizon": 15,
+ "trajectories": [
+  [
+   "atcs_best",
+   42,
+   10
+  ],
+  [
+   "atcs_best",
+   7,
+   10
+  ],
+  [
+   "ws_default",
+   123,
+   10
+  ],
+  [
+   "random",
+   5,
+   10
+  ]
+ ]
+}

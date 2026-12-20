@@ -1,0 +1,16 @@
+{
+ "checkpoint": "best.pt",
+ "window": "observed",
+ "seed": 42,
+ "start": 1893,
+ "context": 16,
+ "horizon": 15,
+ "seconds": 43.0,
+ "real_hours": 4.015875244140625,
+ "dream_hours": 3.496396497885386,
+ "state_match": 0.6583333333333333,
+ "no_change_baseline": 0.6333333333333333,
+ "dream_violations": 54,
+ "real_violations": 0,
+ "mp4": "results/r7_main/video/factory_observed.mp4"
+}

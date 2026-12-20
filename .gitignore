@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------- Python / tools
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/
+
+# Claude Code local state
+.claude/scheduled_tasks.lock
+.claude/settings.local.json
+
+# Windows download marks (WSL copies)
+*:Zone.Identifier
+
+# ---------------------------------------------------------------- model files and training data
+# Checkpoints (best.pt, latest.pt, snapshots/update_*.pt), 0.5 GB each
+*.pt
+*.pth
+*.ckpt
+results/*/snapshots/
+# Collected episodes (results/<run>/data/ep_*.npz), 1-2.5 GB per run
+results/*/data/
+
+# Run-time files of the training watchdog
+results/*/heartbeat.json
+results/*/watchdog.lock
+results/*/watchdog.pid
+results/*/watchdog.out
+*.pid
+*.out
+
+# Test runs, not results
+results/check_gantt/
+
+# ---------------------------------------------------------------- video build
+# Per-scene renders; video/make_video.py rebuilds them. The final video stays.
+video/build/
+
+# ---------------------------------------------------------------- material we may not redistribute
+# Papers, course handouts and the lab template belong to their authors.
+Papers/
+/IE532 HW2-TinyShop.pdf
+/IE532 Term project.pdf
+/Learning per-machine linear dispatching rule for heterogeneous multi-machines control.pdf
+templates/
+# HW2 solution (course homework); delete this line to publish it.
+hw2/
+
+# Internal working notes (Korean): plan and decision log, not published
+/project_plan.md
+/direction_notes.md
+
+# ---------------------------------------------------------------- not published: video and poster production
+# The public repository keeps the factory video (viz/factory_movie.py, results/*/video/factory_*) and PNG figures.
+video/
+viz/poster.py
+viz/speed_race.py
+scripts/make_poster.py
+results/report/poster/
+results/poster_qa/
+results/*/video/speed_race.*
+# figures are published as PNG only
+*.pdf

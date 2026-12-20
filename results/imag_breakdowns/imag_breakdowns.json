@@ -1,0 +1,420 @@
+{
+ "r7_main": {
+  "label": "Model-based RL",
+  "checkpoint": "results/r7_main:best.pt",
+  "updates": 240000,
+  "horizon": 15,
+  "seeds": [
+   8001,
+   8002,
+   8003,
+   8004,
+   8005
+  ],
+  "days": 101,
+  "totals": {
+   "decisions": 115835,
+   "windows": 114861,
+   "real_breakdowns": 4245,
+   "imagined_breakdowns": 5749,
+   "real_repair_ends": 4232,
+   "imagined_repair_ends": 3630,
+   "real_breakdowns_by_machine": [
+    1035,
+    1020,
+    0,
+    0,
+    1110,
+    1080,
+    0,
+    0
+   ],
+   "imagined_breakdowns_by_machine": [
+    253,
+    2324,
+    0,
+    0,
+    2199,
+    973,
+    0,
+    0
+   ]
+  },
+  "per_1000_windows": {
+   "real_breakdowns": 36.957714106615825,
+   "imagined_breakdowns": 50.051801742976295,
+   "real_repair_ends": 36.84453382784409,
+   "imagined_repair_ends": 31.60341630318385
+  },
+  "imagined_over_real": {
+   "breakdowns": 1.3542991755005889,
+   "repair_ends": 0.8577504725897921
+  },
+  "per_seed": [
+   {
+    "seed": 8001,
+    "decisions": 23078,
+    "windows": 22885,
+    "real_breakdowns": 885,
+    "imagined_breakdowns": 1086,
+    "real_repair_ends": 885,
+    "imagined_repair_ends": 765,
+    "real_breakdowns_by_machine": [
+     210,
+     195,
+     0,
+     0,
+     255,
+     225,
+     0,
+     0
+    ],
+    "imagined_breakdowns_by_machine": [
+     40,
+     542,
+     0,
+     0,
+     318,
+     186,
+     0,
+     0
+    ],
+    "real_breakdowns_per_1000": 38.67161896438715,
+    "imagined_breakdowns_per_1000": 47.45466462748525
+   },
+   {
+    "seed": 8002,
+    "decisions": 23122,
+    "windows": 22925,
+    "real_breakdowns": 810,
+    "imagined_breakdowns": 1196,
+    "real_repair_ends": 810,
+    "imagined_repair_ends": 638,
+    "real_breakdowns_by_machine": [
+     195,
+     210,
+     0,
+     0,
+     210,
+     195,
+     0,
+     0
+    ],
+    "imagined_breakdowns_by_machine": [
+     57,
+     414,
+     0,
+     0,
+     464,
+     261,
+     0,
+     0
+    ],
+    "real_breakdowns_per_1000": 35.33260632497274,
+    "imagined_breakdowns_per_1000": 52.1701199563795
+   },
+   {
+    "seed": 8003,
+    "decisions": 23184,
+    "windows": 22991,
+    "real_breakdowns": 810,
+    "imagined_breakdowns": 1352,
+    "real_repair_ends": 810,
+    "imagined_repair_ends": 719,
+    "real_breakdowns_by_machine": [
+     210,
+     210,
+     0,
+     0,
+     180,
+     210,
+     0,
+     0
+    ],
+    "imagined_breakdowns_by_machine": [
+     42,
+     465,
+     0,
+     0,
+     665,
+     180,
+     0,
+     0
+    ],
+    "real_breakdowns_per_1000": 35.23117741725023,
+    "imagined_breakdowns_per_1000": 58.80561959027445
+   },
+   {
+    "seed": 8004,
+    "decisions": 23277,
+    "windows": 23083,
+    "real_breakdowns": 870,
+    "imagined_breakdowns": 1054,
+    "real_repair_ends": 857,
+    "imagined_repair_ends": 773,
+    "real_breakdowns_by_machine": [
+     195,
+     210,
+     0,
+     0,
+     225,
+     240,
+     0,
+     0
+    ],
+    "imagined_breakdowns_by_machine": [
+     71,
+     420,
+     0,
+     0,
+     364,
+     199,
+     0,
+     0
+    ],
+    "real_breakdowns_per_1000": 37.69007494693064,
+    "imagined_breakdowns_per_1000": 45.66130918858034
+   },
+   {
+    "seed": 8005,
+    "decisions": 23174,
+    "windows": 22977,
+    "real_breakdowns": 870,
+    "imagined_breakdowns": 1061,
+    "real_repair_ends": 870,
+    "imagined_repair_ends": 735,
+    "real_breakdowns_by_machine": [
+     225,
+     195,
+     0,
+     0,
+     240,
+     210,
+     0,
+     0
+    ],
+    "imagined_breakdowns_by_machine": [
+     43,
+     483,
+     0,
+     0,
+     388,
+     147,
+     0,
+     0
+    ],
+    "real_breakdowns_per_1000": 37.86395090742917,
+    "imagined_breakdowns_per_1000": 46.1766113940027
+   }
+  ]
+ },
+ "r6_main": {
+  "label": "DreamerV3",
+  "checkpoint": "results/r6_main:best.pt",
+  "updates": 220000,
+  "horizon": 15,
+  "seeds": [
+   8001,
+   8002,
+   8003,
+   8004,
+   8005
+  ],
+  "days": 101,
+  "totals": {
+   "decisions": 115809,
+   "windows": 114842,
+   "real_breakdowns": 4230,
+   "imagined_breakdowns": 693,
+   "real_repair_ends": 4219,
+   "imagined_repair_ends": 2905,
+   "real_breakdowns_by_machine": [
+    1035,
+    1020,
+    0,
+    0,
+    1110,
+    1065,
+    0,
+    0
+   ],
+   "imagined_breakdowns_by_machine": [
+    136,
+    263,
+    0,
+    0,
+    174,
+    120,
+    0,
+    0
+   ]
+  },
+  "per_1000_windows": {
+   "real_breakdowns": 36.833214329252364,
+   "imagined_breakdowns": 6.034377666707302,
+   "real_repair_ends": 36.73743055676495,
+   "imagined_repair_ends": 25.295623552358894
+  },
+  "imagined_over_real": {
+   "breakdowns": 0.16382978723404254,
+   "repair_ends": 0.6885517895235838
+  },
+  "per_seed": [
+   {
+    "seed": 8001,
+    "decisions": 23081,
+    "windows": 22888,
+    "real_breakdowns": 885,
+    "imagined_breakdowns": 131,
+    "real_repair_ends": 874,
+    "imagined_repair_ends": 596,
+    "real_breakdowns_by_machine": [
+     210,
+     195,
+     0,
+     0,
+     255,
+     225,
+     0,
+     0
+    ],
+    "imagined_breakdowns_by_machine": [
+     23,
+     47,
+     0,
+     0,
+     36,
+     25,
+     0,
+     0
+    ],
+    "real_breakdowns_per_1000": 38.66655015728766,
+    "imagined_breakdowns_per_1000": 5.723523243621112
+   },
+   {
+    "seed": 8002,
+    "decisions": 23107,
+    "windows": 22913,
+    "real_breakdowns": 810,
+    "imagined_breakdowns": 129,
+    "real_repair_ends": 810,
+    "imagined_repair_ends": 537,
+    "real_breakdowns_by_machine": [
+     195,
+     210,
+     0,
+     0,
+     210,
+     195,
+     0,
+     0
+    ],
+    "imagined_breakdowns_by_machine": [
+     30,
+     46,
+     0,
+     0,
+     31,
+     22,
+     0,
+     0
+    ],
+    "real_breakdowns_per_1000": 35.35111072317025,
+    "imagined_breakdowns_per_1000": 5.629991707764152
+   },
+   {
+    "seed": 8003,
+    "decisions": 23172,
+    "windows": 22986,
+    "real_breakdowns": 810,
+    "imagined_breakdowns": 133,
+    "real_repair_ends": 810,
+    "imagined_repair_ends": 527,
+    "real_breakdowns_by_machine": [
+     210,
+     210,
+     0,
+     0,
+     180,
+     210,
+     0,
+     0
+    ],
+    "imagined_breakdowns_by_machine": [
+     31,
+     46,
+     0,
+     0,
+     32,
+     24,
+     0,
+     0
+    ],
+    "real_breakdowns_per_1000": 35.23884103367267,
+    "imagined_breakdowns_per_1000": 5.786130688245018
+   },
+   {
+    "seed": 8004,
+    "decisions": 23281,
+    "windows": 23083,
+    "real_breakdowns": 855,
+    "imagined_breakdowns": 150,
+    "real_repair_ends": 855,
+    "imagined_repair_ends": 625,
+    "real_breakdowns_by_machine": [
+     195,
+     210,
+     0,
+     0,
+     225,
+     225,
+     0,
+     0
+    ],
+    "imagined_breakdowns_by_machine": [
+     24,
+     57,
+     0,
+     0,
+     43,
+     26,
+     0,
+     0
+    ],
+    "real_breakdowns_per_1000": 37.04024606853529,
+    "imagined_breakdowns_per_1000": 6.498288783953559
+   },
+   {
+    "seed": 8005,
+    "decisions": 23168,
+    "windows": 22972,
+    "real_breakdowns": 870,
+    "imagined_breakdowns": 150,
+    "real_repair_ends": 870,
+    "imagined_repair_ends": 620,
+    "real_breakdowns_by_machine": [
+     225,
+     195,
+     0,
+     0,
+     240,
+     210,
+     0,
+     0
+    ],
+    "imagined_breakdowns_by_machine": [
+     28,
+     67,
+     0,
+     0,
+     32,
+     23,
+     0,
+     0
+    ],
+    "real_breakdowns_per_1000": 37.87219223402403,
+    "imagined_breakdowns_per_1000": 6.52968831621104
+   }
+  ]
+ }
+}

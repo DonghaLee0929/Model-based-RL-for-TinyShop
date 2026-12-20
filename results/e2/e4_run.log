@@ -1,0 +1,55 @@
+atcs_best: 20 runs in 8 s
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'state': (311,), 'mask': (17,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'state': (311,)}
+    23,106,048: rssm
+     3,157,521: actor
+     3,279,615: value
+     2,753,279: reward
+     2,622,977: cont
+       695,296: encoder
+     3,308,343: decoder
+Optimizer has: 38923079 parameters.
+ShopDreamer: 47,747,152 trainable parameters
+r7: 20 runs in 155 s
+E4, seeds 9001-9020 (n=20), 101 days; mean over seeds. Same runs as E2 (max |tardy difference| per seed: {'r7': 0.0, 'atcs_best': 0.0}).
+
+| | r7 best.pt | ATCS best |
+|---|---|---|
+| HW2 tardy (min/job) | 25.27 | 39.12 |
+| late share | 21.4% | 17.2% |
+| mean lateness of late jobs (h) | 1.78 | 3.63 |
+| lateness of late jobs, median / 90th / 99th pct (h) | 1.11 / 4.26 / 9.55 | 2.31 / 8.76 / 18.35 |
+| worst lateness (h) | 13.67 | 23.50 |
+| mean flow time of finished jobs (h) | 18.65 | 17.09 |
+| setups per day, all | 44.0 | 39.9 |
+| ATCS agreement, same (sub-queue, machine) | 57.8% | 100% |
+| ATCS agreement, same sub-queue | 58.8% | 100% |
+
+By station (S0-S3): r7 / ATCS
+
+| | S0 | S1 | S2 | S3 |
+|---|---|---|---|---|
+| decisions per run (r7) | 5809 | 5777 | 5799 | 5769 |
+| ATCS agreement (r7), same pair / same sub-queue | 55% / 57% | 55% / 56% | 64% / 66% | 57% / 57% |
+| setups per day | 0.0 / 0.0 | 31.7 / 28.5 | 0.0 / 0.0 | 12.3 / 11.4 |
+| mean queue length (jobs) | 3.96 / 3.27 | 4.54 / 2.65 | 2.63 / 3.73 | 3.57 / 3.24 |
+| machine time idle | 4.1% / 4.1% | 2.0% / 3.0% | 5.9% / 5.8% | 0.9% / 2.2% |
+| machine time work | 91.9% / 91.9% | 87.0% / 87.1% | 90.9% / 90.9% | 82.0% / 82.0% |
+| machine time setup | 0.0% / 0.0% | 11.0% / 9.9% | 0.0% / 0.0% | 17.1% / 15.8% |
+| machine time repair | 4.0% / 4.0% | 0.0% / 0.0% | 3.3% / 3.3% | 0.0% / 0.0% |
+| repairs per run | 27.2 / 27.2 | 0.0 / 0.0 | 30.4 / 30.4 | 0.0 / 0.0 |
+
+By job type (0-3): r7 / ATCS
+
+| | type 0 | type 1 | type 2 | type 3 |
+|---|---|---|---|---|
+| jobs per run | 727 / 727 | 709 / 709 | 716 / 716 | 733 / 732 |
+| late share | 21.5% / 6.5% | 23.9% / 28.7% | 15.4% / 4.1% | 24.6% / 29.3% |
+| mean lateness of late jobs (h) | 1.40 / 2.02 | 1.67 / 3.28 | 1.20 / 1.39 | 2.56 / 4.60 |
+| share of S0 dispatches | 25% / 25% | 25% / 25% | 25% / 25% | 25% / 25% |
+| share of S1 dispatches | 25% / 25% | 25% / 25% | 25% / 25% | 25% / 25% |
+| share of S2 dispatches | 25% / 25% | 25% / 25% | 25% / 25% | 25% / 25% |
+| share of S3 dispatches | 25% / 25% | 25% / 25% | 25% / 25% | 25% / 25% |
+

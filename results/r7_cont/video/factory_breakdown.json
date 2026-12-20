@@ -1,0 +1,42 @@
+{
+ "checkpoint": "best.pt",
+ "window": "breakdown",
+ "seed": 42,
+ "start": 15149,
+ "context": 16,
+ "horizon": 15,
+ "seconds": 32.1,
+ "real_hours": 4.050706227620442,
+ "dream_hours": 4.018912277619044,
+ "state_match": 0.9583333333333334,
+ "no_change_baseline": 0.6666666666666666,
+ "r2": [
+  0.9637,
+  0.9668,
+  0.9097,
+  0.9155,
+  0.9219,
+  0.9211,
+  0.6272,
+  0.8605,
+  0.8918,
+  0.8687,
+  0.899,
+  0.8958,
+  0.8872,
+  0.5118,
+  0.3355
+ ],
+ "r2_values": 327,
+ "drawing": {
+  "id": "a8e1e043eae77e7c",
+  "files": [
+   "viz/factory_movie.py",
+   "viz/decode.py",
+   "viz/style.py"
+  ]
+ },
+ "dream_violations": 4,
+ "real_violations": 0,
+ "mp4": "results/r7_cont/video/factory_breakdown.mp4"
+}

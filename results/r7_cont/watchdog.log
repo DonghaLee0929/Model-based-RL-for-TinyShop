@@ -1,0 +1,55 @@
+2026-12-20 03:00:33 watchdog pid 1633888 on /home/msslab10/projects/IE532_Term_Project/results/r7_cont, hang limit 25.0 min
+2026-12-20 03:00:33 started pid 1633889 (resume)
+2026-12-20 03:10:34 running: update 251873, 3.12 updates/s since this start, phase train
+2026-12-20 03:20:34 running: update 255504, 4.59 updates/s since this start, phase train
+2026-12-20 03:30:34 running: update 259160, 5.09 updates/s since this start, phase train
+2026-12-20 03:40:34 running: update 262157, 5.06 updates/s since this start, phase train
+2026-12-20 03:50:34 running: update 265751, 5.25 updates/s since this start, phase train
+2026-12-20 04:00:34 running: update 269396, 5.39 updates/s since this start, phase train
+2026-12-20 04:10:34 running: update 272451, 5.34 updates/s since this start, phase train
+2026-12-20 04:20:35 running: update 276012, 5.42 updates/s since this start, phase train
+2026-12-20 04:30:35 running: update 279576, 5.48 updates/s since this start, phase train
+2026-12-20 04:40:35 running: update 282636, 5.44 updates/s since this start, phase train
+2026-12-20 04:50:35 running: update 286232, 5.49 updates/s since this start, phase train
+2026-12-20 05:00:35 running: update 289889, 5.54 updates/s since this start, phase train
+2026-12-20 05:10:35 running: update 292911, 5.50 updates/s since this start, phase train
+2026-12-20 05:20:35 running: update 296515, 5.54 updates/s since this start, phase train
+2026-12-20 05:30:36 running: update 300000, 5.55 updates/s since this start, phase validation
+2026-12-20 05:40:36 running: update 303207, 5.54 updates/s since this start, phase train
+2026-12-20 05:50:36 running: update 306746, 5.56 updates/s since this start, phase train
+2026-12-20 06:00:36 running: update 310000, 5.55 updates/s since this start, phase validation
+2026-12-20 06:10:36 running: update 313466, 5.57 updates/s since this start, phase train
+2026-12-20 06:20:36 running: update 317091, 5.59 updates/s since this start, phase train
+2026-12-20 06:30:36 running: update 320180, 5.57 updates/s since this start, phase train
+2026-12-20 06:40:37 running: update 323702, 5.58 updates/s since this start, phase train
+2026-12-20 06:50:37 running: update 327338, 5.60 updates/s since this start, phase train
+2026-12-20 07:00:37 running: update 330460, 5.59 updates/s since this start, phase train
+2026-12-20 07:10:37 running: update 333987, 5.60 updates/s since this start, phase train
+2026-12-20 07:20:37 running: update 337592, 5.61 updates/s since this start, phase train
+2026-12-20 07:30:37 running: update 340733, 5.60 updates/s since this start, phase train
+2026-12-20 07:40:37 running: update 344353, 5.61 updates/s since this start, phase train
+2026-12-20 07:50:38 running: update 347865, 5.62 updates/s since this start, phase train
+2026-12-20 08:00:38 running: update 351167, 5.62 updates/s since this start, phase train
+2026-12-20 08:10:38 running: update 354704, 5.63 updates/s since this start, phase train
+2026-12-20 08:20:38 running: update 358290, 5.64 updates/s since this start, phase train
+2026-12-20 08:30:38 running: update 361383, 5.62 updates/s since this start, phase train
+2026-12-20 08:40:38 running: update 365006, 5.64 updates/s since this start, phase train
+2026-12-20 08:50:38 running: update 368612, 5.65 updates/s since this start, phase train
+2026-12-20 09:00:38 running: update 371601, 5.63 updates/s since this start, phase train
+2026-12-20 09:10:39 running: update 375616, 5.66 updates/s since this start, phase train
+2026-12-20 09:20:39 running: update 379464, 5.68 updates/s since this start, phase train
+2026-12-20 09:30:39 running: update 382685, 5.67 updates/s since this start, phase train
+2026-12-20 09:40:39 running: update 386486, 5.69 updates/s since this start, phase train
+2026-12-20 09:50:39 running: update 390000, 5.69 updates/s since this start, phase validation
+2026-12-20 09:51:40 exit code 143 at update 390091 (heartbeat {'time': 1797727895.8496041, 'updates': 390091, 'phase': 'train', 'pid': 1633889}); restarting with --resume in 30 s
+2026-12-20 09:52:10 started pid 1784050 (resume)
+2026-12-20 10:02:10 running: update 391900, 3.17 updates/s since this start, phase train
+2026-12-20 10:12:10 running: update 395572, 4.64 updates/s since this start, phase train
+2026-12-20 10:22:11 running: update 399253, 5.14 updates/s since this start, phase train
+2026-12-20 10:32:11 running: update 402309, 5.13 updates/s since this start, phase train
+2026-12-20 10:42:11 running: update 405901, 5.30 updates/s since this start, phase train
+2026-12-20 10:52:11 running: update 409739, 5.48 updates/s since this start, phase train
+2026-12-20 11:02:11 running: update 412872, 5.44 updates/s since this start, phase train
+2026-12-20 11:12:11 running: update 416587, 5.54 updates/s since this start, phase train
+2026-12-20 11:22:11 running: update 420000, 5.55 updates/s since this start, phase validation
+2026-12-20 11:22:55 training finished at update 420000

@@ -1,0 +1,82 @@
+{
+ "checkpoint": "results/r7_cont/best.pt",
+ "device": "cuda:0",
+ "compiled": true,
+ "batch_size": 16,
+ "batch_length": 64,
+ "imagination_starts": 1024,
+ "imag_steps": 16,
+ "timed_calls": 500,
+ "logged": {
+  "wall_s": 73993.0,
+  "processes": [
+   [
+    "2026-12-19 09:05:45",
+    "2026-12-19 21:17:35"
+   ],
+   [
+    "2026-12-20 03:00:33",
+    "2026-12-20 09:51:15"
+   ],
+   [
+    "2026-12-20 09:52:10",
+    "2026-12-20 11:22:51"
+   ]
+  ],
+  "validation_s": 3938.6603219509125,
+  "update_loop_s": 70054.33967804909,
+  "updates": 420000,
+  "log_every": 500,
+  "learner_wait_share_median": 0.0013562825810237134,
+  "collector_decisions_per_s_median": 198.18555888297766
+ },
+ "per_update_logged_s": 0.16679604685249783,
+ "measured_s": {
+  "full_update": 0.1316832014854299,
+  "world_model": 0.061021976012852974,
+  "imagination": 0.04335710848681629,
+  "policy_value": 0.02730411698576063
+ },
+ "measured_spread_s": {
+  "full_update": [
+   0.1282952429057332,
+   0.17278833389573267
+  ],
+  "world_model": [
+   0.06038457912218291,
+   0.06239539690141101
+  ],
+  "imagination": [
+   0.042621732797124424,
+   0.04491392862400971
+  ]
+ },
+ "training_hours": {
+  "world_model": 7.119230534832847,
+  "imagination": 5.0583293234619005,
+  "policy_value": 3.1854803150054067,
+  "other": 4.096498626157926,
+  "validation": 1.0940723116530313
+ },
+ "training_shares": {
+  "world_model": 0.34637371001849165,
+  "imagination": 0.24610416613007774,
+  "policy_value": 0.15498397326800462,
+  "other": 0.19930797581080015,
+  "validation": 0.05323017477262596
+ },
+ "imagined_decisions": 6451200000.0,
+ "imagination_hours": 5.0583293234619005,
+ "pydes_policy_cpu": {
+  "decisions_per_s": 458.5506067133073,
+  "processes": 16,
+  "hours": 3907.965606771916,
+  "days": 162.83190028216316
+ },
+ "pydes_training_collector": {
+  "decisions_per_s": 198.18555888297766,
+  "hours": 9042.031165641689,
+  "days": 376.7512985684037
+ },
+ "pydes_over_imagination": 772.5803040631843
+}

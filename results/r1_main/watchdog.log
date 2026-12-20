@@ -1,0 +1,28 @@
+2026-12-17 23:12:17 watchdog pid 452923 on /home/msslab10/projects/IE532_Term_Project/results/r1_main, hang limit 25.0 min
+2026-12-17 23:12:17 started pid 452925 (new run)
+2026-12-17 23:22:17 running: update 2762, 4.60 updates/s since this start, phase train
+2026-12-17 23:32:17 running: update 7546, 6.29 updates/s since this start, phase train
+2026-12-17 23:42:18 running: update 11952, 6.64 updates/s since this start, phase train
+2026-12-17 23:52:18 running: update 16616, 6.92 updates/s since this start, phase train
+2026-12-18 00:02:18 running: update 20956, 6.98 updates/s since this start, phase train
+2026-12-18 00:12:18 running: update 25804, 7.17 updates/s since this start, phase train
+2026-12-18 00:22:18 running: update 30122, 7.17 updates/s since this start, phase train
+2026-12-18 00:32:18 running: update 34956, 7.28 updates/s since this start, phase train
+2026-12-18 00:42:18 running: update 39660, 7.34 updates/s since this start, phase train
+2026-12-18 00:52:18 running: update 44001, 7.33 updates/s since this start, phase train
+2026-12-18 01:02:18 running: update 48809, 7.39 updates/s since this start, phase train
+2026-12-18 01:12:19 running: update 53135, 7.38 updates/s since this start, phase train
+2026-12-18 01:22:19 running: update 57947, 7.43 updates/s since this start, phase train
+2026-12-18 01:32:19 running: update 62181, 7.40 updates/s since this start, phase train
+2026-12-18 01:42:19 running: update 67024, 7.45 updates/s since this start, phase train
+2026-12-18 01:52:19 running: update 71212, 7.42 updates/s since this start, phase train
+2026-12-18 02:02:19 running: update 76019, 7.45 updates/s since this start, phase train
+2026-12-18 02:12:19 running: update 80364, 7.44 updates/s since this start, phase train
+2026-12-18 02:22:19 running: update 85171, 7.47 updates/s since this start, phase train
+2026-12-18 02:32:20 running: update 89870, 7.49 updates/s since this start, phase train
+2026-12-18 02:42:20 running: update 94249, 7.48 updates/s since this start, phase train
+2026-12-18 02:52:20 running: update 99049, 7.50 updates/s since this start, phase train
+2026-12-18 03:02:20 running: update 103361, 7.49 updates/s since this start, phase train
+2026-12-18 03:12:20 running: update 108164, 7.51 updates/s since this start, phase train
+2026-12-18 03:17:29 stopping pid 452925: the watchdog was asked to stop
+2026-12-18 03:17:32 watchdog stopped; continue later with the same command

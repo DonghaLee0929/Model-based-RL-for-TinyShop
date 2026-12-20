@@ -1,0 +1,20 @@
+{
+ "updates": 250000,
+ "imagination_starts": 1024,
+ "imag_horizon": 15,
+ "episode_days": 101,
+ "real_decisions": 8000912,
+ "real_factory_days": 35279.52382152756,
+ "real_minutes_per_decision": 6.34959043456542,
+ "stored_episodes": 496,
+ "stored_decisions": 7933950,
+ "imagined_decisions": 3840000000,
+ "imagined_factory_days": 16575514.870185295,
+ "imagined_minutes_per_decision": 6.2158180763194855,
+ "piece_minutes": 93.23727114479229,
+ "ratio_decisions": 479.9452862373689,
+ "ratio_factory_days": 469.83386040122565,
+ "wall_hours": 9.277777777777779,
+ "first_row": "2026-12-18 19:11:03",
+ "last_row": "2026-12-19 04:27:43"
+}

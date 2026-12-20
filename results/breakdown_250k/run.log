@@ -1,0 +1,179 @@
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'state': (311,), 'mask': (17,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'state': (311,)}
+    23,106,048: rssm
+     3,157,521: actor
+     3,279,615: value
+     2,753,279: reward
+     2,622,977: cont
+       695,296: encoder
+     3,308,343: decoder
+Optimizer has: 38923079 parameters.
+ShopDreamer: 47,747,152 trainable parameters
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'state': (311,), 'mask': (17,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'state': (311,)}
+    23,106,048: rssm
+     3,157,521: actor
+     3,279,615: value
+     2,753,279: reward
+     2,622,977: cont
+       695,296: encoder
+     3,308,343: decoder
+Optimizer has: 38923079 parameters.
+ShopDreamer: 44,307,543 trainable parameters
+{
+ "seeds": [
+  9001,
+  9002,
+  9003,
+  9004,
+  9005,
+  9006,
+  9007,
+  9008,
+  9009,
+  9010,
+  9011,
+  9012,
+  9013,
+  9014,
+  9015,
+  9016,
+  9017,
+  9018,
+  9019,
+  9020
+ ],
+ "days": 101,
+ "window_h": [
+  -24.0,
+  24.0
+ ],
+ "sources": {
+  "model": "results/r7_main:best.pt",
+  "dreamerv3": "results/r6_main:best.pt",
+  "atcs": "atcs_best"
+ },
+ "decisions_vs_e2_max_abs_diff": {
+  "model": 0,
+  "dreamerv3": 0,
+  "atcs": 0
+ },
+ "policies": {
+  "model": {
+   "label": "Model-based RL",
+   "breakdowns": 1143,
+   "per_seed_breakdowns_mean": 57.15,
+   "extra_overdue_h": {
+    "mean": 5.629271936687416,
+    "ci95": [
+     4.094467789878878,
+     7.164076083495954
+    ]
+   },
+   "overdue_jobs_day_before": 0.4031478047011053,
+   "overdue_jobs_day_after": 0.6377008020630809,
+   "peak_overdue_jobs": 0.8172578984424197,
+   "peak_hour": 11.5,
+   "extra_overdue_h_by_station": {
+    "station 1": {
+     "mean": 2.9579888975623416,
+     "lo": 0.49977885689322754,
+     "hi": 5.416198938231456
+    },
+    "station 3": {
+     "mean": 8.021509865964152,
+     "lo": 5.878695541644699,
+     "hi": 10.164324190283605
+    }
+   }
+  },
+  "dreamerv3": {
+   "label": "DreamerV3",
+   "breakdowns": 1144,
+   "per_seed_breakdowns_mean": 57.2,
+   "extra_overdue_h": {
+    "mean": 5.951117342343049,
+    "ci95": [
+     4.831034526606716,
+     7.071200158079382
+    ]
+   },
+   "overdue_jobs_day_before": 0.8736250678294318,
+   "overdue_jobs_day_after": 1.1215882904270589,
+   "peak_overdue_jobs": 1.2662933893205959,
+   "peak_hour": 23.5,
+   "extra_overdue_h_by_station": {
+    "station 1": {
+     "mean": 3.404301040361672,
+     "lo": 1.7327091537915502,
+     "hi": 5.075892926931794
+    },
+    "station 3": {
+     "mean": 8.257286924115254,
+     "lo": 6.167493724353541,
+     "hi": 10.347080123876967
+    }
+   }
+  },
+  "atcs": {
+   "label": "ATCS",
+   "breakdowns": 1144,
+   "per_seed_breakdowns_mean": 57.2,
+   "extra_overdue_h": {
+    "mean": 9.814918832065668,
+    "ci95": [
+     7.794705190598471,
+     11.835132473532866
+    ]
+   },
+   "overdue_jobs_day_before": 0.6183686881670416,
+   "overdue_jobs_day_after": 1.0273236395031111,
+   "peak_overdue_jobs": 1.2971606579216481,
+   "peak_hour": 13.5,
+   "extra_overdue_h_by_station": {
+    "station 1": {
+     "mean": 4.828863595476236,
+     "lo": 2.0836737090222575,
+     "hi": 7.574053481930214
+    },
+    "station 3": {
+     "mean": 14.35899985157314,
+     "lo": 11.177974797545977,
+     "hi": 17.5400249056003
+    }
+   }
+  }
+ },
+ "paired_extra": {
+  "model - atcs": {
+   "mean": -4.185646895378252,
+   "sd": 3.2729433200251727,
+   "ci95": [
+    -5.717431520545874,
+    -2.653862270210629
+   ],
+   "p_t": 1.637466874104186e-05,
+   "lower_on": 19,
+   "n": 20,
+   "rel_to_b": -0.4264576169192152
+  },
+  "model - dreamerv3": {
+   "mean": -0.32184540565563335,
+   "sd": 2.3931269820741607,
+   "ci95": [
+    -1.4418633096585656,
+    0.7981724983472988
+   ],
+   "p_t": 0.5546520465586611,
+   "lower_on": 10,
+   "n": 20,
+   "rel_to_b": -0.05408150892365327
+  }
+ },
+ "pdf": "results/breakdown_250k/f9_breakdown_response.pdf",
+ "png": "results/breakdown_250k/f9_breakdown_response.png"
+}

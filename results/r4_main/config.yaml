@@ -1,0 +1,234 @@
+seed: 0
+device: cuda:0
+logdir: /home/msslab10/projects/IE532_Term_Project/results/r4_main
+model_size: size50M
+batch_size: 16
+batch_length: 64
+env:
+  allow_wait: false
+  episode_days: ${eval.days}
+  reward_mode: accrual
+shop:
+  precision: bfloat16
+  expert: atcs_best
+model:
+  act_entropy: 0.0003
+  kl_free: 1.0
+  imag_horizon: 15
+  horizon: 333
+  lamb: 0.95
+  compile: true
+  log_grads: false
+  device: cuda:0
+  rep_loss: dreamer
+  lr: 4.0e-05
+  agc: 0.3
+  pmin: 0.001
+  eps: 1.0e-20
+  beta1: 0.9
+  beta2: 0.999
+  warmup: 1000
+  slow_target_update: 1
+  slow_target_fraction: 0.02
+  loss_scales:
+    barlow: 0.05
+    infonce: 1.0
+    recon: 1.0
+    rew: 1.0
+    con: 1.0
+    dyn: 1.0
+    rep: 0.1
+    policy: 1.0
+    value: 1.0
+    repval: 0.3
+    swav: 1.0
+    temp: 1.0
+    norm: 1.0
+  r2dreamer:
+    lambd: 0.0005
+  dreamer_pro:
+    warm_up: 1
+    num_prototypes: 2500
+    proto_dim: 32
+    temperature: 0.1
+    sinkhorn_eps: 0.05
+    sinkhorn_iters: 3
+    ema_update_every: 1
+    ema_update_fraction: 0.05
+    freeze_prototypes_iters: 10000
+    aug:
+      max_delta: 3.0
+      same_across_time: true
+      bilinear: true
+  rssm:
+    stoch: 32
+    deter: 4096
+    hidden: 512
+    discrete: 32
+    img_layers: 2
+    obs_layers: 1
+    dyn_layers: 1
+    blocks: 8
+    act: SiLU
+    norm: true
+    unimix_ratio: 0.01
+    initial: learned
+    device: cuda:0
+  encoder:
+    mlp_keys: .*
+    cnn_keys: $^
+    mlp:
+      shape: null
+      layers: 3
+      units: 512
+      act: SiLU
+      norm: true
+      device: cuda:0
+      outscale: null
+      symlog_inputs: true
+      name: mlp_encoder
+    cnn:
+      act: SiLU
+      norm: true
+      kernel_size: 5
+      minres: 4
+      depth: 32
+      mults:
+      - 2
+      - 3
+      - 4
+      - 4
+  decoder:
+    mlp_keys: state
+    cnn_keys: $^
+    mlp_dist:
+      name: symlog_mse
+    cnn_dist:
+      name: mse
+    mlp:
+      shape: null
+      layers: 3
+      units: 512
+      act: SiLU
+      norm: true
+      dist:
+        name: identity
+      device: cuda:0
+      outscale: 1.0
+      symlog_inputs: false
+      name: mlp_decoder
+    cnn:
+      depth: 32
+      units: 512
+      bspace: 8
+      mults:
+      - 2
+      - 3
+      - 4
+      - 4
+      act: SiLU
+      norm: true
+      kernel_size: 5
+      minres: 4
+      outscale: 1.0
+  reward:
+    shape:
+    - 255
+    layers: 1
+    units: 512
+    act: SiLU
+    norm: true
+    dist:
+      name: symexp_twohot
+      bin_num: 255
+    outscale: 0.0
+    device: cuda:0
+    symlog_inputs: false
+    name: reward
+  cont:
+    shape:
+    - 1
+    layers: 1
+    units: 512
+    act: SiLU
+    norm: true
+    dist:
+      name: binary
+    outscale: 1.0
+    device: cuda:0
+    symlog_inputs: false
+    name: cont
+  actor:
+    shape: null
+    layers: 3
+    units: 512
+    act: SiLU
+    norm: true
+    device: cuda:0
+    dist:
+      cont:
+        name: bounded_normal
+        min_std: 0.1
+        max_std: 1.0
+      disc:
+        name: onehot
+        unimix_ratio: 0.01
+      multi_disc:
+        name: multi_onehot
+        unimix_ratio: 0.01
+    outscale: 0.01
+    symlog_inputs: false
+    name: actor
+  critic:
+    shape:
+    - 255
+    layers: 3
+    units: 512
+    act: SiLU
+    norm: true
+    device: cuda:0
+    dist:
+      name: symexp_twohot
+      bin_num: 255
+    outscale: 0.0
+    symlog_inputs: false
+    name: value
+  deter: 4096
+  hidden: 512
+  discrete: 32
+  depth: 32
+  units: 512
+  act: SiLU
+  norm: true
+memory:
+  gpu_fraction: 0.9
+  reserve_gb: 12
+  min_free_gb: 8
+log_every: 500
+buffer_steps: 5000000
+collect:
+  processes: 16
+  max_processes: 16
+  train_seed_start: 1000
+dreamerv3:
+  updates: 250000
+  train_ratio: 32
+  parallel: true
+  actor_device: auto
+  actor_threads: 2
+  sync_every: 4
+  log_every: 500
+  save_every: 5000
+  stop_at: null
+validation:
+  seeds:
+  - 8001
+  - 8002
+  - 8003
+  - 8004
+  - 8005
+  days: ${eval.days}
+  every: 10000
+eval:
+  days: 101
+  seed: 42

@@ -1,0 +1,19 @@
+# Python 3.12. Install torch first with the CUDA build that matches the GPU driver, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+# Versions below are the ones used on the development PC (torch 2.11.0+cu126).
+numpy==2.0.2
+pandas==2.2.3
+scipy==1.14.1
+matplotlib==3.9.2
+openpyxl==3.1.5
+PyQt5==5.15.11          # imported by PyDES (DES.py)
+pyzmq==26.2.0           # imported by PyDES (ConnectMQ.py)
+omegaconf==2.4.0
+tensordict==0.15.7      # imported by r2dreamer (dreamer.py)
+pyvers==0.2.3
+orjson
+cloudpickle
+importlib_metadata
+tensorboard             # imported by r2dreamer (tools.py)
+psutil                  # memory guards of the training run (agent/dreamerv3.py)
+imageio-ffmpeg          # MP4 writing of the factory video (viz/factory_movie.py)

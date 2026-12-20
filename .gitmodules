@@ -1,0 +1,6 @@
+[submodule "pydes_v05"]
+	path = pydes_v05
+	url = https://github.com/System-Analytics-Lab-KAIST/PyDES.git
+[submodule "third_party/r2dreamer"]
+	path = third_party/r2dreamer
+	url = https://github.com/NM512/r2dreamer.git

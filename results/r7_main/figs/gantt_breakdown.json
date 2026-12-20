@@ -1,0 +1,488 @@
+{
+ "window": "breakdown",
+ "traj": "model",
+ "seed": 42,
+ "days": 101,
+ "start": 18526,
+ "dream_seed": 0,
+ "posterior_seed": 0,
+ "breakdown_search": {
+  "breakdowns": 59,
+  "cuts": 885,
+  "dreams_per_cut": 20,
+  "predicted_share": 0.029491525423728814,
+  "predicted_share_by_offset": [
+   0.027966101694915254,
+   0.02711864406779661,
+   0.025423728813559324,
+   0.038135593220338986,
+   0.029661016949152543,
+   0.03305084745762712,
+   0.030508474576271188,
+   0.02711864406779661,
+   0.023728813559322035,
+   0.027966101694915254,
+   0.023728813559322035,
+   0.03305084745762712,
+   0.027966101694915254,
+   0.03389830508474576,
+   0.03305084745762712
+  ],
+  "timing_error_mean": 4.791187739463601,
+  "false_alarm_share": 0.012817595752749336,
+  "breakable_machines": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "chosen": {
+   "start": 18526,
+   "machine": 1,
+   "offset": 14,
+   "hit_share": 0.35,
+   "timing_error": 2,
+   "dream_seed": 0,
+   "state_match": 0.8333333333333334
+  },
+  "best_cuts": 1
+ },
+ "decisions": [
+  18526,
+  18556
+ ],
+ "context": 16,
+ "horizon": 15,
+ "real_hours": 3.3546457926432294,
+ "dream_hours": 3.4202676405509314,
+ "state_match": 0.8333333333333334,
+ "no_change_baseline": 0.725,
+ "infeasible_dream": {
+  "dispatching": 23,
+  "processing_time": 6,
+  "setup": 2,
+  "breakdown": 19
+ },
+ "infeasible_dream_types": {
+  "dispatch_busy_machine": 7,
+  "dispatch_empty_queue": 3,
+  "no_dispatch": 13,
+  "processing_time": 6,
+  "setup_occurrence": 0,
+  "setup_time": 2,
+  "breakdown_occurrence": 19,
+  "repair_time": 0
+ },
+ "infeasible_real": {
+  "dispatching": 0,
+  "processing_time": 0,
+  "setup": 0,
+  "breakdown": 0
+ },
+ "dream_intervals_with_violation": 41,
+ "dream_intervals": 120,
+ "pdf": "results/r7_main/figs/gantt_breakdown.pdf",
+ "png": "results/r7_main/figs/gantt_breakdown.png",
+ "violations_dream": [
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 1,
+   "j": 17,
+   "t0": 121.57926177978516,
+   "t1": 122.77904081344604
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 4,
+   "j": 17,
+   "t0": 121.57926177978516,
+   "t1": 122.77904081344604
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 1,
+   "j": 18,
+   "t0": 122.77904081344604,
+   "t1": 125.23757696151733
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 4,
+   "j": 18,
+   "t0": 122.77904081344604,
+   "t1": 125.23757696151733
+  },
+  {
+   "category": "processing_time",
+   "type": "processing_time",
+   "machine": 1,
+   "j": 19,
+   "t0": 125.23757696151733,
+   "t1": 140.0916247367859
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 1,
+   "j": 19,
+   "t0": 125.23757696151733,
+   "t1": 140.0916247367859
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 4,
+   "j": 19,
+   "t0": 125.23757696151733,
+   "t1": 140.0916247367859
+  },
+  {
+   "category": "dispatching",
+   "type": "dispatch_busy_machine",
+   "machine": 1,
+   "j": 20,
+   "t0": 140.0916247367859,
+   "t1": 140.0916247367859
+  },
+  {
+   "category": "dispatching",
+   "type": "dispatch_empty_queue",
+   "machine": 1,
+   "j": 20,
+   "t0": 140.0916247367859,
+   "t1": 140.0916247367859
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 1,
+   "j": 20,
+   "t0": 140.0916247367859,
+   "t1": 140.9686061143875
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 2,
+   "j": 20,
+   "t0": 140.0916247367859,
+   "t1": 140.9686061143875
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 4,
+   "j": 20,
+   "t0": 140.0916247367859,
+   "t1": 140.9686061143875
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 1,
+   "j": 21,
+   "t0": 140.9686061143875,
+   "t1": 151.35944950580597
+  },
+  {
+   "category": "dispatching",
+   "type": "dispatch_busy_machine",
+   "machine": 2,
+   "j": 21,
+   "t0": 140.9686061143875,
+   "t1": 140.9686061143875
+  },
+  {
+   "category": "processing_time",
+   "type": "processing_time",
+   "machine": 2,
+   "j": 21,
+   "t0": 140.9686061143875,
+   "t1": 151.35944950580597
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 4,
+   "j": 21,
+   "t0": 140.9686061143875,
+   "t1": 151.35944950580597
+  },
+  {
+   "category": "processing_time",
+   "type": "processing_time",
+   "machine": 5,
+   "j": 21,
+   "t0": 140.9686061143875,
+   "t1": 151.35944950580597
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 1,
+   "j": 22,
+   "t0": 151.35944950580597,
+   "t1": 151.7706075310707
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 2,
+   "j": 22,
+   "t0": 151.35944950580597,
+   "t1": 151.7706075310707
+  },
+  {
+   "category": "dispatching",
+   "type": "dispatch_busy_machine",
+   "machine": 4,
+   "j": 22,
+   "t0": 151.35944950580597,
+   "t1": 151.35944950580597
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 4,
+   "j": 22,
+   "t0": 151.35944950580597,
+   "t1": 151.7706075310707
+  },
+  {
+   "category": "processing_time",
+   "type": "processing_time",
+   "machine": 5,
+   "j": 22,
+   "t0": 151.35944950580597,
+   "t1": 151.7706075310707
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 1,
+   "j": 23,
+   "t0": 151.7706075310707,
+   "t1": 153.3736293911934
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 2,
+   "j": 23,
+   "t0": 151.7706075310707,
+   "t1": 153.3736293911934
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 4,
+   "j": 23,
+   "t0": 151.7706075310707,
+   "t1": 153.3736293911934
+  },
+  {
+   "category": "dispatching",
+   "type": "dispatch_empty_queue",
+   "machine": 5,
+   "j": 23,
+   "t0": 151.7706075310707,
+   "t1": 151.7706075310707
+  },
+  {
+   "category": "processing_time",
+   "type": "processing_time",
+   "machine": 1,
+   "j": 24,
+   "t0": 153.3736293911934,
+   "t1": 166.79895097017288
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 1,
+   "j": 24,
+   "t0": 153.3736293911934,
+   "t1": 166.79895097017288
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 2,
+   "j": 24,
+   "t0": 153.3736293911934,
+   "t1": 166.79895097017288
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 4,
+   "j": 24,
+   "t0": 153.3736293911934,
+   "t1": 166.79895097017288
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 1,
+   "j": 25,
+   "t0": 166.79895097017288,
+   "t1": 172.52566128969193
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 2,
+   "j": 25,
+   "t0": 166.79895097017288,
+   "t1": 172.52566128969193
+  },
+  {
+   "category": "dispatching",
+   "type": "dispatch_busy_machine",
+   "machine": 3,
+   "j": 25,
+   "t0": 166.79895097017288,
+   "t1": 166.79895097017288
+  },
+  {
+   "category": "setup",
+   "type": "setup_time",
+   "machine": 3,
+   "j": 25,
+   "t0": 166.79895097017288,
+   "t1": 172.52566128969193
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 4,
+   "j": 25,
+   "t0": 166.79895097017288,
+   "t1": 172.52566128969193
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 1,
+   "j": 26,
+   "t0": 172.52566128969193,
+   "t1": 174.3773962855339
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 2,
+   "j": 26,
+   "t0": 172.52566128969193,
+   "t1": 174.3773962855339
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 4,
+   "j": 26,
+   "t0": 172.52566128969193,
+   "t1": 174.3773962855339
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 2,
+   "j": 27,
+   "t0": 174.3773962855339,
+   "t1": 184.22352093458176
+  },
+  {
+   "category": "processing_time",
+   "type": "processing_time",
+   "machine": 3,
+   "j": 27,
+   "t0": 174.3773962855339,
+   "t1": 184.22352093458176
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 4,
+   "j": 27,
+   "t0": 174.3773962855339,
+   "t1": 184.22352093458176
+  },
+  {
+   "category": "dispatching",
+   "type": "dispatch_busy_machine",
+   "machine": 2,
+   "j": 28,
+   "t0": 184.22352093458176,
+   "t1": 184.22352093458176
+  },
+  {
+   "category": "setup",
+   "type": "setup_time",
+   "machine": 2,
+   "j": 28,
+   "t0": 184.22352093458176,
+   "t1": 192.4017226099968
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 3,
+   "j": 28,
+   "t0": 184.22352093458176,
+   "t1": 192.4017226099968
+  },
+  {
+   "category": "dispatching",
+   "type": "dispatch_busy_machine",
+   "machine": 1,
+   "j": 29,
+   "t0": 192.4017226099968,
+   "t1": 192.4017226099968
+  },
+  {
+   "category": "dispatching",
+   "type": "dispatch_empty_queue",
+   "machine": 1,
+   "j": 29,
+   "t0": 192.4017226099968,
+   "t1": 192.4017226099968
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 5,
+   "j": 29,
+   "t0": 192.4017226099968,
+   "t1": 200.62586277723312
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 3,
+   "j": 30,
+   "t0": 200.62586277723312,
+   "t1": 205.21605843305588
+  },
+  {
+   "category": "breakdown",
+   "type": "breakdown_occurrence",
+   "machine": 4,
+   "j": 30,
+   "t0": 200.62586277723312,
+   "t1": 205.21605843305588
+  },
+  {
+   "category": "dispatching",
+   "type": "dispatch_busy_machine",
+   "machine": 5,
+   "j": 30,
+   "t0": 200.62586277723312,
+   "t1": 200.62586277723312
+  }
+ ]
+}

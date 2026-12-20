@@ -1,0 +1,94 @@
+# TinyShop world model. Values not listed here come from
+# third_party/r2dreamer/configs/model/_base_.yaml (DreamerV3 defaults).
+seed: 0
+device: "cuda:0"
+logdir: results/run
+model_size: size50M        # file name in third_party/r2dreamer/configs/model (size12M ... size400M). 50M: 44.3 M
+                           # trainable parameters, the largest whose 5e6 replay fits in RAM here and whose run
+                           # ends overnight (README_run.md section 3)
+batch_size: 16            # DreamerV3 (Nature 2025, Extended Data Table 5): 16 sequences of 64 decisions,
+batch_length: 64          # fixed across model sizes. RTX 4090, compiled: 50M about 3.1 GB, 12M about 1.5 GB
+
+env:
+  episode_days: ${eval.days}  # training episode = the scored HW2 run. Day 1, which the KPI drops, stays in:
+                           # it holds no reward (no job is overdue on day 1, even under random dispatching)
+                           # and its decisions shape the scored days
+  wip_limit: 100           # a training episode ends (terminal, like death in DreamerV3's Minecraft) when WIP
+                           # exceeds this, with reward -(wip_limit x episode length in hours): every job the
+                           # limit allows overdue for the whole episode, worse than any run within the limit.
+                           # Kim et al. (IJPR), Sec. 5.1, same shop: the run stops when WIP exceeds 100 and gets a
+                           # sufficiently large score. Rules stay far below (max WIP 26-53 over 101 and 417 days,
+                           # 20 seeds); a random policy passes it on days 13-17. null: no limit. Validation and
+                           # the final evaluation never stop early (HW2 runs). The reward is minus the
+                           # overdue unfinished jobs x elapsed time (tinyshop/env.py)
+
+shop:
+  precision: bfloat16      # bfloat16 (mixed precision as in r2dreamer; 25% faster at batch 256) | float32
+  expert: atcs_best        # rule whose action is recorded at every decision, only for the metric expert_agree
+                           # (share of real states where the policy's most likely action is this rule's)
+  events: true             # r7 (2026-12-19): one bit per machine, set when its "in repair" flag changed since the
+                           # previous decision (breakdown or repair end), read from consecutive observations. It enters
+                           # the RSSM next to the action; an event head predicts it from the state and the action and
+                           # imagination samples it. Without it the imagined shop never broke down (direction_notes.md).
+                           # false: DreamerV3 as is (r6_main, the pure DreamerV3 comparison)
+  actor: shared            # r7: shared = one network scores every dispatching action from the latent state's summary
+                           # and that action's row of the decoded state (slot queue, machine), weights shared by all
+                           # actions; it learned at 1/3 of the signal the per-action outputs needed (direction_notes.md).
+                           # mlp: DreamerV3's actor, one output per action (r6_main)
+
+model:                     # overrides of the r2dreamer model config
+  rep_loss: dreamer
+  compile: true            # torch.compile of the update (3x faster). The first update takes
+                           # 1-2 minutes. Skipped on Windows.
+  warmup: 1000
+
+memory:                    # guards so a run cannot exhaust this PC (agent/dreamerv3.py, class Resources)
+  gpu_fraction: 0.9        # PyTorch may hold at most this share of the GPU and stops with a message above it.
+                           # Without the cap WSL 2 moves the excess to shared host memory and an update takes seconds
+  reserve_gb: 12           # memory kept at start for the collector process, its simulators and torch.compile
+                           # (measured: 8-10 GB, up to 14 GB when compiling 400M for the first time)
+  min_free_gb: 8           # save and stop when the system has less memory available (continue with --resume)
+
+log_every: 500            # updates between metric lines
+buffer_steps: 5000000      # replay capacity in decisions (DreamerV3: 5e6). The learner holds the observation and the
+                           # latent state of each: 12M about 6.0 KB (28 GB when full), 25M 8.3 KB (39 GB), 50M 10.5 KB
+                           # (49 GB), 100M 15 KB (70 GB: too much here). Training refuses to start if it cannot fit
+
+collect:
+  processes: 16            # simulators the collector steps, one process each (16: about 3,200 decisions/s).
+                           # Each holds about 0.2 GB
+  max_processes: 16        # training refuses more simulators: 256 processes crashed WSL
+  train_seed_start: 1000   # seed 42 is kept for evaluation only
+
+dreamerv3:                 # training schedule (agent/dreamerv3.py) as in the official DreamerV3 code: from the first
+                           # decision the collector acts with the current policy; updates start once the replay holds
+                           # batch_size x batch_length decisions, then collection and updates alternate at a fixed ratio
+  updates: 250000          # training updates, each on the world model, the policy and the value together. About
+                           # 8.0 M collected decisions, as many as the earlier plan. RTX 4090: 50M about 8 h 45 min
+                           # (8.0/s), 25M about 6 h 50 min (10.3/s), 12M about 5 h 45 min (12.1/s)
+  train_ratio: 32          # replayed decisions per collected decision: DreamerV3's default and the paper's Atari
+                           # example. The paper picks it per benchmark to fit the step budget: 32-64 where data is
+                           # plentiful (Atari, DMLab, Procgen), 256-1024 on small-data benchmarks. The simulator is
+                           # cheap here. Collected decisions = 1,024 + updates x 16 x 64 / train_ratio
+  actor_device: auto       # the collector's copy of the policy: cpu, cuda:0, or auto = cpu up to size50M and the
+                           # learner's GPU above (100M: 2.9 updates/s with the CPU copy, 4.2 with the GPU copy)
+  actor_threads: 2         # CPU copy: at 50M updates were 12% faster than with 4 threads (the collector's threads
+                           # slow the learner); 50M on the GPU copy was 6% slower than on 2 CPU threads
+  sync_every: 4            # updates between weight copies to the collector
+  log_every: 500           # updates between collection lines in metrics.jsonl
+  save_every: 5000         # updates between checkpoints (latest.pt)
+  stop_at: null            # optional wall-clock end, e.g. '2026-12-18 08:45' (local time): validate, save, finish
+
+validation:                # model selection with the final evaluation's procedure (daily batches, first dropped) on
+                           # these seeds, run together in one policy batch. best.pt has the lowest mean HW2 tardiness
+                           # counting also the jobs unfinished and overdue at the end (tardy_all_hw2; finished jobs
+                           # alone reward leaving late jobs unfinished). The evaluation seed (eval.seed) is used for
+                           # the final evaluation only, and training collection skips both
+  seeds: [8001, 8002, 8003, 8004, 8005]
+  days: ${eval.days}
+  every: 10000             # updates between validations (and once at the end)
+
+eval:                      # final evaluation only (python -m agent.evaluate --ckpt best.pt)
+  days: 101                # HW2 condition: seed 42, 101 daily batches, first excluded (HW2 PDF p.7: 100 batches,
+                           # machine times add up to 101 days). Also the training episode and the validation run
+  seed: 42

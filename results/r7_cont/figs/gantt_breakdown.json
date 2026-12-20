@@ -1,0 +1,121 @@
+{
+ "checkpoint": "results/r7_cont/best.pt",
+ "window": "breakdown",
+ "traj": "model",
+ "seed": 42,
+ "days": 101,
+ "start": 15149,
+ "dream_seed": 1,
+ "posterior_seed": 0,
+ "breakdown_search": {
+  "breakdowns": 58,
+  "cuts": 870,
+  "dreams_per_cut": 20,
+  "predicted_share": 0.035919540229885055,
+  "predicted_share_by_offset": [
+   0.04827586206896552,
+   0.034482758620689655,
+   0.05,
+   0.034482758620689655,
+   0.039655172413793106,
+   0.0353448275862069,
+   0.03620689655172414,
+   0.0353448275862069,
+   0.04396551724137931,
+   0.03879310344827586,
+   0.026724137931034484,
+   0.03189655172413793,
+   0.02413793103448276,
+   0.026724137931034484,
+   0.032758620689655175
+  ],
+  "timing_error_mean": 4.024,
+  "false_alarm_share": 0.01143026941362916,
+  "breakable_machines": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "chosen": {
+   "start": 15149,
+   "machine": 4,
+   "offset": 7,
+   "hit_share": 0.55,
+   "timing_error": 1,
+   "dream_seed": 1,
+   "state_match": 0.9583333333333334
+  },
+  "best_cuts": 1
+ },
+ "decisions": [
+  15149,
+  15179
+ ],
+ "context": 16,
+ "horizon": 15,
+ "real_hours": 4.050706227620442,
+ "dream_hours": 4.018912277619044,
+ "state_match": 0.9583333333333334,
+ "no_change_baseline": 0.6666666666666666,
+ "infeasible_dream": {
+  "dispatching": 2,
+  "processing_time": 2,
+  "setup": 0,
+  "breakdown": 0
+ },
+ "infeasible_dream_types": {
+  "dispatch_busy_machine": 1,
+  "dispatch_empty_queue": 0,
+  "no_dispatch": 1,
+  "processing_time": 2,
+  "setup_occurrence": 0,
+  "setup_time": 0,
+  "breakdown_occurrence": 0,
+  "repair_time": 0
+ },
+ "infeasible_real": {
+  "dispatching": 0,
+  "processing_time": 0,
+  "setup": 0,
+  "breakdown": 0
+ },
+ "dream_intervals_with_violation": 3,
+ "dream_intervals": 120,
+ "pdf": "results/r7_cont/figs/gantt_breakdown.pdf",
+ "png": "results/r7_cont/figs/gantt_breakdown.png",
+ "violations_dream": [
+  {
+   "category": "processing_time",
+   "type": "processing_time",
+   "machine": 5,
+   "j": 29,
+   "t0": 227.31367433071136,
+   "t1": 230.26987993717194
+  },
+  {
+   "category": "dispatching",
+   "type": "no_dispatch",
+   "machine": 5,
+   "j": 30,
+   "t0": 230.26987993717194,
+   "t1": 241.13473665714264
+  },
+  {
+   "category": "dispatching",
+   "type": "dispatch_busy_machine",
+   "machine": 6,
+   "j": 30,
+   "t0": 230.26987993717194,
+   "t1": 230.26987993717194
+  },
+  {
+   "category": "processing_time",
+   "type": "processing_time",
+   "machine": 6,
+   "j": 30,
+   "t0": 230.26987993717194,
+   "t1": 241.13473665714264
+  }
+ ]
+}

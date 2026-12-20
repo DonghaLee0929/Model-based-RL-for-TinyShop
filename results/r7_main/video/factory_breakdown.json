@@ -1,0 +1,16 @@
+{
+ "checkpoint": "best.pt",
+ "window": "breakdown",
+ "seed": 42,
+ "start": 18526,
+ "context": 16,
+ "horizon": 15,
+ "seconds": 50.0,
+ "real_hours": 3.3546457926432294,
+ "dream_hours": 3.4202676405509314,
+ "state_match": 0.8333333333333334,
+ "no_change_baseline": 0.725,
+ "dream_violations": 50,
+ "real_violations": 0,
+ "mp4": "results/r7_main/video/factory_breakdown.mp4"
+}

@@ -1,0 +1,336 @@
+
+===== 2026-12-18 03:17:32 /home/msslab10/projects/IE532_Term_Project/.venv/bin/python -m agent.train --logdir /home/msslab10/projects/IE532_Term_Project/results/r2_tardy env.reward_mode=tardy dreamerv3.stop_at='2026-12-18 06:01'
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'state': (311,), 'mask': (17,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'state': (311,)}
+    23,106,048: rssm
+     3,157,521: actor
+     3,279,615: value
+     2,753,279: reward
+     2,622,977: cont
+       695,296: encoder
+     3,308,343: decoder
+Optimizer has: 38923079 parameters.
+ShopDreamer: 44,307,543 trainable parameters
+[train] 250,000 updates from 0, train_ratio 32: 1,024 decisions before the first update, then 8,000,000 (32 per update), parallel collector on cpu
+[memory] replay up to 5,000,000 decisions x 10.3 KB = 49.0 GB (size50M), 49.0 GB still to come; available 85.6 GB, 12 GB kept for collector and compile, stop below 8 GB
+[train] stops at 2026-12-18 06:01 at the latest
+Encoder CNN shapes: {}
+Encoder MLP shapes: {'state': (311,), 'mask': (17,)}
+Decoder CNN shapes: {}
+Decoder MLP shapes: {'state': (311,)}
+    23,106,048: rssm
+     3,157,521: actor
+     3,279,615: value
+     2,753,279: reward
+     2,622,977: cont
+       695,296: encoder
+     3,308,343: decoder
+Optimizer has: 38923079 parameters.
+ShopDreamer: 44,307,543 trainable parameters
+/home/msslab10/projects/IE532_Term_Project/third_party/r2dreamer/optim/laprop.py:88: UserWarning: This overload of addcmul_ is deprecated:
+	addcmul_(Number value, Tensor tensor1, Tensor tensor2)
+Consider using one of the following signatures instead:
+	addcmul_(Tensor tensor1, Tensor tensor2, *, Number value = 1) (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/python_arg_parser.cpp:1833.)
+  exp_avg_sq.mul_(beta2).addcmul_(1 - beta2, grad, grad)
+[train] upd 500 (1.6/s) state=108.095 dyn=3.652 dt_mae=6.468 rew_mae=0.386 mask_acc=0.823 imag_return=-0.726 action_entropy=2.549 expert_agree=0.644
+[collect] 16,896 decisions (55/s), overdue hours per factory-day 136.4, learner waited 3%, buffer 16,896
+[train] upd 1000 (8.1/s) state=87.508 dyn=7.448 dt_mae=5.685 rew_mae=1.721 mask_acc=0.837 imag_return=-17.442 action_entropy=2.200 expert_agree=0.513
+[collect] 32,925 decisions (259/s), overdue hours per factory-day 835.3, learner waited 0%, buffer 32,925
+[train] upd 1500 (7.8/s) state=61.480 dyn=12.722 dt_mae=5.461 rew_mae=1.517 mask_acc=0.877 imag_return=-50.902 action_entropy=0.512 expert_agree=0.471
+[collect] 48,912 decisions (248/s), overdue hours per factory-day 325.4, learner waited 0%, buffer 48,912
+[train] upd 2000 (7.7/s) state=44.225 dyn=16.108 dt_mae=5.194 rew_mae=1.249 mask_acc=0.889 imag_return=-83.930 action_entropy=0.513 expert_agree=0.465
+[collect] 64,897 decisions (247/s), overdue hours per factory-day 1536.2, learner waited 0%, buffer 64,897
+[train] upd 2500 (7.9/s) state=34.770 dyn=18.446 dt_mae=5.084 rew_mae=1.072 mask_acc=0.897 imag_return=-103.525 action_entropy=0.653 expert_agree=0.466
+[collect] 80,912 decisions (254/s), overdue hours per factory-day 305.8, learner waited 0%, buffer 80,912
+[train] upd 3000 (8.1/s) state=29.248 dyn=19.924 dt_mae=4.955 rew_mae=0.895 mask_acc=0.902 imag_return=-123.594 action_entropy=0.602 expert_agree=0.457
+[collect] 96,896 decisions (258/s), overdue hours per factory-day 1138.9, learner waited 0%, buffer 96,896
+[train] upd 3500 (8.0/s) state=25.615 dyn=20.954 dt_mae=4.873 rew_mae=0.791 mask_acc=0.910 imag_return=-130.541 action_entropy=0.676 expert_agree=0.473
+[collect] 112,896 decisions (257/s), overdue hours per factory-day 367.7, learner waited 0%, buffer 112,896
+[train] upd 4000 (8.0/s) state=22.979 dyn=21.754 dt_mae=4.778 rew_mae=0.669 mask_acc=0.919 imag_return=-136.463 action_entropy=0.626 expert_agree=0.486
+[collect] 128,912 decisions (255/s), overdue hours per factory-day 980.4, learner waited 0%, buffer 128,912
+[train] upd 4500 (7.5/s) state=21.021 dyn=22.308 dt_mae=4.706 rew_mae=0.576 mask_acc=0.928 imag_return=-141.271 action_entropy=0.595 expert_agree=0.485
+[collect] 144,912 decisions (241/s), overdue hours per factory-day 409.0, learner waited 0%, buffer 144,912
+[train] upd 5000 (8.0/s) state=20.078 dyn=22.708 dt_mae=4.659 rew_mae=0.533 mask_acc=0.936 imag_return=-144.622 action_entropy=0.570 expert_agree=0.486
+[collect] 160,912 decisions (255/s), overdue hours per factory-day 503.0, learner waited 0%, buffer 160,912
+[train] upd 5500 (7.7/s) state=19.268 dyn=23.008 dt_mae=4.575 rew_mae=0.521 mask_acc=0.942 imag_return=-151.927 action_entropy=0.555 expert_agree=0.486
+[collect] 176,912 decisions (246/s), overdue hours per factory-day 351.1, learner waited 0%, buffer 176,912
+[train] upd 6000 (8.0/s) state=18.016 dyn=23.110 dt_mae=4.511 rew_mae=0.466 mask_acc=0.950 imag_return=-153.316 action_entropy=0.558 expert_agree=0.502
+[collect] 192,912 decisions (255/s), overdue hours per factory-day 471.3, learner waited 0%, buffer 192,912
+[train] upd 6500 (7.9/s) state=17.315 dyn=23.108 dt_mae=4.438 rew_mae=0.451 mask_acc=0.955 imag_return=-156.740 action_entropy=0.579 expert_agree=0.498
+[collect] 208,976 decisions (255/s), overdue hours per factory-day 294.5, learner waited 0%, buffer 208,976
+[train] upd 7000 (7.9/s) state=16.167 dyn=22.966 dt_mae=4.382 rew_mae=0.425 mask_acc=0.961 imag_return=-155.092 action_entropy=0.512 expert_agree=0.492
+[collect] 224,912 decisions (253/s), overdue hours per factory-day 457.9, learner waited 0%, buffer 224,912
+[train] upd 7500 (7.6/s) state=15.490 dyn=22.742 dt_mae=4.279 rew_mae=0.405 mask_acc=0.965 imag_return=-150.284 action_entropy=0.512 expert_agree=0.502
+[collect] 240,912 decisions (243/s), overdue hours per factory-day 316.5, learner waited 0%, buffer 240,912
+[train] upd 8000 (7.9/s) state=14.639 dyn=22.436 dt_mae=4.191 rew_mae=0.371 mask_acc=0.969 imag_return=-147.726 action_entropy=0.500 expert_agree=0.508
+[collect] 256,896 decisions (254/s), overdue hours per factory-day 493.7, learner waited 0%, buffer 256,896
+[train] upd 8500 (8.0/s) state=14.119 dyn=22.141 dt_mae=4.067 rew_mae=0.345 mask_acc=0.973 imag_return=-145.318 action_entropy=0.489 expert_agree=0.503
+[collect] 272,912 decisions (257/s), overdue hours per factory-day 347.6, learner waited 0%, buffer 272,912
+[train] upd 9000 (8.0/s) state=13.447 dyn=21.797 dt_mae=3.929 rew_mae=0.315 mask_acc=0.976 imag_return=-138.958 action_entropy=0.475 expert_agree=0.503
+[collect] 288,912 decisions (256/s), overdue hours per factory-day 464.8, learner waited 0%, buffer 288,912
+[train] upd 9500 (8.1/s) state=12.972 dyn=21.446 dt_mae=3.768 rew_mae=0.291 mask_acc=0.978 imag_return=-129.737 action_entropy=0.494 expert_agree=0.505
+[collect] 304,912 decisions (260/s), overdue hours per factory-day 393.3, learner waited 0%, buffer 304,912
+[train] upd 10000 (7.8/s) state=12.447 dyn=21.059 dt_mae=3.575 rew_mae=0.277 mask_acc=0.980 imag_return=-127.409 action_entropy=0.477 expert_agree=0.503
+[collect] 320,896 decisions (249/s), overdue hours per factory-day 572.7, learner waited 0%, buffer 320,896
+[validation 5 seeds x 21d] tardy incl. unfinished 3668.62 (finished only 739.37), open jobs 193 -> best.pt (best 3668.62 at update 10,000)
+[train] upd 10500 (4.0/s) state=12.102 dyn=20.655 dt_mae=3.350 rew_mae=0.272 mask_acc=0.982 imag_return=-123.980 action_entropy=0.464 expert_agree=0.507
+[collect] 336,912 decisions (129/s), overdue hours per factory-day 442.0, learner waited 0%, buffer 336,912
+[train] upd 11000 (8.1/s) state=11.666 dyn=20.247 dt_mae=3.097 rew_mae=0.259 mask_acc=0.983 imag_return=-123.566 action_entropy=0.458 expert_agree=0.512
+[collect] 352,912 decisions (260/s), overdue hours per factory-day 779.7, learner waited 0%, buffer 352,912
+[train] upd 11500 (8.1/s) state=11.295 dyn=19.843 dt_mae=2.851 rew_mae=0.242 mask_acc=0.985 imag_return=-119.047 action_entropy=0.453 expert_agree=0.513
+[collect] 368,912 decisions (258/s), overdue hours per factory-day 476.4, learner waited 0%, buffer 368,912
+[train] upd 12000 (8.0/s) state=10.894 dyn=19.381 dt_mae=2.621 rew_mae=0.233 mask_acc=0.986 imag_return=-118.330 action_entropy=0.446 expert_agree=0.516
+[collect] 384,913 decisions (256/s), overdue hours per factory-day 1049.0, learner waited 0%, buffer 384,913
+[train] upd 12500 (7.8/s) state=10.596 dyn=19.025 dt_mae=2.450 rew_mae=0.221 mask_acc=0.987 imag_return=-115.693 action_entropy=0.464 expert_agree=0.521
+[collect] 400,912 decisions (250/s), overdue hours per factory-day 441.8, learner waited 0%, buffer 400,912
+[train] upd 13000 (7.9/s) state=10.438 dyn=18.672 dt_mae=2.312 rew_mae=0.227 mask_acc=0.988 imag_return=-120.064 action_entropy=0.447 expert_agree=0.518
+[collect] 416,918 decisions (252/s), overdue hours per factory-day 1273.2, learner waited 0%, buffer 416,918
+[train] upd 13500 (8.1/s) state=10.087 dyn=18.288 dt_mae=2.189 rew_mae=0.210 mask_acc=0.989 imag_return=-115.527 action_entropy=0.449 expert_agree=0.525
+[collect] 432,912 decisions (258/s), overdue hours per factory-day 413.1, learner waited 0%, buffer 432,912
+[train] upd 14000 (8.0/s) state=9.936 dyn=17.986 dt_mae=2.092 rew_mae=0.209 mask_acc=0.990 imag_return=-112.062 action_entropy=0.446 expert_agree=0.519
+[collect] 448,922 decisions (256/s), overdue hours per factory-day 1439.3, learner waited 0%, buffer 448,922
+[train] upd 14500 (8.1/s) state=9.582 dyn=17.638 dt_mae=1.994 rew_mae=0.198 mask_acc=0.991 imag_return=-109.759 action_entropy=0.450 expert_agree=0.520
+[collect] 464,896 decisions (259/s), overdue hours per factory-day 392.7, learner waited 0%, buffer 464,896
+[train] upd 15000 (8.1/s) state=9.539 dyn=17.412 dt_mae=1.925 rew_mae=0.196 mask_acc=0.991 imag_return=-105.719 action_entropy=0.450 expert_agree=0.525
+[collect] 480,926 decisions (259/s), overdue hours per factory-day 1373.5, learner waited 0%, buffer 480,926
+[train] upd 15500 (7.3/s) state=9.212 dyn=17.038 dt_mae=1.860 rew_mae=0.181 mask_acc=0.992 imag_return=-102.870 action_entropy=0.457 expert_agree=0.533
+[collect] 496,976 decisions (235/s), overdue hours per factory-day 403.2, learner waited 0%, buffer 496,976
+[train] upd 16000 (7.9/s) state=9.117 dyn=16.793 dt_mae=1.807 rew_mae=0.177 mask_acc=0.992 imag_return=-99.275 action_entropy=0.458 expert_agree=0.528
+[collect] 512,896 decisions (252/s), overdue hours per factory-day 1214.0, learner waited 0%, buffer 512,896
+[train] upd 16500 (8.0/s) state=8.863 dyn=16.498 dt_mae=1.740 rew_mae=0.172 mask_acc=0.992 imag_return=-95.521 action_entropy=0.461 expert_agree=0.536
+[collect] 528,912 decisions (258/s), overdue hours per factory-day 597.8, learner waited 0%, buffer 528,912
+[train] upd 17000 (8.1/s) state=8.781 dyn=16.324 dt_mae=1.702 rew_mae=0.172 mask_acc=0.993 imag_return=-94.906 action_entropy=0.437 expert_agree=0.530
+[collect] 544,912 decisions (258/s), overdue hours per factory-day 1258.6, learner waited 0%, buffer 544,912
+[train] upd 17500 (8.1/s) state=8.550 dyn=16.035 dt_mae=1.646 rew_mae=0.166 mask_acc=0.993 imag_return=-93.388 action_entropy=0.453 expert_agree=0.531
+[collect] 560,896 decisions (260/s), overdue hours per factory-day 678.8, learner waited 0%, buffer 560,896
+[train] upd 18000 (8.0/s) state=8.493 dyn=15.864 dt_mae=1.607 rew_mae=0.161 mask_acc=0.994 imag_return=-91.128 action_entropy=0.452 expert_agree=0.523
+[collect] 576,912 decisions (255/s), overdue hours per factory-day 1129.0, learner waited 0%, buffer 576,912
+[train] upd 18500 (7.7/s) state=8.262 dyn=15.585 dt_mae=1.566 rew_mae=0.151 mask_acc=0.994 imag_return=-85.817 action_entropy=0.445 expert_agree=0.532
+[collect] 592,896 decisions (246/s), overdue hours per factory-day 803.8, learner waited 0%, buffer 592,896
+[train] upd 19000 (8.0/s) state=8.209 dyn=15.435 dt_mae=1.530 rew_mae=0.155 mask_acc=0.994 imag_return=-87.281 action_entropy=0.445 expert_agree=0.528
+[collect] 608,960 decisions (256/s), overdue hours per factory-day 1062.5, learner waited 0%, buffer 608,960
+[train] upd 19500 (8.0/s) state=8.017 dyn=15.218 dt_mae=1.485 rew_mae=0.145 mask_acc=0.994 imag_return=-84.920 action_entropy=0.435 expert_agree=0.522
+[collect] 624,912 decisions (257/s), overdue hours per factory-day 940.7, learner waited 0%, buffer 624,912
+[train] upd 20000 (8.0/s) state=7.948 dyn=15.046 dt_mae=1.457 rew_mae=0.143 mask_acc=0.995 imag_return=-86.766 action_entropy=0.430 expert_agree=0.525
+[collect] 640,896 decisions (256/s), overdue hours per factory-day 1024.9, learner waited 0%, buffer 640,896
+[validation 5 seeds x 21d] tardy incl. unfinished 5580.99 (finished only 368.42), open jobs 272 (best 3668.62 at update 10,000)
+[train] upd 20500 (4.1/s) state=7.800 dyn=14.851 dt_mae=1.426 rew_mae=0.141 mask_acc=0.995 imag_return=-83.784 action_entropy=0.427 expert_agree=0.531
+[collect] 656,896 decisions (131/s), overdue hours per factory-day 934.6, learner waited 0%, buffer 656,896
+[train] upd 21000 (7.7/s) state=7.763 dyn=14.728 dt_mae=1.402 rew_mae=0.145 mask_acc=0.995 imag_return=-88.669 action_entropy=0.421 expert_agree=0.527
+[collect] 672,912 decisions (247/s), overdue hours per factory-day 874.0, learner waited 0%, buffer 672,912
+[train] upd 21500 (8.0/s) state=7.606 dyn=14.541 dt_mae=1.367 rew_mae=0.137 mask_acc=0.995 imag_return=-84.813 action_entropy=0.420 expert_agree=0.525
+[collect] 688,897 decisions (256/s), overdue hours per factory-day 1029.9, learner waited 0%, buffer 688,897
+[train] upd 22000 (8.2/s) state=7.410 dyn=14.356 dt_mae=1.338 rew_mae=0.130 mask_acc=0.995 imag_return=-81.061 action_entropy=0.425 expert_agree=0.524
+[collect] 704,896 decisions (261/s), overdue hours per factory-day 821.9, learner waited 0%, buffer 704,896
+[train] upd 22500 (8.1/s) state=7.281 dyn=14.198 dt_mae=1.309 rew_mae=0.132 mask_acc=0.996 imag_return=-82.878 action_entropy=0.413 expert_agree=0.525
+[collect] 720,913 decisions (258/s), overdue hours per factory-day 1086.9, learner waited 0%, buffer 720,913
+[train] upd 23000 (8.1/s) state=7.131 dyn=14.033 dt_mae=1.285 rew_mae=0.125 mask_acc=0.996 imag_return=-80.111 action_entropy=0.421 expert_agree=0.518
+[collect] 736,912 decisions (258/s), overdue hours per factory-day 778.7, learner waited 0%, buffer 736,912
+[train] upd 23500 (7.7/s) state=7.039 dyn=13.853 dt_mae=1.260 rew_mae=0.125 mask_acc=0.996 imag_return=-80.085 action_entropy=0.406 expert_agree=0.518
+[collect] 752,899 decisions (247/s), overdue hours per factory-day 1208.7, learner waited 0%, buffer 752,899
+[train] upd 24000 (7.9/s) state=6.866 dyn=13.684 dt_mae=1.244 rew_mae=0.121 mask_acc=0.996 imag_return=-77.365 action_entropy=0.412 expert_agree=0.518
+[collect] 768,896 decisions (254/s), overdue hours per factory-day 672.2, learner waited 0%, buffer 768,896
+[train] upd 24500 (8.1/s) state=6.774 dyn=13.515 dt_mae=1.217 rew_mae=0.119 mask_acc=0.996 imag_return=-77.828 action_entropy=0.396 expert_agree=0.519
+[collect] 784,915 decisions (259/s), overdue hours per factory-day 1372.2, learner waited 0%, buffer 784,915
+[train] upd 25000 (8.1/s) state=6.626 dyn=13.377 dt_mae=1.199 rew_mae=0.115 mask_acc=0.997 imag_return=-75.526 action_entropy=0.403 expert_agree=0.530
+[collect] 800,896 decisions (259/s), overdue hours per factory-day 659.9, learner waited 0%, buffer 800,896
+[train] upd 25500 (7.8/s) state=6.522 dyn=13.241 dt_mae=1.183 rew_mae=0.112 mask_acc=0.997 imag_return=-72.194 action_entropy=0.388 expert_agree=0.530
+[collect] 816,900 decisions (249/s), overdue hours per factory-day 1427.6, learner waited 0%, buffer 816,900
+[train] upd 26000 (8.1/s) state=6.387 dyn=13.101 dt_mae=1.164 rew_mae=0.106 mask_acc=0.997 imag_return=-71.031 action_entropy=0.395 expert_agree=0.530
+[collect] 832,896 decisions (260/s), overdue hours per factory-day 615.2, learner waited 0%, buffer 832,896
+[train] upd 26500 (7.7/s) state=6.308 dyn=12.940 dt_mae=1.144 rew_mae=0.111 mask_acc=0.997 imag_return=-73.412 action_entropy=0.392 expert_agree=0.517
+[collect] 848,919 decisions (246/s), overdue hours per factory-day 1463.1, learner waited 0%, buffer 848,919
+[train] upd 27000 (8.0/s) state=6.162 dyn=12.791 dt_mae=1.123 rew_mae=0.108 mask_acc=0.997 imag_return=-64.536 action_entropy=0.391 expert_agree=0.527
+[collect] 864,912 decisions (257/s), overdue hours per factory-day 593.8, learner waited 0%, buffer 864,912
+[train] upd 27500 (8.0/s) state=6.141 dyn=12.693 dt_mae=1.110 rew_mae=0.103 mask_acc=0.997 imag_return=-67.647 action_entropy=0.375 expert_agree=0.522
+[collect] 880,921 decisions (257/s), overdue hours per factory-day 1465.1, learner waited 0%, buffer 880,921
+[train] upd 28000 (8.1/s) state=5.950 dyn=12.543 dt_mae=1.095 rew_mae=0.099 mask_acc=0.997 imag_return=-62.083 action_entropy=0.380 expert_agree=0.533
+[collect] 896,928 decisions (259/s), overdue hours per factory-day 651.1, learner waited 0%, buffer 896,928
+[train] upd 28500 (8.2/s) state=5.895 dyn=12.434 dt_mae=1.079 rew_mae=0.100 mask_acc=0.997 imag_return=-65.833 action_entropy=0.363 expert_agree=0.523
+[collect] 912,907 decisions (261/s), overdue hours per factory-day 1435.6, learner waited 0%, buffer 912,907
+[train] upd 29000 (8.1/s) state=5.755 dyn=12.225 dt_mae=1.060 rew_mae=0.093 mask_acc=0.997 imag_return=-65.207 action_entropy=0.352 expert_agree=0.526
+[collect] 928,944 decisions (258/s), overdue hours per factory-day 740.5, learner waited 0%, buffer 928,944
+[train] upd 29500 (7.8/s) state=5.735 dyn=12.121 dt_mae=1.049 rew_mae=0.090 mask_acc=0.997 imag_return=-62.180 action_entropy=0.368 expert_agree=0.527
+[collect] 944,925 decisions (250/s), overdue hours per factory-day 1409.3, learner waited 0%, buffer 944,925
+[train] upd 30000 (8.1/s) state=5.528 dyn=11.937 dt_mae=1.034 rew_mae=0.087 mask_acc=0.998 imag_return=-61.965 action_entropy=0.363 expert_agree=0.528
+[collect] 960,912 decisions (258/s), overdue hours per factory-day 766.0, learner waited 0%, buffer 960,912
+[validation 5 seeds x 21d] tardy incl. unfinished 5901.19 (finished only 432.46), open jobs 279 (best 3668.62 at update 10,000)
+[train] upd 30500 (4.2/s) state=5.506 dyn=11.876 dt_mae=1.022 rew_mae=0.090 mask_acc=0.998 imag_return=-63.329 action_entropy=0.360 expert_agree=0.517
+[collect] 976,925 decisions (133/s), overdue hours per factory-day 1324.3, learner waited 0%, buffer 976,925
+[train] upd 31000 (8.2/s) state=5.398 dyn=11.737 dt_mae=1.009 rew_mae=0.091 mask_acc=0.998 imag_return=-66.520 action_entropy=0.360 expert_agree=0.523
+[collect] 992,960 decisions (262/s), overdue hours per factory-day 869.9, learner waited 0%, buffer 992,960
+[train] upd 31500 (7.9/s) state=5.368 dyn=11.712 dt_mae=0.999 rew_mae=0.091 mask_acc=0.998 imag_return=-64.065 action_entropy=0.364 expert_agree=0.531
+[collect] 1,008,909 decisions (252/s), overdue hours per factory-day 1310.5, learner waited 0%, buffer 1,008,909
+[train] upd 32000 (7.7/s) state=5.242 dyn=11.511 dt_mae=0.986 rew_mae=0.087 mask_acc=0.998 imag_return=-60.138 action_entropy=0.372 expert_agree=0.528
+[collect] 1,024,913 decisions (248/s), overdue hours per factory-day 852.6, learner waited 0%, buffer 1,024,913
+[train] upd 32500 (8.0/s) state=5.157 dyn=11.411 dt_mae=0.972 rew_mae=0.082 mask_acc=0.998 imag_return=-56.587 action_entropy=0.370 expert_agree=0.526
+[collect] 1,040,911 decisions (257/s), overdue hours per factory-day 1227.7, learner waited 0%, buffer 1,040,911
+[train] upd 33000 (8.1/s) state=5.087 dyn=11.262 dt_mae=0.966 rew_mae=0.081 mask_acc=0.998 imag_return=-58.736 action_entropy=0.365 expert_agree=0.519
+[collect] 1,056,898 decisions (258/s), overdue hours per factory-day 823.8, learner waited 0%, buffer 1,056,898
+[train] upd 33500 (8.0/s) state=5.046 dyn=11.189 dt_mae=0.955 rew_mae=0.085 mask_acc=0.998 imag_return=-61.051 action_entropy=0.366 expert_agree=0.522
+[collect] 1,072,926 decisions (257/s), overdue hours per factory-day 1136.7, learner waited 0%, buffer 1,072,926
+[train] upd 34000 (8.1/s) state=4.970 dyn=11.106 dt_mae=0.946 rew_mae=0.080 mask_acc=0.998 imag_return=-59.250 action_entropy=0.365 expert_agree=0.517
+[collect] 1,088,914 decisions (260/s), overdue hours per factory-day 895.4, learner waited 0%, buffer 1,088,914
+[train] upd 34500 (7.8/s) state=4.880 dyn=11.047 dt_mae=0.938 rew_mae=0.079 mask_acc=0.998 imag_return=-58.553 action_entropy=0.372 expert_agree=0.517
+[collect] 1,104,927 decisions (249/s), overdue hours per factory-day 1022.3, learner waited 0%, buffer 1,104,927
+[train] upd 35000 (7.9/s) state=4.776 dyn=10.866 dt_mae=0.926 rew_mae=0.072 mask_acc=0.998 imag_return=-55.300 action_entropy=0.371 expert_agree=0.523
+[collect] 1,120,914 decisions (252/s), overdue hours per factory-day 922.2, learner waited 0%, buffer 1,120,914
+[train] upd 35500 (7.8/s) state=4.777 dyn=10.821 dt_mae=0.921 rew_mae=0.079 mask_acc=0.998 imag_return=-56.777 action_entropy=0.374 expert_agree=0.519
+[collect] 1,136,991 decisions (250/s), overdue hours per factory-day 873.6, learner waited 0%, buffer 1,136,991
+[train] upd 36000 (8.1/s) state=4.723 dyn=10.807 dt_mae=0.922 rew_mae=0.075 mask_acc=0.998 imag_return=-58.587 action_entropy=0.377 expert_agree=0.514
+[collect] 1,152,898 decisions (258/s), overdue hours per factory-day 906.2, learner waited 0%, buffer 1,152,898
+[train] upd 36500 (8.1/s) state=4.629 dyn=10.590 dt_mae=0.904 rew_mae=0.075 mask_acc=0.998 imag_return=-57.769 action_entropy=0.375 expert_agree=0.522
+[collect] 1,168,911 decisions (259/s), overdue hours per factory-day 878.5, learner waited 0%, buffer 1,168,911
+[train] upd 37000 (8.1/s) state=4.575 dyn=10.530 dt_mae=0.896 rew_mae=0.074 mask_acc=0.998 imag_return=-56.678 action_entropy=0.359 expert_agree=0.526
+[collect] 1,184,915 decisions (260/s), overdue hours per factory-day 1051.7, learner waited 0%, buffer 1,184,915
+[train] upd 37500 (7.7/s) state=4.508 dyn=10.424 dt_mae=0.886 rew_mae=0.067 mask_acc=0.998 imag_return=-55.067 action_entropy=0.357 expert_agree=0.522
+[collect] 1,200,912 decisions (246/s), overdue hours per factory-day 749.4, learner waited 0%, buffer 1,200,912
+[train] upd 38000 (8.1/s) state=4.468 dyn=10.333 dt_mae=0.878 rew_mae=0.070 mask_acc=0.998 imag_return=-59.052 action_entropy=0.359 expert_agree=0.522
+[collect] 1,216,948 decisions (260/s), overdue hours per factory-day 1232.1, learner waited 0%, buffer 1,216,948
+[train] upd 38500 (8.1/s) state=4.381 dyn=10.295 dt_mae=0.869 rew_mae=0.066 mask_acc=0.998 imag_return=-53.395 action_entropy=0.385 expert_agree=0.537
+[collect] 1,232,912 decisions (259/s), overdue hours per factory-day 682.1, learner waited 0%, buffer 1,232,912
+[train] upd 39000 (8.0/s) state=4.379 dyn=10.216 dt_mae=0.857 rew_mae=0.072 mask_acc=0.998 imag_return=-61.684 action_entropy=0.355 expert_agree=0.529
+[collect] 1,248,901 decisions (257/s), overdue hours per factory-day 1234.2, learner waited 0%, buffer 1,248,901
+[train] upd 39500 (8.1/s) state=4.355 dyn=10.093 dt_mae=0.858 rew_mae=0.069 mask_acc=0.998 imag_return=-57.284 action_entropy=0.354 expert_agree=0.527
+[collect] 1,264,896 decisions (259/s), overdue hours per factory-day 634.8, learner waited 0%, buffer 1,264,896
+[train] upd 40000 (8.0/s) state=4.294 dyn=10.100 dt_mae=0.854 rew_mae=0.071 mask_acc=0.998 imag_return=-59.482 action_entropy=0.358 expert_agree=0.523
+[collect] 1,280,920 decisions (258/s), overdue hours per factory-day 1332.8, learner waited 0%, buffer 1,280,920
+[validation 5 seeds x 21d] tardy incl. unfinished 5626.75 (finished only 284.76), open jobs 274 (best 3668.62 at update 10,000)
+[train] upd 40500 (3.8/s) state=4.213 dyn=9.983 dt_mae=0.845 rew_mae=0.067 mask_acc=0.998 imag_return=-53.649 action_entropy=0.365 expert_agree=0.527
+[collect] 1,296,912 decisions (120/s), overdue hours per factory-day 633.6, learner waited 0%, buffer 1,296,912
+[train] upd 41000 (8.1/s) state=4.193 dyn=9.959 dt_mae=0.841 rew_mae=0.066 mask_acc=0.998 imag_return=-52.178 action_entropy=0.365 expert_agree=0.529
+[collect] 1,312,922 decisions (260/s), overdue hours per factory-day 1315.4, learner waited 0%, buffer 1,312,922
+[train] upd 41500 (8.1/s) state=4.137 dyn=9.815 dt_mae=0.834 rew_mae=0.062 mask_acc=0.998 imag_return=-52.359 action_entropy=0.372 expert_agree=0.540
+[collect] 1,328,896 decisions (258/s), overdue hours per factory-day 615.5, learner waited 0%, buffer 1,328,896
+[train] upd 42000 (8.1/s) state=4.084 dyn=9.797 dt_mae=0.825 rew_mae=0.064 mask_acc=0.998 imag_return=-58.212 action_entropy=0.368 expert_agree=0.526
+[collect] 1,344,923 decisions (261/s), overdue hours per factory-day 1235.0, learner waited 0%, buffer 1,344,923
+[train] upd 42500 (7.9/s) state=4.032 dyn=9.673 dt_mae=0.822 rew_mae=0.057 mask_acc=0.999 imag_return=-50.148 action_entropy=0.363 expert_agree=0.530
+[collect] 1,360,912 decisions (254/s), overdue hours per factory-day 659.4, learner waited 0%, buffer 1,360,912
+[train] upd 43000 (7.7/s) state=4.033 dyn=9.706 dt_mae=0.817 rew_mae=0.063 mask_acc=0.999 imag_return=-53.280 action_entropy=0.360 expert_agree=0.524
+[collect] 1,376,908 decisions (248/s), overdue hours per factory-day 1267.3, learner waited 0%, buffer 1,376,908
+[train] upd 43500 (8.1/s) state=3.972 dyn=9.656 dt_mae=0.811 rew_mae=0.061 mask_acc=0.999 imag_return=-56.159 action_entropy=0.367 expert_agree=0.534
+[collect] 1,392,912 decisions (258/s), overdue hours per factory-day 722.0, learner waited 0%, buffer 1,392,912
+[train] upd 44000 (8.1/s) state=3.977 dyn=9.631 dt_mae=0.805 rew_mae=0.061 mask_acc=0.999 imag_return=-57.530 action_entropy=0.359 expert_agree=0.519
+[collect] 1,408,925 decisions (260/s), overdue hours per factory-day 1160.4, learner waited 0%, buffer 1,408,925
+[train] upd 44500 (8.0/s) state=3.875 dyn=9.469 dt_mae=0.794 rew_mae=0.056 mask_acc=0.999 imag_return=-52.319 action_entropy=0.376 expert_agree=0.525
+[collect] 1,424,913 decisions (256/s), overdue hours per factory-day 706.5, learner waited 0%, buffer 1,424,913
+[train] upd 45000 (8.1/s) state=3.884 dyn=9.439 dt_mae=0.791 rew_mae=0.059 mask_acc=0.999 imag_return=-54.323 action_entropy=0.372 expert_agree=0.518
+[collect] 1,440,925 decisions (258/s), overdue hours per factory-day 1217.4, learner waited 0%, buffer 1,440,925
+[train] upd 45500 (7.6/s) state=3.812 dyn=9.392 dt_mae=0.784 rew_mae=0.055 mask_acc=0.999 imag_return=-57.232 action_entropy=0.377 expert_agree=0.522
+[collect] 1,456,913 decisions (242/s), overdue hours per factory-day 772.4, learner waited 0%, buffer 1,456,913
+[train] upd 46000 (7.9/s) state=3.806 dyn=9.389 dt_mae=0.785 rew_mae=0.057 mask_acc=0.999 imag_return=-50.780 action_entropy=0.375 expert_agree=0.516
+[collect] 1,472,909 decisions (253/s), overdue hours per factory-day 1126.8, learner waited 0%, buffer 1,472,909
+[train] upd 46500 (8.0/s) state=3.783 dyn=9.287 dt_mae=0.780 rew_mae=0.061 mask_acc=0.999 imag_return=-54.413 action_entropy=0.364 expert_agree=0.520
+[collect] 1,488,914 decisions (257/s), overdue hours per factory-day 807.5, learner waited 0%, buffer 1,488,914
+[train] upd 47000 (8.1/s) state=3.750 dyn=9.238 dt_mae=0.773 rew_mae=0.056 mask_acc=0.999 imag_return=-53.858 action_entropy=0.375 expert_agree=0.521
+[collect] 1,504,990 decisions (260/s), overdue hours per factory-day 1156.6, learner waited 0%, buffer 1,504,990
+[train] upd 47500 (8.1/s) state=3.687 dyn=9.222 dt_mae=0.767 rew_mae=0.056 mask_acc=0.999 imag_return=-49.358 action_entropy=0.373 expert_agree=0.524
+[collect] 1,520,914 decisions (258/s), overdue hours per factory-day 874.8, learner waited 0%, buffer 1,520,914
+[train] upd 48000 (8.1/s) state=3.698 dyn=9.207 dt_mae=0.766 rew_mae=0.055 mask_acc=0.999 imag_return=-49.082 action_entropy=0.366 expert_agree=0.528
+[collect] 1,536,926 decisions (259/s), overdue hours per factory-day 1105.5, learner waited 0%, buffer 1,536,926
+[train] upd 48500 (7.6/s) state=3.640 dyn=9.133 dt_mae=0.758 rew_mae=0.053 mask_acc=0.999 imag_return=-50.609 action_entropy=0.375 expert_agree=0.531
+[collect] 1,552,898 decisions (244/s), overdue hours per factory-day 854.7, learner waited 0%, buffer 1,552,898
+[train] upd 49000 (7.9/s) state=3.635 dyn=9.087 dt_mae=0.756 rew_mae=0.050 mask_acc=0.999 imag_return=-52.786 action_entropy=0.379 expert_agree=0.533
+[collect] 1,568,926 decisions (252/s), overdue hours per factory-day 954.2, learner waited 0%, buffer 1,568,926
+[train] upd 49500 (8.0/s) state=3.604 dyn=9.063 dt_mae=0.749 rew_mae=0.057 mask_acc=0.999 imag_return=-51.851 action_entropy=0.366 expert_agree=0.530
+[collect] 1,584,930 decisions (256/s), overdue hours per factory-day 873.7, learner waited 0%, buffer 1,584,930
+[train] upd 50000 (8.1/s) state=3.571 dyn=9.023 dt_mae=0.749 rew_mae=0.053 mask_acc=0.999 imag_return=-50.395 action_entropy=0.356 expert_agree=0.531
+[collect] 1,600,926 decisions (259/s), overdue hours per factory-day 958.7, learner waited 0%, buffer 1,600,926
+[validation 5 seeds x 21d] tardy incl. unfinished 5324.32 (finished only 256.85), open jobs 266 (best 3668.62 at update 10,000)
+[train] upd 50500 (4.1/s) state=3.554 dyn=8.950 dt_mae=0.743 rew_mae=0.050 mask_acc=0.999 imag_return=-52.829 action_entropy=0.355 expert_agree=0.532
+[collect] 1,616,898 decisions (131/s), overdue hours per factory-day 891.8, learner waited 0%, buffer 1,616,898
+[train] upd 51000 (7.7/s) state=3.494 dyn=8.938 dt_mae=0.738 rew_mae=0.050 mask_acc=0.999 imag_return=-51.801 action_entropy=0.362 expert_agree=0.529
+[collect] 1,632,926 decisions (246/s), overdue hours per factory-day 919.6, learner waited 0%, buffer 1,632,926
+[train] upd 51500 (8.0/s) state=3.501 dyn=8.900 dt_mae=0.731 rew_mae=0.049 mask_acc=0.999 imag_return=-52.835 action_entropy=0.351 expert_agree=0.523
+[collect] 1,648,914 decisions (255/s), overdue hours per factory-day 1006.8, learner waited 0%, buffer 1,648,914
+[train] upd 52000 (8.1/s) state=3.441 dyn=8.854 dt_mae=0.727 rew_mae=0.053 mask_acc=0.999 imag_return=-53.438 action_entropy=0.348 expert_agree=0.524
+[collect] 1,664,911 decisions (258/s), overdue hours per factory-day 895.3, learner waited 0%, buffer 1,664,911
+[train] upd 52500 (8.1/s) state=3.403 dyn=8.782 dt_mae=0.723 rew_mae=0.046 mask_acc=0.999 imag_return=-48.224 action_entropy=0.370 expert_agree=0.532
+[collect] 1,680,915 decisions (258/s), overdue hours per factory-day 929.4, learner waited 0%, buffer 1,680,915
+[train] upd 53000 (8.1/s) state=3.419 dyn=8.826 dt_mae=0.722 rew_mae=0.049 mask_acc=0.999 imag_return=-51.800 action_entropy=0.367 expert_agree=0.531
+[collect] 1,696,896 decisions (258/s), overdue hours per factory-day 703.6, learner waited 0%, buffer 1,696,896
+[train] upd 53500 (7.8/s) state=3.378 dyn=8.747 dt_mae=0.719 rew_mae=0.045 mask_acc=0.999 imag_return=-47.393 action_entropy=0.355 expert_agree=0.524
+[collect] 1,712,915 decisions (251/s), overdue hours per factory-day 1054.3, learner waited 0%, buffer 1,712,915
+[train] upd 54000 (7.8/s) state=3.347 dyn=8.746 dt_mae=0.711 rew_mae=0.045 mask_acc=0.999 imag_return=-48.889 action_entropy=0.346 expert_agree=0.530
+[collect] 1,728,912 decisions (250/s), overdue hours per factory-day 651.7, learner waited 0%, buffer 1,728,912
+[train] upd 54500 (8.0/s) state=3.316 dyn=8.715 dt_mae=0.711 rew_mae=0.047 mask_acc=0.999 imag_return=-49.409 action_entropy=0.340 expert_agree=0.529
+[collect] 1,744,901 decisions (256/s), overdue hours per factory-day 897.3, learner waited 0%, buffer 1,744,901
+[train] upd 55000 (8.0/s) state=3.298 dyn=8.646 dt_mae=0.708 rew_mae=0.045 mask_acc=0.999 imag_return=-50.013 action_entropy=0.330 expert_agree=0.533
+[collect] 1,760,896 decisions (256/s), overdue hours per factory-day 608.4, learner waited 0%, buffer 1,760,896
+[train] upd 55500 (7.8/s) state=3.309 dyn=8.633 dt_mae=0.704 rew_mae=0.045 mask_acc=0.999 imag_return=-49.594 action_entropy=0.343 expert_agree=0.536
+[collect] 1,776,904 decisions (250/s), overdue hours per factory-day 1086.8, learner waited 0%, buffer 1,776,904
+[train] upd 56000 (8.0/s) state=3.287 dyn=8.603 dt_mae=0.703 rew_mae=0.047 mask_acc=0.999 imag_return=-48.151 action_entropy=0.343 expert_agree=0.529
+[collect] 1,792,896 decisions (257/s), overdue hours per factory-day 709.3, learner waited 0%, buffer 1,792,896
+[train] upd 56500 (7.6/s) state=3.247 dyn=8.539 dt_mae=0.696 rew_mae=0.044 mask_acc=0.999 imag_return=-48.015 action_entropy=0.367 expert_agree=0.518
+[collect] 1,808,904 decisions (245/s), overdue hours per factory-day 1080.2, learner waited 0%, buffer 1,808,904
+[train] upd 57000 (7.9/s) state=3.207 dyn=8.515 dt_mae=0.695 rew_mae=0.043 mask_acc=0.999 imag_return=-45.502 action_entropy=0.363 expert_agree=0.528
+[collect] 1,824,912 decisions (252/s), overdue hours per factory-day 671.0, learner waited 0%, buffer 1,824,912
+[train] upd 57500 (8.0/s) state=3.198 dyn=8.445 dt_mae=0.693 rew_mae=0.043 mask_acc=0.999 imag_return=-48.217 action_entropy=0.353 expert_agree=0.529
+[collect] 1,840,908 decisions (257/s), overdue hours per factory-day 1086.6, learner waited 0%, buffer 1,840,908
+[train] upd 58000 (8.0/s) state=3.175 dyn=8.446 dt_mae=0.689 rew_mae=0.043 mask_acc=0.999 imag_return=-49.613 action_entropy=0.375 expert_agree=0.534
+[collect] 1,856,896 decisions (257/s), overdue hours per factory-day 796.4, learner waited 0%, buffer 1,856,896
+[train] upd 58500 (8.1/s) state=3.150 dyn=8.421 dt_mae=0.690 rew_mae=0.043 mask_acc=0.999 imag_return=-50.568 action_entropy=0.359 expert_agree=0.521
+[collect] 1,872,924 decisions (259/s), overdue hours per factory-day 1193.9, learner waited 0%, buffer 1,872,924
+[train] upd 59000 (7.9/s) state=3.108 dyn=8.376 dt_mae=0.685 rew_mae=0.043 mask_acc=0.999 imag_return=-49.383 action_entropy=0.362 expert_agree=0.528
+[collect] 1,888,977 decisions (254/s), overdue hours per factory-day 857.4, learner waited 0%, buffer 1,888,977
+[train] upd 59500 (7.6/s) state=3.112 dyn=8.431 dt_mae=0.684 rew_mae=0.041 mask_acc=0.999 imag_return=-50.360 action_entropy=0.348 expert_agree=0.524
+[collect] 1,904,924 decisions (242/s), overdue hours per factory-day 1158.5, learner waited 0%, buffer 1,904,924
+[train] upd 60000 (8.0/s) state=3.106 dyn=8.395 dt_mae=0.684 rew_mae=0.039 mask_acc=0.999 imag_return=-54.432 action_entropy=0.350 expert_agree=0.523
+[collect] 1,920,914 decisions (255/s), overdue hours per factory-day 837.9, learner waited 0%, buffer 1,920,914
+[validation 5 seeds x 21d] tardy incl. unfinished 5693.76 (finished only 244.13), open jobs 276 (best 3668.62 at update 10,000)
+[train] upd 60500 (4.1/s) state=3.058 dyn=8.313 dt_mae=0.678 rew_mae=0.043 mask_acc=0.999 imag_return=-52.021 action_entropy=0.361 expert_agree=0.527
+[collect] 1,936,908 decisions (132/s), overdue hours per factory-day 1146.5, learner waited 0%, buffer 1,936,908
+[train] upd 61000 (8.0/s) state=3.039 dyn=8.277 dt_mae=0.674 rew_mae=0.036 mask_acc=0.999 imag_return=-48.270 action_entropy=0.379 expert_agree=0.526
+[collect] 1,952,898 decisions (257/s), overdue hours per factory-day 774.3, learner waited 0%, buffer 1,952,898
+[train] upd 61500 (7.8/s) state=3.023 dyn=8.221 dt_mae=0.673 rew_mae=0.038 mask_acc=0.999 imag_return=-46.873 action_entropy=0.365 expert_agree=0.526
+[collect] 1,968,908 decisions (251/s), overdue hours per factory-day 1080.8, learner waited 0%, buffer 1,968,908
+[train] upd 62000 (7.8/s) state=3.023 dyn=8.249 dt_mae=0.666 rew_mae=0.045 mask_acc=0.999 imag_return=-50.609 action_entropy=0.354 expert_agree=0.527
+[collect] 1,984,914 decisions (249/s), overdue hours per factory-day 884.6, learner waited 0%, buffer 1,984,914
+[train] upd 62500 (8.0/s) state=2.998 dyn=8.226 dt_mae=0.663 rew_mae=0.039 mask_acc=0.999 imag_return=-49.285 action_entropy=0.343 expert_agree=0.535
+[collect] 2,000,908 decisions (255/s), overdue hours per factory-day 1128.9, learner waited 0%, buffer 2,000,908
+[train] upd 63000 (8.0/s) state=2.978 dyn=8.227 dt_mae=0.667 rew_mae=0.041 mask_acc=0.999 imag_return=-45.941 action_entropy=0.357 expert_agree=0.542
+[collect] 2,016,915 decisions (257/s), overdue hours per factory-day 858.9, learner waited 0%, buffer 2,016,915
+[train] upd 63500 (8.0/s) state=2.976 dyn=8.184 dt_mae=0.661 rew_mae=0.040 mask_acc=0.999 imag_return=-46.361 action_entropy=0.361 expert_agree=0.535
+[collect] 2,032,908 decisions (257/s), overdue hours per factory-day 993.8, learner waited 0%, buffer 2,032,908
+[train] upd 64000 (8.0/s) state=2.918 dyn=8.130 dt_mae=0.656 rew_mae=0.039 mask_acc=0.999 imag_return=-43.486 action_entropy=0.362 expert_agree=0.533
+[collect] 2,048,915 decisions (258/s), overdue hours per factory-day 875.5, learner waited 0%, buffer 2,048,915
+[train] upd 64500 (7.8/s) state=2.951 dyn=8.191 dt_mae=0.659 rew_mae=0.039 mask_acc=0.999 imag_return=-46.705 action_entropy=0.334 expert_agree=0.524
+[collect] 2,064,924 decisions (248/s), overdue hours per factory-day 1031.1, learner waited 0%, buffer 2,064,924
+[train] upd 65000 (7.9/s) state=2.906 dyn=8.117 dt_mae=0.654 rew_mae=0.037 mask_acc=0.999 imag_return=-46.033 action_entropy=0.349 expert_agree=0.530
+[collect] 2,080,899 decisions (252/s), overdue hours per factory-day 915.2, learner waited 0%, buffer 2,080,899
+[train] upd 65500 (7.8/s) state=2.900 dyn=8.175 dt_mae=0.652 rew_mae=0.038 mask_acc=0.999 imag_return=-47.739 action_entropy=0.347 expert_agree=0.534
+[collect] 2,096,924 decisions (250/s), overdue hours per factory-day 1061.6, learner waited 0%, buffer 2,096,924
+[train] upd 66000 (8.0/s) state=2.893 dyn=8.073 dt_mae=0.644 rew_mae=0.037 mask_acc=0.999 imag_return=-44.955 action_entropy=0.341 expert_agree=0.538
+[collect] 2,112,995 decisions (257/s), overdue hours per factory-day 861.4, learner waited 0%, buffer 2,112,995
+[train] upd 66500 (7.9/s) state=2.863 dyn=8.015 dt_mae=0.641 rew_mae=0.038 mask_acc=0.999 imag_return=-43.231 action_entropy=0.348 expert_agree=0.530
+[collect] 2,128,910 decisions (252/s), overdue hours per factory-day 950.7, learner waited 0%, buffer 2,128,910
+[train] upd 67000 (8.1/s) state=2.841 dyn=8.035 dt_mae=0.644 rew_mae=0.038 mask_acc=0.999 imag_return=-43.349 action_entropy=0.345 expert_agree=0.525
+[collect] 2,144,916 decisions (258/s), overdue hours per factory-day 973.6, learner waited 0%, buffer 2,144,916
+[train] upd 67500 (7.6/s) state=2.830 dyn=8.017 dt_mae=0.637 rew_mae=0.035 mask_acc=0.999 imag_return=-43.503 action_entropy=0.364 expert_agree=0.530
+[collect] 2,160,927 decisions (244/s), overdue hours per factory-day 966.3, learner waited 0%, buffer 2,160,927
+[train] upd 68000 (7.9/s) state=2.803 dyn=8.052 dt_mae=0.636 rew_mae=0.036 mask_acc=0.999 imag_return=-45.959 action_entropy=0.347 expert_agree=0.526
+[collect] 2,176,916 decisions (253/s), overdue hours per factory-day 1024.7, learner waited 0%, buffer 2,176,916
+[train] upd 68500 (7.9/s) state=2.813 dyn=8.008 dt_mae=0.632 rew_mae=0.038 mask_acc=0.999 imag_return=-46.211 action_entropy=0.366 expert_agree=0.532
+[collect] 2,192,927 decisions (253/s), overdue hours per factory-day 929.0, learner waited 0%, buffer 2,192,927
+[train] upd 69000 (8.0/s) state=2.805 dyn=8.006 dt_mae=0.633 rew_mae=0.035 mask_acc=0.999 imag_return=-47.432 action_entropy=0.359 expert_agree=0.528
+[collect] 2,208,900 decisions (256/s), overdue hours per factory-day 1031.1, learner waited 0%, buffer 2,208,900
+[train] upd 69500 (8.0/s) state=2.800 dyn=7.972 dt_mae=0.630 rew_mae=0.036 mask_acc=0.999 imag_return=-46.858 action_entropy=0.373 expert_agree=0.524
+[collect] 2,224,896 decisions (257/s), overdue hours per factory-day 889.7, learner waited 0%, buffer 2,224,896
+[train] upd 70000 (7.9/s) state=2.800 dyn=8.207 dt_mae=0.640 rew_mae=0.037 mask_acc=0.999 imag_return=-44.621 action_entropy=0.376 expert_agree=0.533
+[collect] 2,240,932 decisions (255/s), overdue hours per factory-day 921.7, learner waited 0%, buffer 2,240,932
+[validation 5 seeds x 21d] tardy incl. unfinished 5362.34 (finished only 320.48), open jobs 266 (best 3668.62 at update 10,000)
+[train] upd 70500 (4.1/s) state=2.776 dyn=7.833 dt_mae=0.624 rew_mae=0.041 mask_acc=0.999 imag_return=-48.767 action_entropy=0.366 expert_agree=0.529
+[collect] 2,256,976 decisions (132/s), overdue hours per factory-day 842.1, learner waited 0%, buffer 2,256,976
+[train] upd 71000 (8.0/s) state=2.706 dyn=7.831 dt_mae=0.621 rew_mae=0.036 mask_acc=0.999 imag_return=-47.040 action_entropy=0.376 expert_agree=0.540
+[collect] 2,272,900 decisions (255/s), overdue hours per factory-day 1045.8, learner waited 0%, buffer 2,272,900
+[train] upd 71500 (8.0/s) state=2.709 dyn=7.921 dt_mae=0.623 rew_mae=0.034 mask_acc=0.999 imag_return=-45.902 action_entropy=0.367 expert_agree=0.544
+[collect] 2,288,912 decisions (255/s), overdue hours per factory-day 839.5, learner waited 0%, buffer 2,288,912
+[train] upd 72000 (8.1/s) state=2.697 dyn=7.837 dt_mae=0.619 rew_mae=0.037 mask_acc=0.999 imag_return=-49.210 action_entropy=0.365 expert_agree=0.534
+[collect] 2,304,919 decisions (259/s), overdue hours per factory-day 1103.0, learner waited 0%, buffer 2,304,919
+[train] upd 72500 (7.7/s) state=2.685 dyn=7.877 dt_mae=0.618 rew_mae=0.034 mask_acc=0.999 imag_return=-42.606 action_entropy=0.359 expert_agree=0.536
+[collect] 2,320,912 decisions (247/s), overdue hours per factory-day 803.8, learner waited 0%, buffer 2,320,912
+[train] reached stop_at 2026-12-18 06:01 at update 72,587
+[validation 5 seeds x 21d] tardy incl. unfinished 5625.75 (finished only 319.35), open jobs 274 (best 3668.62 at update 10,000)
+training finished

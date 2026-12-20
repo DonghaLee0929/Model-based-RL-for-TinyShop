@@ -1,0 +1,16 @@
+{
+ "checkpoint": "best.pt",
+ "window": "predicted",
+ "seed": 42,
+ "start": 1881,
+ "context": 16,
+ "horizon": 15,
+ "seconds": 43.0,
+ "real_hours": 3.0562428792317706,
+ "dream_hours": 2.7646735877492574,
+ "state_match": 0.55,
+ "no_change_baseline": 0.45,
+ "dream_violations": 46,
+ "real_violations": 0,
+ "mp4": "results/r7_main/video/factory_predicted.mp4"
+}

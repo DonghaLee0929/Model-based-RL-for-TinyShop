@@ -1,0 +1,191 @@
+{
+ "condition": {
+  "seed": 42,
+  "days": 101,
+  "allow_wait": false,
+  "reward_mode": "accrual",
+  "actions": "most probable (r2dreamer evaluation)"
+ },
+ "train_state": {
+  "stage": "train",
+  "updates": 370000,
+  "env_steps": 11840919,
+  "policy_rows": 11840919,
+  "next_seed": 1663,
+  "best": {
+   "metric": "tardy_all_hw2",
+   "actions": "most probable",
+   "score": 21.957018624499817,
+   "updates": 370000
+  },
+  "validated_at": 370000
+ },
+ "hw2_rule_mode": {
+  "ws_default": 200.68,
+  "ws_best": 162.293,
+  "atcs_default": 147.545,
+  "atcs_best": 44.687
+ },
+ "world_model_policy": {
+  "wip_end": 26,
+  "overdue_open": 2,
+  "open_tardy_h": 3.5957782027947056,
+  "done_tardy_h": 1632.9637188690663,
+  "tardy_all": 33.76670214040979,
+  "tardy_all_hw2": 33.89491536911,
+  "late_share": 0.3255091473938557,
+  "late_mean_h": 1.7354819693232886,
+  "tardy": 34.12672348733681,
+  "se": 4.924664797756479,
+  "n": 100,
+  "done_per_day": 28.71,
+  "setup_per_day": 43.79,
+  "decisions": 23193,
+  "wait_share": 0.0,
+  "wall_s": 71.76387333869934,
+  "decisions_per_s": 323.18489681482896
+ },
+ "world_model_accuracy": {
+  "on_policy_trajectory": {
+   "h1": {
+    "dt_mae_min": 3.1948723793029785,
+    "reward_mae_h": 0.04423803836107254,
+    "state_symlog_rmse": 0.37336981296539307,
+    "mask_acc": 0.8646599054336548
+   },
+   "h5": {
+    "dt_mae_min": 4.78835391998291,
+    "reward_mae_h": 0.060795921832323074,
+    "state_symlog_rmse": 0.4403011202812195,
+    "mask_acc": 0.8200827240943909
+   },
+   "h15": {
+    "dt_mae_min": 5.877212047576904,
+    "reward_mae_h": 0.06576940417289734,
+    "state_symlog_rmse": 0.551491916179657,
+    "mask_acc": 0.7689567804336548
+   },
+   "sum15": {
+    "elapsed_true_mean_min": 94.48235321044922,
+    "elapsed_pred_mean_min": 96.43827819824219,
+    "elapsed_mae_min": 10.024081230163574,
+    "reward_true_mean_h": -1.038736343383789,
+    "reward_pred_mean_h": -0.7427076101303101,
+    "reward_mae_h": 0.5312999486923218
+   },
+   "baseline_dt_mae_min": 4.698182582855225
+  },
+  "on_noisy_atcs_trajectory": {
+   "h1": {
+    "dt_mae_min": 3.4788765907287598,
+    "reward_mae_h": 0.032471925020217896,
+    "state_symlog_rmse": 0.39882656931877136,
+    "mask_acc": 0.8635110259056091
+   },
+   "h5": {
+    "dt_mae_min": 4.840630531311035,
+    "reward_mae_h": 0.04064669832587242,
+    "state_symlog_rmse": 0.4697107970714569,
+    "mask_acc": 0.8365119695663452
+   },
+   "h15": {
+    "dt_mae_min": 5.570889472961426,
+    "reward_mae_h": 0.05542353168129921,
+    "state_symlog_rmse": 0.5877149701118469,
+    "mask_acc": 0.7926240563392639
+   },
+   "sum15": {
+    "elapsed_true_mean_min": 95.84233093261719,
+    "elapsed_pred_mean_min": 99.19903564453125,
+    "elapsed_mae_min": 9.840324401855469,
+    "reward_true_mean_h": -0.7205986380577087,
+    "reward_pred_mean_h": -0.46393561363220215,
+    "reward_mae_h": 0.42064613103866577
+   },
+   "baseline_dt_mae_min": 4.7090067863464355
+  }
+ },
+ "speed": {
+  "pydes_decisions_per_s_one_core": 10577.542309217342,
+  "world_model_decisions_per_s": 267577.78297444544
+ },
+ "rules_through_env": {
+  "ws_default": {
+   "wip_end": 30,
+   "overdue_open": 6,
+   "open_tardy_h": 19.79437547355386,
+   "done_tardy_h": 8876.042985929433,
+   "tardy_all": 183.54547513211114,
+   "tardy_all_hw2": 184.49714541451044,
+   "late_share": 0.6180435534047701,
+   "late_mean_h": 4.975300537697415,
+   "tardy": 186.01557078440993,
+   "se": 14.815513490801427,
+   "n": 100,
+   "done_per_day": 28.63,
+   "setup_per_day": 36.08,
+   "decisions": 23186,
+   "wait_share": 0.0,
+   "wall_s": 2.4901058673858643,
+   "decisions_per_s": 9311.250699690481
+  },
+  "ws_best": {
+   "wip_end": 27,
+   "overdue_open": 3,
+   "open_tardy_h": 9.876770808090805,
+   "done_tardy_h": 8245.38978772851,
+   "tardy_all": 170.328746049586,
+   "tardy_all_hw2": 171.21188852823911,
+   "late_share": 0.5945385413066021,
+   "late_mean_h": 4.799573580544533,
+   "tardy": 172.6180695267656,
+   "se": 13.371995682360355,
+   "n": 100,
+   "done_per_day": 28.66,
+   "setup_per_day": 36.48,
+   "decisions": 23197,
+   "wait_share": 0.0,
+   "wall_s": 2.504391670227051,
+   "decisions_per_s": 9262.528811197066
+  },
+  "atcs_default": {
+   "wip_end": 30,
+   "overdue_open": 6,
+   "open_tardy_h": 19.287445114662113,
+   "done_tardy_h": 6926.274293964364,
+   "tardy_all": 143.3059505999799,
+   "tardy_all_hw2": 144.04898179908145,
+   "late_share": 0.6944348427238161,
+   "late_mean_h": 3.457223364399722,
+   "tardy": 145.1541940753974,
+   "se": 14.917410532858302,
+   "n": 100,
+   "done_per_day": 28.63,
+   "setup_per_day": 35.54,
+   "decisions": 23185,
+   "wait_share": 0.0,
+   "wall_s": 2.3713481426239014,
+   "decisions_per_s": 9777.138828019471
+  },
+  "atcs_best": {
+   "wip_end": 25,
+   "overdue_open": 4,
+   "open_tardy_h": 17.349631305332878,
+   "done_tardy_h": 2108.683999113255,
+   "tardy_all": 43.8658933373849,
+   "tardy_all_hw2": 44.10858154395411,
+   "late_share": 0.22614107883817428,
+   "late_mean_h": 3.250815948652275,
+   "tardy": 44.13011508433739,
+   "se": 5.106544744527512,
+   "n": 100,
+   "done_per_day": 28.67,
+   "setup_per_day": 39.26,
+   "decisions": 23217,
+   "wait_share": 0.0,
+   "wall_s": 2.195213556289673,
+   "decisions_per_s": 10576.19197616524
+  }
+ },
+ "checkpoint": "best.pt"
+}

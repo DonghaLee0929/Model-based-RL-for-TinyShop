@@ -1,0 +1,879 @@
+{
+ "runs": [
+  {
+   "logdir": "results/r7_main",
+   "label": "r7"
+  },
+  {
+   "logdir": "results/r6_main",
+   "label": "r6 DreamerV3"
+  }
+ ],
+ "seeds": [
+  8001,
+  8002,
+  8003,
+  8004,
+  8005
+ ],
+ "days": 101,
+ "atcs_reference": {
+  "rule": "atcs_best",
+  "seeds": [
+   8001,
+   8002,
+   8003,
+   8004,
+   8005
+  ],
+  "days": 101,
+  "per_seed": [
+   {
+    "seed": 8001,
+    "tardy_all_hw2": 25.365688913099238,
+    "late_share": 0.15213615838832928,
+    "late_mean_h": 2.778836315860453,
+    "overdue_hours_per_day": 12.055078677760948
+   },
+   {
+    "seed": 8002,
+    "tardy_all_hw2": 16.384670071594943,
+    "late_share": 0.07785888077858881,
+    "late_mean_h": 3.5073434372007926,
+    "overdue_hours_per_day": 7.78088172001412
+   },
+   {
+    "seed": 8003,
+    "tardy_all_hw2": 56.62987177560235,
+    "late_share": 0.23743500866551126,
+    "late_mean_h": 3.975113870379874,
+    "overdue_hours_per_day": 26.969203521562694
+   },
+   {
+    "seed": 8004,
+    "tardy_all_hw2": 48.66246652187635,
+    "late_share": 0.20909404064760592,
+    "late_mean_h": 3.878834165650935,
+    "overdue_hours_per_day": 23.320822767545945
+   },
+   {
+    "seed": 8005,
+    "tardy_all_hw2": 53.82221322158127,
+    "late_share": 0.24766516776202005,
+    "late_mean_h": 3.6219743580910486,
+    "overdue_hours_per_day": 25.686680396229953
+   }
+  ],
+  "tardy_all_hw2": 40.172982100750836,
+  "late_share": 0.18483785124841107,
+  "late_mean_h": 3.5524204294366206,
+  "overdue_hours_per_day": 19.162533416622733
+ },
+ "curves": {
+  "r7": {
+   "sampled": [
+    {
+     "updates": 10000,
+     "tardy_all_hw2": 6669.8195131278135,
+     "tardy_src": "snapshots/update_0010000.pt",
+     "late_share": 0.8269843693521659,
+     "late_mean_h": 135.6577000217382,
+     "late_src": "snapshots/update_0010000.pt"
+    },
+    {
+     "updates": 20000,
+     "tardy_all_hw2": 1559.8004383389543,
+     "tardy_src": "snapshots/update_0020000.pt",
+     "late_share": 0.986094026554588,
+     "late_mean_h": 26.363666084457208,
+     "late_src": "snapshots/update_0020000.pt"
+    },
+    {
+     "updates": 30000,
+     "tardy_all_hw2": 1104.7100655829831,
+     "tardy_src": "snapshots/update_0030000.pt",
+     "late_share": 0.9696756303628519,
+     "late_mean_h": 18.983299442767613,
+     "late_src": "snapshots/update_0030000.pt"
+    },
+    {
+     "updates": 40000,
+     "tardy_all_hw2": 476.7099027402211,
+     "tardy_src": "snapshots/update_0040000.pt",
+     "late_share": 0.9291773794485747,
+     "late_mean_h": 8.541750966344992,
+     "late_src": "snapshots/update_0040000.pt"
+    },
+    {
+     "updates": 50000,
+     "tardy_all_hw2": 410.0429276200515,
+     "tardy_src": "snapshots/update_0050000.pt",
+     "late_share": 0.9295005811174502,
+     "late_mean_h": 7.340843902715567,
+     "late_src": "snapshots/update_0050000.pt"
+    },
+    {
+     "updates": 60000,
+     "tardy_all_hw2": 350.6559740023781,
+     "tardy_src": "snapshots/update_0060000.pt",
+     "late_share": 0.876978926895384,
+     "late_mean_h": 6.638294476608186,
+     "late_src": "snapshots/update_0060000.pt"
+    },
+    {
+     "updates": 70000,
+     "tardy_all_hw2": 309.6625449978616,
+     "tardy_src": "snapshots/update_0070000.pt",
+     "late_share": 0.8941650054903368,
+     "late_mean_h": 5.758302018255179,
+     "late_src": "snapshots/update_0070000.pt"
+    },
+    {
+     "updates": 80000,
+     "tardy_all_hw2": 286.67384328758004,
+     "tardy_src": "snapshots/update_0080000.pt",
+     "late_share": 0.8576103298715593,
+     "late_mean_h": 5.5335200466914864,
+     "late_src": "snapshots/update_0080000.pt"
+    },
+    {
+     "updates": 90000,
+     "tardy_all_hw2": 260.36777416701,
+     "tardy_src": "snapshots/update_0090000.pt",
+     "late_share": 0.7787345613000565,
+     "late_mean_h": 5.505768666323786,
+     "late_src": "snapshots/update_0090000.pt"
+    },
+    {
+     "updates": 100000,
+     "tardy_all_hw2": 229.29517169192036,
+     "tardy_src": "snapshots/update_0100000.pt",
+     "late_share": 0.7942278667810019,
+     "late_mean_h": 4.75678800075386,
+     "late_src": "snapshots/update_0100000.pt"
+    },
+    {
+     "updates": 110000,
+     "tardy_all_hw2": 325.15846875374274,
+     "tardy_src": "snapshots/update_0110000.pt",
+     "late_share": 0.8791376385964298,
+     "late_mean_h": 6.134682845257099,
+     "late_src": "snapshots/update_0110000.pt"
+    },
+    {
+     "updates": 120000,
+     "tardy_all_hw2": 244.16003300538628,
+     "tardy_src": "snapshots/update_0120000.pt",
+     "late_share": 0.8723246457966353,
+     "late_mean_h": 4.639198729614068,
+     "late_src": "snapshots/update_0120000.pt"
+    },
+    {
+     "updates": 130000,
+     "tardy_all_hw2": 201.74906537994616,
+     "tardy_src": "snapshots/update_0130000.pt",
+     "late_share": 0.8444950302566621,
+     "late_mean_h": 3.9527720357414777,
+     "late_src": "snapshots/update_0130000.pt"
+    },
+    {
+     "updates": 140000,
+     "tardy_all_hw2": 165.69288526877457,
+     "tardy_src": "snapshots/update_0140000.pt",
+     "late_share": 0.7657307340463724,
+     "late_mean_h": 3.5570749021883707,
+     "late_src": "snapshots/update_0140000.pt"
+    },
+    {
+     "updates": 150000,
+     "tardy_all_hw2": 186.2683306761498,
+     "tardy_src": "snapshots/update_0150000.pt",
+     "late_share": 0.798472837392089,
+     "late_mean_h": 3.847918257648936,
+     "late_src": "snapshots/update_0150000.pt"
+    },
+    {
+     "updates": 160000,
+     "tardy_all_hw2": 150.41829330648142,
+     "tardy_src": "snapshots/update_0160000.pt",
+     "late_share": 0.6894925079127828,
+     "late_mean_h": 3.5646102391936254,
+     "late_src": "snapshots/update_0160000.pt"
+    },
+    {
+     "updates": 170000,
+     "tardy_all_hw2": 98.81350161491645,
+     "tardy_src": "snapshots/update_0170000.pt",
+     "late_share": 0.5820198686970681,
+     "late_mean_h": 2.7237641731626416,
+     "late_src": "snapshots/update_0170000.pt"
+    },
+    {
+     "updates": 180000,
+     "tardy_all_hw2": 82.43494060524934,
+     "tardy_src": "snapshots/update_0180000.pt",
+     "late_share": 0.5192580570479368,
+     "late_mean_h": 2.569988175100991,
+     "late_src": "snapshots/update_0180000.pt"
+    },
+    {
+     "updates": 190000,
+     "tardy_all_hw2": 94.35374980941906,
+     "tardy_src": "snapshots/update_0190000.pt",
+     "late_share": 0.6078673706014849,
+     "late_mean_h": 2.544223920816152,
+     "late_src": "snapshots/update_0190000.pt"
+    },
+    {
+     "updates": 200000,
+     "tardy_all_hw2": 95.210239793968,
+     "tardy_src": "snapshots/update_0200000.pt",
+     "late_share": 0.6118356053910003,
+     "late_mean_h": 2.5281060417628525,
+     "late_src": "snapshots/update_0200000.pt"
+    },
+    {
+     "updates": 210000,
+     "tardy_all_hw2": 29420.81628580948,
+     "tardy_src": "snapshots/update_0210000.pt",
+     "late_share": 0.9859574410015968,
+     "late_mean_h": 497.32774483338835,
+     "late_src": "snapshots/update_0210000.pt"
+    },
+    {
+     "updates": 220000,
+     "tardy_all_hw2": 120.0448537231814,
+     "tardy_src": "snapshots/update_0220000.pt",
+     "late_share": 0.7111309124266114,
+     "late_mean_h": 2.7842467346460524,
+     "late_src": "snapshots/update_0220000.pt"
+    },
+    {
+     "updates": 230000,
+     "tardy_all_hw2": 83.94452254209102,
+     "tardy_src": "snapshots/update_0230000.pt",
+     "late_share": 0.555573222643759,
+     "late_mean_h": 2.4353108209181924,
+     "late_src": "snapshots/update_0230000.pt"
+    },
+    {
+     "updates": 240000,
+     "tardy_all_hw2": 71.76497461772423,
+     "tardy_src": "snapshots/update_0240000.pt",
+     "late_share": 0.5498021770863081,
+     "late_mean_h": 2.121914071416067,
+     "late_src": "snapshots/update_0240000.pt"
+    },
+    {
+     "updates": 250000,
+     "tardy_all_hw2": 87.74048862441394,
+     "tardy_src": "snapshots/update_0250000.pt",
+     "late_share": 0.6114130321220541,
+     "late_mean_h": 2.3488871744419435,
+     "late_src": "snapshots/update_0250000.pt"
+    }
+   ],
+   "most probable": [
+    {
+     "updates": 10000,
+     "tardy_all_hw2": 6012.322320395034,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.8070852651331155,
+     "late_src": "snapshots/update_0010000.pt",
+     "late_mean_h": 125.66273985410541,
+     "tardy_measured": 6012.322320395034
+    },
+    {
+     "updates": 20000,
+     "tardy_all_hw2": 1488.351363041199,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.9869248210876445,
+     "late_src": "snapshots/update_0020000.pt",
+     "late_mean_h": 25.1326012962809,
+     "tardy_measured": 1488.351363041199
+    },
+    {
+     "updates": 30000,
+     "tardy_all_hw2": 925.234235432748,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.9659438069577606,
+     "late_src": "snapshots/update_0030000.pt",
+     "late_mean_h": 15.956532377162006,
+     "tardy_measured": 925.234235432748
+    },
+    {
+     "updates": 40000,
+     "tardy_all_hw2": 379.09475752370656,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.9133629708159056,
+     "late_src": "snapshots/update_0040000.pt",
+     "late_mean_h": 6.8946422133142615,
+     "tardy_measured": 379.09475752370656
+    },
+    {
+     "updates": 50000,
+     "tardy_all_hw2": 304.9828941600248,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.9033020737297146,
+     "late_src": "snapshots/update_0050000.pt",
+     "late_mean_h": 5.592663117324835,
+     "tardy_measured": 304.9828941600248
+    },
+    {
+     "updates": 60000,
+     "tardy_all_hw2": 337.12226255786106,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.8190953828964291,
+     "late_src": "snapshots/update_0060000.pt",
+     "late_mean_h": 6.782634226643816,
+     "tardy_measured": 337.12226255786106
+    },
+    {
+     "updates": 70000,
+     "tardy_all_hw2": 219.46949872639522,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.8502269655135383,
+     "late_src": "snapshots/update_0070000.pt",
+     "late_mean_h": 4.276124865247107,
+     "tardy_measured": 219.46949872639522
+    },
+    {
+     "updates": 80000,
+     "tardy_all_hw2": 243.18707659818315,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.8257011760772178,
+     "late_src": "snapshots/update_0080000.pt",
+     "late_mean_h": 4.857846181568569,
+     "tardy_measured": 243.18707659818315
+    },
+    {
+     "updates": 90000,
+     "tardy_all_hw2": 199.27862880772904,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.6882916928870333,
+     "late_src": "snapshots/update_0090000.pt",
+     "late_mean_h": 4.730591330302048,
+     "tardy_measured": 199.27862880772904
+    },
+    {
+     "updates": 100000,
+     "tardy_all_hw2": 139.3774537454745,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.6282315913806705,
+     "late_src": "snapshots/update_0100000.pt",
+     "late_mean_h": 3.522142868571109,
+     "tardy_measured": 139.3774537454745
+    },
+    {
+     "updates": 110000,
+     "tardy_all_hw2": 242.70860966216188,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.8103744873892254,
+     "late_src": "snapshots/update_0110000.pt",
+     "late_mean_h": 4.971919509946131,
+     "tardy_measured": 242.70860966216188
+    },
+    {
+     "updates": 120000,
+     "tardy_all_hw2": 168.4471017474059,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.7720247716411386,
+     "late_src": "snapshots/update_0120000.pt",
+     "late_mean_h": 3.5234408228839484,
+     "tardy_measured": 168.4471017474059
+    },
+    {
+     "updates": 130000,
+     "tardy_all_hw2": 109.37415727140933,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.6666356007709657,
+     "late_src": "snapshots/update_0130000.pt",
+     "late_mean_h": 2.6671380688114064,
+     "tardy_measured": 109.37415727140933
+    },
+    {
+     "updates": 140000,
+     "tardy_all_hw2": 85.1574907092468,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.5526298622940512,
+     "late_src": "snapshots/update_0140000.pt",
+     "late_mean_h": 2.469600952088091,
+     "tardy_measured": 85.1574907092468
+    },
+    {
+     "updates": 150000,
+     "tardy_all_hw2": 111.86232252966359,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.6439711436796315,
+     "late_src": "snapshots/update_0150000.pt",
+     "late_mean_h": 2.7964358081969327,
+     "tardy_measured": 111.86232252966359
+    },
+    {
+     "updates": 160000,
+     "tardy_all_hw2": 72.07576327433321,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.4094570627607526,
+     "late_src": "snapshots/update_0160000.pt",
+     "late_mean_h": 2.8977931475821883,
+     "tardy_measured": 72.07576327433321
+    },
+    {
+     "updates": 170000,
+     "tardy_all_hw2": 49.92850635997164,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.3747855824229451,
+     "late_src": "snapshots/update_0170000.pt",
+     "late_mean_h": 2.1283996999999877,
+     "tardy_measured": 49.92850635997164
+    },
+    {
+     "updates": 180000,
+     "tardy_all_hw2": 47.36255132689139,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.3447502882786354,
+     "late_src": "snapshots/update_0180000.pt",
+     "late_mean_h": 2.1964207462805865,
+     "tardy_measured": 47.36255132689139
+    },
+    {
+     "updates": 190000,
+     "tardy_all_hw2": 77.8348349457187,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.5108761246633933,
+     "late_src": "snapshots/update_0190000.pt",
+     "late_mean_h": 2.4579868419636597,
+     "tardy_measured": 77.8348349457187
+    },
+    {
+     "updates": 200000,
+     "tardy_all_hw2": 68.26549323572216,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.4723811176292349,
+     "late_src": "snapshots/update_0200000.pt",
+     "late_mean_h": 2.219511887616417,
+     "tardy_measured": 68.26549323572216
+    },
+    {
+     "updates": 210000,
+     "tardy_all_hw2": 29664.0233052178,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.9855422093080716,
+     "late_src": "snapshots/update_0210000.pt",
+     "late_mean_h": 501.63995988597327,
+     "tardy_measured": 29664.0233052178
+    },
+    {
+     "updates": 220000,
+     "tardy_all_hw2": 108.42079865245648,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.6948315417283355,
+     "late_src": "snapshots/update_0220000.pt",
+     "late_mean_h": 2.5774529904103676,
+     "tardy_measured": 108.42079865245648
+    },
+    {
+     "updates": 230000,
+     "tardy_all_hw2": 39.72519785101382,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.3158657309892747,
+     "late_src": "snapshots/update_0230000.pt",
+     "late_mean_h": 1.9982371184029148,
+     "tardy_measured": 39.72519785101382
+    },
+    {
+     "updates": 240000,
+     "tardy_all_hw2": 29.872771870945865,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.23798629178186653,
+     "late_src": "snapshots/update_0240000.pt",
+     "late_mean_h": 1.8290317870126274,
+     "tardy_measured": 29.872771870945865
+    },
+    {
+     "updates": 250000,
+     "tardy_all_hw2": 43.86233010006156,
+     "tardy_src": "metrics.jsonl",
+     "late_share": 0.3522257296890071,
+     "late_src": "snapshots/update_0250000.pt",
+     "late_mean_h": 1.9431996612575613,
+     "tardy_measured": 43.86233010006156
+    }
+   ]
+  },
+  "r6 DreamerV3": {
+   "sampled": [
+    {
+     "updates": 10000,
+     "tardy_all_hw2": 14409.74466936836,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 20000,
+     "tardy_all_hw2": 1902.1862035313752,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 30000,
+     "tardy_all_hw2": 1310.5133023045153,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 40000,
+     "tardy_all_hw2": 669.7825645749988,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 50000,
+     "tardy_all_hw2": 452.4353254769086,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 60000,
+     "tardy_all_hw2": 311.2833087205139,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 70000,
+     "tardy_all_hw2": 206.88982791040152,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 80000,
+     "tardy_all_hw2": 223.91812791697512,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 90000,
+     "tardy_all_hw2": 793.9259197585286,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 100000,
+     "tardy_all_hw2": 262.24052608509885,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 110000,
+     "tardy_all_hw2": 217.4340841056281,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 120000,
+     "tardy_all_hw2": 209.5948400267253,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 130000,
+     "tardy_all_hw2": 197.25815728298502,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 140000,
+     "tardy_all_hw2": 194.11650822759546,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 150000,
+     "tardy_all_hw2": 140.15274164463352,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 160000,
+     "tardy_all_hw2": 172.24286252007818,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 170000,
+     "tardy_all_hw2": 125.09329694432665,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 180000,
+     "tardy_all_hw2": 94.25472194780194,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 190000,
+     "tardy_all_hw2": 2921.2026503322522,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 200000,
+     "tardy_all_hw2": 193.87613299205242,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 210000,
+     "tardy_all_hw2": 110.24393420190093,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 220000,
+     "tardy_all_hw2": 86.21812369390875,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 230000,
+     "tardy_all_hw2": 123.77462041694898,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 240000,
+     "tardy_all_hw2": 110.56048823302103,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    },
+    {
+     "updates": 250000,
+     "tardy_all_hw2": 292.8831451680197,
+     "tardy_src": "metrics.jsonl",
+     "late_share": null,
+     "late_src": null
+    }
+   ],
+   "most probable": [
+    {
+     "updates": 220000,
+     "tardy_all_hw2": 55.74414817088783,
+     "tardy_src": "best.pt",
+     "late_share": 0.36077671687872376,
+     "late_mean_h": 2.4215432361455393,
+     "late_src": "best.pt"
+    },
+    {
+     "updates": 250000,
+     "tardy_all_hw2": 267.0766490030951,
+     "tardy_src": "latest.pt",
+     "late_share": 0.8734624481407668,
+     "late_mean_h": 5.096386165105207,
+     "late_src": "latest.pt"
+    }
+   ]
+  }
+ },
+ "logged_vs_measured": [
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 10000,
+   "logged": 6012.322320395034,
+   "measured": 6012.322320395034
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 20000,
+   "logged": 1488.351363041199,
+   "measured": 1488.351363041199
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 30000,
+   "logged": 925.234235432748,
+   "measured": 925.234235432748
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 40000,
+   "logged": 379.09475752370656,
+   "measured": 379.09475752370656
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 50000,
+   "logged": 304.9828941600248,
+   "measured": 304.9828941600248
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 60000,
+   "logged": 337.12226255786106,
+   "measured": 337.12226255786106
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 70000,
+   "logged": 219.46949872639522,
+   "measured": 219.46949872639522
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 80000,
+   "logged": 243.18707659818315,
+   "measured": 243.18707659818315
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 90000,
+   "logged": 199.27862880772904,
+   "measured": 199.27862880772904
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 100000,
+   "logged": 139.3774537454745,
+   "measured": 139.3774537454745
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 110000,
+   "logged": 242.70860966216188,
+   "measured": 242.70860966216188
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 120000,
+   "logged": 168.4471017474059,
+   "measured": 168.4471017474059
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 130000,
+   "logged": 109.37415727140933,
+   "measured": 109.37415727140933
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 140000,
+   "logged": 85.1574907092468,
+   "measured": 85.1574907092468
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 150000,
+   "logged": 111.86232252966359,
+   "measured": 111.86232252966359
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 160000,
+   "logged": 72.07576327433321,
+   "measured": 72.07576327433321
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 170000,
+   "logged": 49.92850635997164,
+   "measured": 49.92850635997164
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 180000,
+   "logged": 47.36255132689139,
+   "measured": 47.36255132689139
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 190000,
+   "logged": 77.8348349457187,
+   "measured": 77.8348349457187
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 200000,
+   "logged": 68.26549323572216,
+   "measured": 68.26549323572216
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 210000,
+   "logged": 29664.0233052178,
+   "measured": 29664.0233052178
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 220000,
+   "logged": 108.42079865245648,
+   "measured": 108.42079865245648
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 230000,
+   "logged": 39.72519785101382,
+   "measured": 39.72519785101382
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 240000,
+   "logged": 29.872771870945865,
+   "measured": 29.872771870945865
+  },
+  {
+   "run": "r7",
+   "actions": "most probable",
+   "updates": 250000,
+   "logged": 43.86233010006156,
+   "measured": 43.86233010006156
+  }
+ ]
+}
