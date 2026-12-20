@@ -1,4 +1,4 @@
-"""Equal-budget ablation (slide 14): Ours against DreamerV3, both best.pt of a
+"""Equal-budget ablation: Ours against DreamerV3, both best.pt of a
 250,000-update run (results/r7_main, results/r6_main). DreamerV3 here has the same TinyShop
 additions as Ours (time to the next decision, mask, reward, observation) but no machine-event input.
 

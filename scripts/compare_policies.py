@@ -1,9 +1,9 @@
-"""E2 (project_plan.md 4.2): every policy on new seeds with common random numbers, and
+"""Every policy on the test scenarios with common random numbers, and
 confidence intervals of the paired differences from the seed-to-seed variation.
 
 Run from the project root:
-  python -m scripts.e2_multiseed                 (evaluate what is missing, then tables and figure)
-  python -m scripts.e2_multiseed --report-only   (tables and figure from results/e2/per_seed.json)
+  python -m scripts.compare_policies                 (evaluate what is missing, then tables and figure)
+  python -m scripts.compare_policies --report-only   (tables and figure from results/e2/per_seed.json)
 
 Each seed is one HW2 run (101 days, first daily batch dropped), the same for every policy. The
 seeds are new: training used 1000 and up (r6/r7 stopped below 1520), validation 8001-8005 picked
@@ -254,7 +254,7 @@ def figure(data, summary, seeds, out):
 
 def poster(w, h):
     """Poster version of figure() (viz/poster.py, slide 10): the same two panels for the final
-    model (results/e2_extra/final, written by scripts/e2_extra.py --final), drawn at w x h inches
+    model (results/e2_extra/final, written by scripts/compare_checkpoints.py --final), drawn at w x h inches
     with the poster's text sizes; the weighted sum at its validation pick (validation_ws)."""
     import sys
     sys.path.insert(0, ROOT)

@@ -24,7 +24,7 @@ IE532 텀 프로젝트. TinyShop에서 작업당 평균 납기 지연을 줄이�
 | `viz/rollout.py` | 궤적 첫 결정부터 걸러 낸 사후 잠재 상태, 그 지점에서 시작하는 열린 고리 예측 (간트·위반율 공용) |
 | `viz/checkpoint.py` | 실행 폴더의 체크포인트 읽기. `--device cpu`면 설정 안의 모든 `device`를 바꾼다 |
 | `configs/default.yaml` | 설정 기본값 |
-| `scripts/` | 확인 스크립트 (`check_*.py`), 실행 스크립트 (`run_dreamerv3`, `run_eval`), 여러 seed 평가 (`e2_multiseed.py`, `e2_extra.py`, `e4_behaviour.py`) |
+| `scripts/` | 확인 스크립트 (`check_*.py`), 실행 스크립트 (`run_dreamerv3`, `run_eval`), 여러 seed 평가 (`compare_policies.py`, `compare_checkpoints.py`, `behaviour_vs_atcs.py`) |
 
 ## 2. 새 PC 준비 (RTX 4090 PC)
 
@@ -262,10 +262,10 @@ seed 42 한 run의 SE는 하루 배치 평균끼리의 상관 때문에 실제 �
 - seed는 9001~9020이다. 학습 seed (1000부터), 검증 seed (8001~8005), 평가 seed (42)와 겹치지 않는다.
 
 ```bash
-.venv/bin/python -m scripts.e2_multiseed      # 규칙 80 run (CPU 8개, 30초) + 모델 4번 (GPU, 20 seed 한 배치, 2~3분씩)
-.venv/bin/python -m scripts.e4_behaviour      # E2 다음: r7 대 ATCS 최적의 행동 (같은 seed, r7 run은 E2와 같음)
+.venv/bin/python -m scripts.compare_policies      # 규칙 80 run (CPU 8개, 30초) + 모델 4번 (GPU, 20 seed 한 배치, 2~3분씩)
+.venv/bin/python -m scripts.behaviour_vs_atcs      # E2 다음: r7 대 ATCS 최적의 행동 (같은 seed, r7 run은 E2와 같음)
 # --report-only: 저장된 결과로 표와 그림만 다시 만든다
-.venv/bin/python -m viz.e4_figure             # E4 그림 (e4_per_seed.json만 읽음, CPU 몇 초)
+.venv/bin/python -m viz.late_jobs_figure             # E4 그림 (e4_per_seed.json만 읽음, CPU 몇 초)
 ```
 
 결과는 `results/e2/`에 저장된다.
@@ -277,7 +277,7 @@ seed 42 한 run의 SE는 하루 배치 평균끼리의 상관 때문에 실제 �
 | `e2_multiseed.pdf`, `e2_multiseed.png` | 상자 그림 + 짝지은 차이 구간 |
 | `e4_per_seed.json` | r7·ATCS의 행동 지표 (seed별) |
 | `e4_summary.md`, `e4_summary.json` | ATCS와 같은 선택 비율, 스테이션별 셋업·대기열·기계 상태 시간, 작업 종류별 늦은 작업, 짝지은 차이 |
-| `e4_behaviour.pdf`, `e4_behaviour.png` | 포스터 15번 그림 (`viz/e4_figure.py`): (a) 작업 종류별·전체 늦은 작업 비율, (b) 늦은 작업 하나의 평균 지연, (c) seed별 늦은 작업 지연의 중앙값·90%·99%·최댓값. 점은 seed, ◆는 평균. 값은 `e4_summary.md` 표에 있다 |
+| `e4_behaviour.pdf`, `e4_behaviour.png` | 포스터 15번 그림 (`viz/late_jobs_figure.py`): (a) 작업 종류별·전체 늦은 작업 비율, (b) 늦은 작업 하나의 평균 지연, (c) seed별 늦은 작업 지연의 중앙값·90%·99%·최댓값. 점은 seed, ◆는 평균. 값은 `e4_summary.md` 표에 있다 |
 
 결과 (2026-12-19, 20 seed 평균 HW2 지연, 분/작업):
 
@@ -293,7 +293,7 @@ seed 42 한 run의 SE는 하루 배치 평균끼리의 상관 때문에 실제 �
 다른 체크포인트를 같은 E2 조건으로 평가하고 위 정책들과 짝지어 비교할 때 (`results/e2/`는 읽기만 하고, 결과는 `results/e2_extra/`의 `per_seed.json`, `summary.md`, `summary.json`):
 
 ```bash
-.venv/bin/python -m scripts.e2_extra --model r7_cont=results/r7_cont:best.pt   # GPU, 20 seed 한 배치 약 3분
+.venv/bin/python -m scripts.compare_checkpoints --model r7_cont=results/r7_cont:best.pt   # GPU, 20 seed 한 배치 약 3분
 # --model은 여러 번 줄 수 있다. --against로 비교 대상 (기본 r7 atcs_best r6), --sampled로 표본 행동
 ```
 
@@ -372,9 +372,9 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python scripts/check_gantt.py results/check_
 .venv/bin/python -m viz.dream_band --logdir results/r7_cont --ckpt best.pt    # F4 (F1 창)
 .venv/bin/python -m viz.learning_curve --logdir results/r7_cont               # E3: 이어 학습은 원래 런 (r7_main)의 스냅샷 측정 캐시도 쓴다
 .venv/bin/python -m viz.experience --logdir results/r7_cont                   # F8: 학습 시간은 train.log의 프로세스별 구간 합 (멈춘 시간 제외)
-.venv/bin/python -m scripts.e2_extra --model r7_cont=results/r7_cont:best.pt --report-only --final r7_cont   # 최종 모델로 E2 표·그림 → results/e2_extra/final/
-.venv/bin/python -m scripts.e4_behaviour --logdir results/r7_cont --out results/e2_extra/final   # 최종 모델로 E4 (ATCS 줄은 results/e2/e4_per_seed.json에서 복사)
-.venv/bin/python -m viz.e4_figure --data results/e2_extra/final/e4_per_seed.json --out results/e2_extra/final/e4_behaviour
+.venv/bin/python -m scripts.compare_checkpoints --model r7_cont=results/r7_cont:best.pt --report-only --final r7_cont   # 최종 모델로 E2 표·그림 → results/e2_extra/final/
+.venv/bin/python -m scripts.behaviour_vs_atcs --logdir results/r7_cont --out results/e2_extra/final   # 최종 모델로 E4 (ATCS 줄은 results/e2/e4_per_seed.json에서 복사)
+.venv/bin/python -m viz.late_jobs_figure --data results/e2_extra/final/e4_per_seed.json --out results/e2_extra/final/e4_behaviour
 .venv/bin/python -m viz.speed --logdir results/r7_cont --replot              # F7 (r7_main에서 복사한 speed.json)
 .venv/bin/python -m scripts.collect_report                                   # 최종 그림·영상을 results/report/에 모으고 README (원본, 명령) 작성. 그림을 다시 그린 뒤 매번
 ```

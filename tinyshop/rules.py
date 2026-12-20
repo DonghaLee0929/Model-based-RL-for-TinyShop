@@ -18,7 +18,7 @@ W_BEST = W_DEFAULT.copy()
 W_BEST[1] = -0.16      # HW2's value (atcs_best / ws_best: HW2 reproduction and the stored E2 results)
 
 # Tuned ATCS (k1, k2) and weighted-sum w[1] (the other weights as W_DEFAULT): grid points of
-# scripts/e7_baselines.py, which checks that these are its picks. The decision rule is the same
+# scripts/rule_baselines.py, which checks that these are its picks. The decision rule is the same
 # in both; only the scenarios the parameters were picked on differ.
 TUNED = {
     "policy": {"atcs": (30.0, 1.5), "ws": -0.18},      # picked on validation scenarios 8001-8005,

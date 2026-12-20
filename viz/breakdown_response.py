@@ -1,8 +1,8 @@
-"""How the shop's tardiness responds to a machine breakdown, per policy (F9).
+"""How the shop's tardiness responds to a machine breakdown, per policy.
 
 Runs Ours (--model, default results/r7_cont best.pt), DreamerV3 (results/r6_main
 best.pt) and ATCS (k1 = 30, k2 = 1.5, the HW2 best) on the 20 E2 seeds
-(scripts/e2_multiseed.SEEDS), eval.days each, the learned policies
+(scripts/compare_policies.SEEDS), eval.days each, the learned policies
 with the most probable action in one batch as agent/evaluate.evaluate_policies. Per decision
 it keeps the time, the machine states (viz/decode.py) and the tardiness accrued in the
 interval before it (the env's reward_accrual: overdue unfinished jobs x elapsed hours).
@@ -189,7 +189,7 @@ def main():
     logdir, ckpt = args.model.rsplit(":", 1)
     POLICIES[0] = POLICIES[0][:3] + ((logdir.rstrip("/"), ckpt),)
     os.makedirs(args.out, exist_ok=True)
-    spec = importlib.util.spec_from_file_location("e2", os.path.join(ROOT, "scripts", "e2_multiseed.py"))
+    spec = importlib.util.spec_from_file_location("e2", os.path.join(ROOT, "scripts", "compare_policies.py"))
     e2 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(e2)
     seeds, days = list(e2.SEEDS), int(load_config().eval.days)

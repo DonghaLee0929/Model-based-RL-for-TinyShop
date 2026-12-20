@@ -1,4 +1,4 @@
-"""Open-loop accuracy of each quantity the world model predicts (F6; it replaces the old F2).
+"""Open-loop accuracy of each quantity the world model predicts.
 
 The trajectory and windows of viz/accuracy.py (TRAJS: the learned policy; eval days and
 seed; the same `windows` random cuts and the same torch seed, so the numbers it shares with

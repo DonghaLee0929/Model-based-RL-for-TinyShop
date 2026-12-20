@@ -1,4 +1,4 @@
-"""Method overview (F0): how our method (Ours) trains, drawn after DreamerV3 (Hafner et al., arXiv v2)
+"""Method overview: how our method (Ours) trains, drawn after DreamerV3 (Hafner et al., arXiv v2)
 Fig. 3, "Training process of Dreamer".
 
 (a) World model learning on replayed decisions 1-3: the encoder reads the observation x_t (shop
@@ -465,8 +465,10 @@ def poster_panel_a(cv, icons):
                    lw=1.7)
 
 
-def poster_panel_b(cv, icon, H):
-    """Panel (b) for the poster: as panel_b, the start observation a shop icon."""
+def poster_panel_b(cv, icon, H, B, T):
+    """Panel (b) for the poster: as panel_b, the start observation a shop icon. The note under the
+    drawing gives the imagination's size: H decisions ahead, one trajectory from each of the B x T
+    real states of a replayed batch (B sequences of T decisions)."""
     D, P = style.DREAM, style.SECOND
     gxs = [12.0, 38.0, 64.0]
     y_lat, y_enc, y_ico = 30.0, 17.0, 3.0
@@ -491,8 +493,10 @@ def poster_panel_b(cv, icon, H):
         transition(cv, anchors[i], anchors[i + 1], 62.0, label=None, event_label=rf"$\hat{{e}}_{i + 2}$", fs=12,
                    lw=1.7)
     cv.text(gxs[-1] + 7.0, y_lat + 15.4, r"$\cdots$", fs=12, color=INK2, ha="left")
-    cv.text((gxs[1] + gxs[2]) / 2 + 6, y_ico + 4.5, f"H = {H} imagined decisions", fs=10, color=INK2)
-    cv.text((gxs[1] + gxs[2]) / 2 + 6, y_ico, r"$a_k\sim\pi(\cdot\,|\,h_k, z_k, \hat{m}_k)$", fs=10, color=INK2)
+    note = [f"H = {H} imagined decisions", f"{B * T:,} trajectories at once,",
+            f"from {B} sequences × {T} real states", r"$a_k\sim\pi(\cdot\,|\,h_k, z_k, \hat{m}_k)$"]
+    for i, text in enumerate(note):                 # centred under h2-h3, clear of the key on the right
+        cv.text((gxs[1] + gxs[2]) / 2 - 1, y_ico + 4.5 * (len(note) - 1 - i), text, fs=10, color=INK2)
 
 
 def _text_width(text, size):
@@ -535,7 +539,8 @@ def poster(w, h, logdir=POSTER_RUN):
     ax_a = fig.add_axes([0.0, bottom / h, wa / w, ch])
     ax_b = fig.add_axes([(wa + gap) / w, bottom / h, wb / w, ch])
     poster_panel_a(Canvas(ax_a, (-2, 108), (-4, 69)), icons)
-    poster_panel_b(Canvas(ax_b, (-1, 74.5), (-4, 69)), icons[-1], int(cfg.model.imag_horizon))
+    poster_panel_b(Canvas(ax_b, (-1, 74.5), (-4, 69)), icons[-1], int(cfg.model.imag_horizon),
+                   int(cfg.batch_size), int(cfg.batch_length))
     from matplotlib.transforms import offset_copy
     for ax, title in ((ax_a, "(a) World model learning"), (ax_b, "(b) Actor-critic learning in imagination")):
         ax.text(0.0, 1.0, title, transform=offset_copy(ax.transAxes, fig=fig, y=0.06, units="inches"),

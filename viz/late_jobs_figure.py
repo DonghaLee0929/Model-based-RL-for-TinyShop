@@ -1,12 +1,12 @@
-"""E4 figure: tardy jobs and their tardiness by job type, model-based reinforcement learning against ATCS.
+"""Tardy jobs and their tardiness by job type, model-based reinforcement learning against ATCS.
 
-Reads results/e2/e4_per_seed.json (scripts/e4_behaviour.py; the 20 seeds and runs of E2).
+Reads results/e2/e4_per_seed.json (scripts/behaviour_vs_atcs.py; the 20 seeds and runs of E2).
 One dot per seed, a diamond at the mean over seeds. (a) share of jobs late, by job type and
 over all jobs; (b) mean lateness of a late job; (c) per seed, the median, 90th and 99th
 percentile and the maximum lateness of its late jobs. Job types and stations are numbered
 1-4 as in the HW2 handout. CPU only.
 
-  python -m viz.e4_figure [--data results/e2/e4_per_seed.json] [--out results/e2/e4_behaviour]
+  python -m viz.late_jobs_figure [--data results/e2/e4_per_seed.json] [--out results/e2/e4_behaviour]
 """
 import argparse
 import json

@@ -1,4 +1,4 @@
-"""Check 3a: the training update ("joint") and the world-model-only update used by the
+"""The training update ("joint") and the world-model-only update used by the
 model checks ("wm") run on a small model with a little rule data."""
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

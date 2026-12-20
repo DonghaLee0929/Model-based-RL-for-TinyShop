@@ -1,1 +1,1 @@
-"""Figures and animations for the poster and the video."""
+"""Figures and the factory video."""

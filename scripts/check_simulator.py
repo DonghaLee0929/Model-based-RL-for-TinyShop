@@ -1,4 +1,4 @@
-"""Check 4: simulator invariants, input distributions against the spec, and the reward loophole
+"""Simulator invariants, input distributions against the spec, and the reward loophole
 (policies that leave late jobs unfinished). About 1 minute."""
 import sys, numpy as np
 import os; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

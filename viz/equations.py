@@ -1,4 +1,4 @@
-"""The reward (slide 5) and the loss equations of the world model (slide 7) and the actor and
+"""The reward and the loss equations of the world model and the actor and
 critic (slide 8), as images, numbered (1), (2)-(5), (6)-(8) in reading order.
 
 The reward is env reward_accrual (tinyshop/env.py, tinyshop/shop.py accrue): the number of overdue

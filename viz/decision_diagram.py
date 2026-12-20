@@ -1,4 +1,4 @@
-"""Dispatching as a sequential decision problem (slide 5).
+"""Dispatching as a sequential decision problem.
 
 (a) One decision (tinyshop/env.py): the observation (327 values: the 311 state values and the mask
 of the 16 slot-machine actions; the mask's 17th entry, never allowed and always 0, is not
@@ -77,7 +77,7 @@ def job_window(device=None):
     from viz.checkpoint import load_agent
     from viz.breakdown_response import POLICIES
     from agent.model import load_config
-    spec = importlib.util.spec_from_file_location("e2", os.path.join(ROOT, "scripts", "e2_multiseed.py"))
+    spec = importlib.util.spec_from_file_location("e2", os.path.join(ROOT, "scripts", "compare_policies.py"))
     e2 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(e2)
     seeds, days = list(e2.SEEDS), int(load_config().eval.days)

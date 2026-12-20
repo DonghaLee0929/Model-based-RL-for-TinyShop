@@ -1,13 +1,13 @@
-"""E6 figure: why model-based reinforcement learning has lower average tardiness than ATCS.
+"""Why model-based reinforcement learning has lower average tardiness than ATCS.
 
 (a) Tardy jobs by job type (the E4 runs, results/e2_extra/final/e4_per_seed.json).
 (b) At the decisions where the policy dispatches another job than ATCS would from the same state,
-    the processing time of the step each would start, by station (scripts/e6_why.py, decisions.npz).
+    the processing time of the step each would start, by station (scripts/gain_over_atcs.py, decisions.npz).
 (c) Average tardiness with the policy at one station and ATCS at the other three, next to ATCS
-    and the policy at all four (scripts/e6_why.py, per_seed.json).
+    and the policy at all four (scripts/gain_over_atcs.py, per_seed.json).
 One dot per test scenario (20, seeds 9001-9020), a diamond at the mean. CPU only.
 
-  python -m viz.why_figure [--out results/e6_why/e6_why]
+  python -m viz.gain_over_atcs_figure [--out results/e6_why/e6_why]
 """
 import argparse
 import json
@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from viz import style  # noqa: E402
-from viz.e4_figure import NAMES, POLICIES, column, strips  # noqa: E402
+from viz.late_jobs_figure import NAMES, POLICIES, column, strips  # noqa: E402
 
 E4 = os.path.join(ROOT, "results", "e2_extra", "final", "e4_per_seed.json")
 E6 = os.path.join(ROOT, "results", "e6_why")

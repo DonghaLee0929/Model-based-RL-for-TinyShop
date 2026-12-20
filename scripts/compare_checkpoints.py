@@ -1,19 +1,19 @@
-"""E2 for more checkpoints: evaluate further learned policies on the E2 seeds and compare them in
+"""More checkpoints on the test scenarios: evaluate further learned policies on them and compare them in
 pairs with the policies already in results/e2/per_seed.json.
 
 Run from the project root:
-  python -m scripts.e2_extra --model r7_cont=results/r7_cont:best.pt
-  python -m scripts.e2_extra --model r7_cont=results/r7_cont:best.pt --report-only
-  python -m scripts.e2_extra --model r7_cont=results/r7_cont:best.pt --report-only --final r7_cont
+  python -m scripts.compare_checkpoints --model r7_cont=results/r7_cont:best.pt
+  python -m scripts.compare_checkpoints --model r7_cont=results/r7_cont:best.pt --report-only
+  python -m scripts.compare_checkpoints --model r7_cont=results/r7_cont:best.pt --report-only --final r7_cont
 
 The seeds, the evaluation (agent.evaluate.evaluate_policies, most probable action unless --sampled),
-the metrics and the paired t intervals are those of scripts/e2_multiseed.py, which this script
+the metrics and the paired t intervals are those of scripts/compare_policies.py, which this script
 imports and does not change. results/e2/per_seed.json is only read; the new runs and the
 comparison go to results/e2_extra/ (per_seed.json, summary.json, summary.md)."""
 import argparse
 import os
 
-from scripts import e2_multiseed as e2
+from scripts import compare_policies as e2
 
 OUT = os.path.join(e2.ROOT, "results", "e2_extra")
 
@@ -42,7 +42,7 @@ def report(new, base, keys, against, seeds, out):
                                                for m in ("tardy", "tardy_all_hw2", "late_share", "late_mean_h")}
     e2._save(os.path.join(out, "summary.json"), summary)
 
-    lines = [f"Seeds {seeds[0]}-{seeds[-1]} (n={len(seeds)}), the E2 condition of scripts/e2_multiseed.py. "
+    lines = [f"Seeds {seeds[0]}-{seeds[-1]} (n={len(seeds)}), the E2 condition of scripts/compare_policies.py. "
              "Mean over seeds (SD over seeds).", "",
              "| Policy | HW2 tardy (min/job) | tardy_all_hw2 | late share | late mean (h) | setups/day |",
              "|---|---|---|---|---|---|"]
@@ -79,7 +79,7 @@ def main():
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--report-only", action="store_true")
     ap.add_argument("--final", metavar="KEY", default=None,
-                    help="also write the E2 tables and figure of scripts/e2_multiseed.py with the policy KEY "
+                    help="also write the E2 tables and figure of scripts/compare_policies.py with the policy KEY "
                          "as the model-based RL method (in place of r7 and r7_sampled) to <out>/final")
     args = ap.parse_args()
 
@@ -117,7 +117,7 @@ def main():
         merged["r7"] = data[args.final]
         final = os.path.join(args.out, "final")
         os.makedirs(final, exist_ok=True)
-        e2._save(os.path.join(final, "per_seed.json"), merged)   # read by scripts/e4_behaviour.py --out
+        e2._save(os.path.join(final, "per_seed.json"), merged)   # read by scripts/behaviour_vs_atcs.py --out
         summary = e2.report(merged, e2.SEEDS, final)
         print("saved", *e2.figure(merged, summary, e2.SEEDS, final))
 

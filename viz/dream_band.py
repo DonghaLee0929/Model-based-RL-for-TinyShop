@@ -1,4 +1,4 @@
-"""Twenty dreams from one belief, against what really happened (F4), project_plan.md 5.2.
+"""Twenty dreams from one belief, against what really happened.
 
 The world model's next state is drawn at random (the stochastic latent of the prior,
 r2dreamer rssm.py), so the same start and the same actions give different dreams. Here

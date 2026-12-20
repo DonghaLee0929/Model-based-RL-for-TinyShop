@@ -1,4 +1,4 @@
-"""Validation curves of several training runs on one procedure (E3 comparison).
+"""Validation curves of several training runs on one procedure.
 
 A run logs its validation with one procedure (agent/runner.py ACTIONS: sampled actions before
 2026-12-19, the most probable action since), so the logged curves of two runs compare only

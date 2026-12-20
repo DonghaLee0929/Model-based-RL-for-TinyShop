@@ -1,4 +1,4 @@
-"""TinyShop layout (slide 4), redrawn from the HW2 handout (p. 2, after Kim et al. 2023, Fig.).
+"""TinyShop layout, redrawn from the HW2 handout (p. 2, after Kim et al. 2023, Fig.).
 
 Numbering follows the handout's Table 1 and route text, as every other figure does: Station 1
 holds Machines 1-2 and Steps 1 and 6, Station 2 Machines 3-4 and Steps 2 and 5, Station 3

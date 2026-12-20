@@ -1,12 +1,12 @@
-"""E7: more rule baselines (EDD, FIFO, Random), ATCS and weighted-sum tuned on four scenario
+"""Rule baselines (EDD, FIFO, Random), ATCS and weighted-sum tuned on four scenario
 sets, and one KPI table of every policy on the test scenarios 9001-9020.
 
 Run from the project root:
-  python -m scripts.e7_baselines                 (run what is missing, then the tables)
-  python -m scripts.e7_baselines --report-only
+  python -m scripts.rule_baselines                 (run what is missing, then the tables)
+  python -m scripts.rule_baselines --report-only
 
 Every run is one HW2 run (101 days, first daily batch dropped) with the loop of
-scripts/e4_behaviour.py (its probe gives flow time, queue lengths and lateness spread). The
+scripts/behaviour_vs_atcs.py (its probe gives flow time, queue lengths and lateness spread). The
 loop is E2's: ATCS 30/1.5 must give results/e2/per_seed.json's atcs_best on every test seed.
 
 Tuning grids: HW2's search values (hw2/TinyShop_HW2_experiment.ipynb cells 8-10), crossed into a
@@ -39,7 +39,7 @@ import time
 
 import numpy as np
 
-from scripts.e2_multiseed import ROOT, SEEDS, _load, _save, paired
+from scripts.compare_policies import ROOT, SEEDS, _load, _save, paired
 
 OUT = os.path.join(ROOT, "results", "e7_baselines")
 DAYS = 101
@@ -77,7 +77,7 @@ def _job(args):
     from tinyshop.env import TinyShopEnv
     from tinyshop.shop import N_STATION, N_TYPE
     from agent.evaluate import _summary
-    from scripts.e4_behaviour import Probe
+    from scripts.behaviour_vs_atcs import Probe
     env = TinyShopEnv(episode_days=DAYS, record_jobs=True)
     obs = env.reset(seed)
     policy = rules.make_policy(name, seed)
@@ -127,9 +127,9 @@ def _pool(jobs, data, path, workers):
 
 
 def run_ours(out):
-    """The learned policy with WIP: scripts/e4_behaviour.run_model (E2's loop and seeding) on the
+    """The learned policy with WIP: scripts/behaviour_vs_atcs.run_model (E2's loop and seeding) on the
     final model, its probe extended by wip_stats."""
-    from scripts import e4_behaviour as e4
+    from scripts import behaviour_vs_atcs as e4
     path = os.path.join(out, "ours.json")
 
     class ProbeWIP(e4.Probe):
@@ -183,6 +183,7 @@ COLS = [("Average tardiness (min/job)", lambda r: r["tardy"], "{:.1f}"),
         ("Late share (%)", lambda r: 100 * r["late_share"], "{:.1f}"),
         ("Mean lateness of late jobs (h)", lambda r: r["late_mean_h"], "{:.2f}"),
         ("90th pct lateness (h)", lambda r: r["late_h_pct"]["p90"], "{:.2f}"),
+        ("Maximum tardiness (h)", lambda r: r["late_h_max"], "{:.1f}"),
         ("Throughput (jobs/day)", lambda r: r["done_per_day"], "{:.2f}"),
         ("Setups per day", lambda r: r["setup_per_day"], "{:.1f}"),
         ("Mean flow time (h)", lambda r: r["flow_h"], "{:.2f}"),
@@ -190,8 +191,8 @@ COLS = [("Average tardiness (min/job)", lambda r: r["tardy"], "{:.1f}"),
         ("Mean WIP (jobs)", lambda r: r["wip_mean"], "{:.1f}"),
         ("Max WIP (jobs)", lambda r: r["wip_max"], "{:.1f}"),
         ("Max WIP, worst scenario (jobs)", lambda r: r["wip_max"], "{:.0f}", np.max)]
-SHOW = ["Average tardiness (min/job)", "Late share (%)", "Throughput (jobs/day)", "Setups per day",
-        "Mean flow time (h)", "Max WIP (jobs)"]
+SHOW = ["Average tardiness (min/job)", "Late share (%)", "Maximum tardiness (h)", "Mean flow time (h)",
+        "Setups per day", "Throughput (jobs/day)", "Max WIP (jobs)"]   # the poster's slide 10 order
 
 
 def report(data, out):
@@ -215,7 +216,8 @@ def report(data, out):
             p = paired(ours, t)
             diff = f"{p['mean']:+.1f} [{p['ci95'][0]:+.1f}, {p['ci95'][1]:+.1f}]"
             low = f"{p['lower_on']}/{p['n']}"
-        cells = [lab, how] + [c[2].format(v) for v, c in zip(vals, COLS) if c[0] in SHOW]
+        shown = {c[0]: c[2].format(v) for v, c in zip(vals, COLS)}
+        cells = [lab, how] + [shown[k] for k in SHOW]
         if i < len(table):
             lines.append("| " + " | ".join(cells) + " |")
             csv_rows.append(cells)

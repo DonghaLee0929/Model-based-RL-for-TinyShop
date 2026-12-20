@@ -1,4 +1,4 @@
-"""Check 1: the v0.5 port reproduces the HW2 numbers (seed 42, 100 daily batches)."""
+"""The v0.5 port reproduces the HW2 numbers (seed 42, 100 daily batches)."""
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tinyshop.shop import run_rule, summarize_batches, init_config

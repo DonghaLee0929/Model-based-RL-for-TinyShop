@@ -1,13 +1,13 @@
-"""E6: why the learned policy has lower average tardiness than ATCS, on the E2 test seeds.
+"""Why the learned policy has lower average tardiness than ATCS, on the test scenarios.
 
 Run from the project root (one GPU job, about 30 min; resumes from per_seed.json):
-  python -m scripts.e6_why --logdir results/r7_cont --ckpt best.pt
-  python -m scripts.e6_why --report-only
+  python -m scripts.gain_over_atcs --logdir results/r7_cont --ckpt best.pt
+  python -m scripts.gain_over_atcs --report-only
 
 Two analyses in one batch of runs, all read from PyDES (nothing is simulated here):
 
 1. Decisions. With the policy at every station (E2's runs, same loop, seeding and action choice as
-   scripts/e4_behaviour.run_model), each decision records the job the policy dispatches and the
+   scripts/behaviour_vs_atcs.run_model), each decision records the job the policy dispatches and the
    job ATCS best (k1 = 30, k2 = 1.5) would dispatch from the same state: job type, visit, slack
    (due - now - remaining processing), processing time of the step, setup time, remaining
    processing, and time waited at the station. decisions.npz holds one row per decision.
@@ -24,7 +24,7 @@ import time
 
 import numpy as np
 
-from scripts.e2_multiseed import ROOT, SEEDS, _load, _save
+from scripts.compare_policies import ROOT, SEEDS, _load, _save
 
 OUT = os.path.join(ROOT, "results", "e6_why")
 COLS = ["seed", "station", "now", "same",

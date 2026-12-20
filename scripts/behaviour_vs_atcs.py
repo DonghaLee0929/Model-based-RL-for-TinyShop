@@ -1,8 +1,8 @@
-"""E4 (project_plan.md 4.2): how the learned policy schedules, next to ATCS best, on the E2 seeds.
+"""How the learned policy schedules, next to ATCS best, on the test scenarios.
 
-Run from the project root, after scripts/e2_multiseed.py:
-  python -m scripts.e4_behaviour                 (run what is missing, then tables)
-  python -m scripts.e4_behaviour --report-only
+Run from the project root, after scripts/compare_policies.py:
+  python -m scripts.behaviour_vs_atcs                 (run what is missing, then tables)
+  python -m scripts.behaviour_vs_atcs --report-only
 
 Same seeds as E2 (common random numbers), 101 days. r7 best.pt takes the most probable action
 in one policy batch with the same loop and seeding as agent.evaluate.evaluate_policies, so its
@@ -27,7 +27,7 @@ import time
 
 import numpy as np
 
-from scripts.e2_multiseed import ROOT, SEEDS, _load, _save
+from scripts.compare_policies import ROOT, SEEDS, _load, _save
 
 OUT = os.path.join(ROOT, "results", "e2")
 STATES = ["IDLE", "WORK", "SETUP", "CM"]
@@ -242,7 +242,7 @@ def report(data, seeds, out):
     rowt("mean lateness of late jobs (h)", lambda k: f"{r['late_mean_h_by_type'][k]:.2f} / {a['late_mean_h_by_type'][k]:.2f}")
     # (each job passes every station once, so the dispatch share by job type is the same 25% for
     # every policy over a run; it stays in e4_per_seed.json as type_share and is not tabled)
-    from scripts.e2_multiseed import paired
+    from scripts.compare_policies import paired
     col = lambda k, f: np.array([f(data[k][str(x)]) for x in seeds], dtype=float)
     tests = [("setups per day", lambda d: d["setups_per_day_all"]),
              ("S2 mean queue (jobs)", lambda d: d["queue"][1]), ("S3 mean queue (jobs)", lambda d: d["queue"][2]),

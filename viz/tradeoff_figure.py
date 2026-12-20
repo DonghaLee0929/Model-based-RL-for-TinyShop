@@ -1,7 +1,7 @@
-"""E5 figure: what the lower tardiness comes with (poster slide 15). Setups per day, cycle time and
+"""What the lower tardiness comes with. Setups per day, cycle time and
 jobs finished per day on each of the 20 test scenarios, model-based reinforcement learning against ATCS.
 
-Reads results/e2_extra/final/e4_per_seed.json (scripts/e4_behaviour.py on the E2 runs of the final
+Reads results/e2_extra/final/e4_per_seed.json (scripts/behaviour_vs_atcs.py on the E2 runs of the final
 model): setups_per_day_all, flow_h (cycle time: completion minus arrival of the finished jobs, hours)
 and done_per_day. Each panel has one row per test scenario, sorted by ATCS, with the two policies
 joined by a line, as in E2 (b). CPU only.

@@ -1,4 +1,4 @@
-"""Real against imagined experience of one training run (F8), project_plan.md 5.3.
+"""Real against imagined experience of one training run.
 
 Real: decisions the collector took in PyDES (env_steps of the last metrics.jsonl row).
 Factory-days: the sum of the collect rows' factory_days (runs since 2026-12-19); for older

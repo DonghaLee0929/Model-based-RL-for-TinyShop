@@ -96,13 +96,13 @@ open at the end included.
 ## Evaluation and figures
 
 ```bash
-python -m scripts.e2_multiseed                  # test scenarios 9001-9020: rules (CPU) and models (GPU)
-python -m scripts.e2_extra --model r7_cont=results/r7_cont:best.pt   # another checkpoint, paired with the above
-python -m scripts.e4_behaviour                  # tardy jobs and lateness by job type, against ATCS
-python -m scripts.e7_baselines --part rules --workers 8   # rule baselines on the tuning grid (CPU)
-python -m scripts.e7_baselines --part ours      # the learned policy with the same KPIs (GPU)
-python -m scripts.e7_baselines --report-only    # KPI table; checks rules.TUNED against the grid picks
-python -m scripts.e6_why --logdir results/r7_cont --ckpt best.pt   # where the gain over ATCS comes from (GPU)
+python -m scripts.compare_policies                  # test scenarios 9001-9020: rules (CPU) and models (GPU)
+python -m scripts.compare_checkpoints --model r7_cont=results/r7_cont:best.pt   # another checkpoint, paired with the above
+python -m scripts.behaviour_vs_atcs                  # tardy jobs and lateness by job type, against ATCS
+python -m scripts.rule_baselines --part rules --workers 8   # rule baselines on the tuning grid (CPU)
+python -m scripts.rule_baselines --part ours      # the learned policy with the same KPIs (GPU)
+python -m scripts.rule_baselines --report-only    # KPI table; checks rules.TUNED against the grid picks
+python -m scripts.gain_over_atcs --logdir results/r7_cont --ckpt best.pt   # where the gain over ATCS comes from (GPU)
 python -m viz.components --logdir results/r7_cont --replot     # world-model accuracy by prediction (F6)
 python -m viz.factory_movie --logdir results/r7_cont --ckpt best.pt --window-cache results/r7_cont/video/factory_window.pkl
 python -m scripts.collect_report                # copy the final figures and the factory video to results/report/

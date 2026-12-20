@@ -1,4 +1,4 @@
-"""How fast the world model simulates the shop, against PyDES (F7), project_plan.md 5.3.
+"""How fast the world model simulates the shop, against PyDES.
 
 Unit: factory-days per second = decisions per second / decisions per factory-day, the
 latter from the PyDES run below (every operation is one dispatching decision, so it

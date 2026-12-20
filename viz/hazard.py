@@ -1,4 +1,4 @@
-"""What the world model learned about breakdowns and repairs (F5).
+"""What the world model learned about breakdowns and repairs.
 
 The world model's event head gives, at every decision, the probability that each machine's
 "in repair" flag changes before the next decision (agent/model.py: a breakdown of a machine
@@ -18,7 +18,7 @@ Right column: ROC curves of the same probabilities over all decisions of a panel
 line per station, with the area under them (0.5 = chance). They were F6 (g), (h) before.
 
 Runs: the most probable action (as evaluate_policies) on the 20 unseen seeds of E2
-(scripts/e2_multiseed.py), eval.days days each, all in one policy batch. Bins: Sturges' rule
+(scripts/compare_policies.py), eval.days days each, all in one policy batch. Bins: Sturges' rule
 on the decisions of each panel.
 
   python -m viz.hazard --logdir results/r7_main --ckpt best.pt
@@ -37,7 +37,7 @@ BREAKABLE = (0, 2)          # stations with breakdowns, as in init_config()["upt
 
 
 def e2_seeds():
-    spec = importlib.util.spec_from_file_location("e2", os.path.join(ROOT, "scripts", "e2_multiseed.py"))
+    spec = importlib.util.spec_from_file_location("e2", os.path.join(ROOT, "scripts", "compare_policies.py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return list(mod.SEEDS)

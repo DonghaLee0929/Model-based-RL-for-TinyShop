@@ -1,4 +1,4 @@
-"""Learning curve of a training run (E3), project_plan.md 4.2, from <logdir>/metrics.jsonl.
+"""Learning curve of a training run, from <logdir>/metrics.jsonl.
 
 Three panels on one axis of training updates (the agreement with ATCS, expert_agree, is kept
 in the json only: ATCS is a baseline, not the right answer):

@@ -1,4 +1,4 @@
-"""Check 2: rules through the env vs rule mode; mask validity; reward bookkeeping."""
+"""Rules through the env vs rule mode; mask validity; reward bookkeeping."""
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
